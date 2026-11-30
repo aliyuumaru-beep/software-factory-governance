@@ -1,5 +1,5 @@
-# Software Factory governance gate (SPEC-GOV-ENF-001). Do not edit or remove:
-# `governance / gate` is a required check on main; without it nothing can merge.
+# SPEC-GOV-ENF-001 — Governance gate CI stub (Phase 4 deliverable; DEC-014).
+# `governance / gate` is NOT yet required. See DEC-014 §Consequences. Do not activate required_status_checks until governance-gate.yml is implemented.
 name: governance
 on:
   pull_request:
