@@ -53,7 +53,19 @@ Every Software Factory project repository must contain the following documents:
 > the detailed file in `roadmaps/`. All other project repositories must keep their
 > single roadmap at `ROADMAP.md`. See DEC-008 in the governance `DECISION_LOG.md`.
 
-### 3.2 Required Directories
+### 3.2 Mandatory Governance Documents (`docs/governance/`)
+
+| File | Purpose |
+|------|---------|
+| `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` | Single executive view of every governance approval, architectural decision, exception, escalation, and authority decision, grouped by business department. Mandatory for all projects. Template: `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md`. Standard: AOP-015. |
+
+> **Governance Approval Register (AOP-015):** This artifact provides consolidated executive
+> oversight of all decisions taken on a product. It is organised by business department,
+> uses executive language, and includes department summary counts, open escalations, deferred
+> decisions, and AOP-013 authority records in one document. Every Work Package Exit Gate must
+> include "Update Governance Approval Register" as a mandatory acceptance criterion.
+
+### 3.3 Required Directories
 
 | Directory | Contents |
 |-----------|----------|
