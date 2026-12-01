@@ -1,0 +1,13 @@
+# SPEC-GOV-ENF-001 — Governance gate CI stub (Phase 4 deliverable; DEC-014).
+# `governance / gate` is NOT yet required. See DEC-014 §Consequences. Do not activate required_status_checks until governance-gate.yml is implemented.
+name: governance
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  governance:
+    uses: aliyuumaru-beep/software-factory-governance/.github/workflows/governance-gate.yml@main
+    secrets: inherit
