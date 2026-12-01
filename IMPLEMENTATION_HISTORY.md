@@ -38,12 +38,12 @@ Following Sponsor Decision AOP-013-SD-001 (ADOPT WITH CONDITIONS / DEC-016), fiv
 | `05_PILOT_EXIT_CRITERIA.md` | 7 exit criteria (EC-1 to EC-7); GRADUATE/EXTEND/REVISE/TERMINATE; binding mode activation |
 
 ### Outstanding Issues
-- G1/G2/G3 must complete Phase B governance reviews before pilot activates
-- EXECUTION_AUTHORITY_REGISTER.md and AUTHORITY_DECISION_LOG.md not yet deployed to NADF project root
-- Pilot Plan (Phase A document 10) references WP-02; superseded by Sponsor Condition 4 (WP-03/WP-04)
+- ~~G1/G2/G3 must complete Phase B governance reviews before pilot activates~~ **RESOLVED** — Phase B G1/G2/G3 reviews complete; CONDITIONAL PASS issued (DEC-017); see `enhancements/AOP-013/phase-b/`
+- ~~Pilot Plan (Phase A document 10) references WP-02; superseded by Sponsor Condition 4 (WP-03/WP-04)~~ **RESOLVED** — Supersession documented in `enhancements/AOP-013/phase-b/00_SPONSOR_DECISION.md`
+- EXECUTION_AUTHORITY_REGISTER.md and AUTHORITY_DECISION_LOG.md not yet deployed to NADF project root — **DEFERRED** to Phase C per PSR-001; NADF advisory pilot active, binding mode pending pilot exit criteria
 
 ### References
-DEC-015, DEC-016 (Sponsor decision), IMP-010 (Phase A delivery)
+DEC-015, DEC-016 (Sponsor decision), DEC-017 (Phase B CONDITIONAL PASS), IMP-010 (Phase A delivery), PSR-001 (`enhancements/AOP-013/phase-c/PHASE_C_PILOT_STATUS_REPORT_001.md`)
 
 ---
 

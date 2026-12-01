@@ -11,6 +11,61 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.1.0] — 2026-12-02
+
+### Added
+
+**AOP-013 Execution Authority Framework (DEC-015, DEC-016, DEC-017)**
+- `enhancements/AOP-013/` — 20 files: specification, architecture impact, governance impact, design, authority classification standard, approval matrix, authority register, migration plan, risk assessment, pilot plan, validation plan, adoption recommendation; Phase B governance review package (G1/G2/G3 reports, consolidated decision, remediation report); Phase C pilot status and index
+- `Autonomous-agent-Team/docs/` — 22 Software Factory operating standards (agent framework, authority matrix, escalation policy, project/pod model, state standard, work package standard, milestone gate, governance review, dashboard, repository, milestone model, platform profile, development principles, release/git governance, reusable asset discovery, governance impact analysis, module registry, implementation history, template extraction, backup/recovery, project template lifecycle, agent operating manual)
+- `Autonomous-agent-Team/prompts/claude-code/` — 9 agent prompt templates: A1 Orchestrator, D1–D4 Delivery agents, G1–G3 Governance reviewers, Bootstrap prompt
+- `Autonomous-agent-Team/platform-profiles/23_PLATFORM_PROFILE_ODOO17_COMMUNITY.md` — Odoo 17 Community platform profile
+
+**AOP-014 Development Environment Trust Profile (DEC-018, DEC-019)**
+- `enhancements/AOP-014/` — 7 files: trust profile overview, command classification matrix, whitelist recommendation, blacklist recommendation, risk assessment, adoption guidance, NADF deployment record
+- Level A whitelist deployed to NADF (`/nadf_erp/.claude/settings.json`) per DEC-019
+
+**AOP-015 Governance Approval Register Standard (DEC-020)**
+- `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md` — blank reusable GAR template; mandatory for all project repositories
+- `governance/GOVERNANCE_STANDARD.md` — §3.2 added: Mandatory Governance Documents, GAR as required artifact
+- `onboarding/AI_ONBOARDING_STANDARD.md` — Step 7 (read GAR) inserted; former Step 7 renumbered Step 8
+- `onboarding/PROJECT_CONTINUITY_BRIEFING_TEMPLATE.md` — §3 (Governance Approval Register) inserted; former §3–§9 renumbered §4–§10; §10 Open Questions added
+- `templates/PEF_WORK_PACKAGE_TEMPLATE.md` — Mandatory Exit Gate Requirement section added; AC-GAR row added to completeness checklist; version bumped to v1.1
+
+**Governance Infrastructure (DEC-021, DEC-022)**
+- `.claude/hooks/gov_bootstrap.sh` — project-level fallback enforcement hook (activates only when user-level governance gateway is absent)
+- `.claude/settings.json` — project-level Claude Code hook configuration
+- `Autonomous-agent-Team/ACTIVE_AGENT_CONFIGURATION.md` — current agent team configuration
+- `Autonomous-agent-Team/templates/24_PROJECT_POD_TEMPLATE.md` — project pod template
+
+### Updated
+
+- `DECISION_LOG.md` — DEC-015 through DEC-022 added
+- `IMPLEMENTATION_HISTORY.md` — IMP-010, IMP-011 added
+- `ROADMAP.md` — Active Enhancement Streams section added (AOP-013 Phase C, AOP-014 deployed)
+- `MODULE_REGISTRY.md` — REG-004 scope note updated; REG-008 through REG-013 added
+
+### Governance Records
+
+- DEC-015: AOP-013 Execution Authority Framework architecture
+- DEC-016: AOP-013 conditional adoption (ADOPT WITH CONDITIONS)
+- DEC-017: Phase B Governance Review CONDITIONAL PASS
+- DEC-018: AOP-014 Development Environment Trust Profile design
+- DEC-019: AOP-014 NADF adoption (DEPLOY — NADF ONLY)
+- DEC-020: AOP-015 Governance Approval Register Standard
+- DEC-021: Retroactive governance exception for migration batch (analogous to DEC-007)
+- DEC-022: Project-level governance enforcement hook adoption
+
+### Notes
+
+This release incorporates content originally produced 2026-06-25 to 2026-06-26 that was committed
+locally on 2026-11-11 (pre-governance-gate). It is submitted through the full governance gate for
+the first time via `feat/agent-framework-migration`. Retroactive governance exception logged
+in DEC-021. DEC number collision with OAIS (which independently used DEC-013/014) resolved by
+renumbering migration content DEC-013→015 through DEC-018→020.
+
+---
+
 ## [2.0.0] — 2026-11-25
 
 ### Added
