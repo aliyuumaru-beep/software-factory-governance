@@ -11,7 +11,7 @@ oais:commit-ref: [git SHA at assessment time]
 oais:assessed-date: [ISO date]
 -->
 
-# [Module technical name]
+## [Module technical name]
 
 **Repository:** `OCA/[repo-name]`
 **Branch:** `17.0`

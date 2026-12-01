@@ -10,7 +10,7 @@ oais:date: [ISO date]
 oais:result-ref: [verified-findings/lab-verified/filename.md]
 -->
 
-# [Experiment title]
+## [Experiment title]
 
 **Purpose:** [What claim or behaviour is being tested?]
 **Odoo Version:** 17 Community

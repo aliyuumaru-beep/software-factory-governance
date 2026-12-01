@@ -31,10 +31,10 @@ For any material architecture decision, retrieve in this order:
 
 | Step | What to retrieve | Where to look |
 |------|-----------------|---------------|
-| 1 | Native capability | `official-docs/v17/{domain}/` → `intelligence/v17/{functional|architecture}/` |
+| 1 | Native capability | `official-docs/v17/{domain}/` → `intelligence/v17/functional/` or `intelligence/v17/architecture/` |
 | 2 | OCA alternatives | `oca/v17/{domain}/` → `oca/MODULE_INDEX.md` |
 | 3 | SF reusable modules | The relevant pod's `MODULE_REGISTRY.md` |
-| 4 | Source code references | `source-code-refs/v17/community/{framework|business-logic}/` |
+| 4 | Source code references | `source-code-refs/v17/community/framework/` or `source-code-refs/v17/community/business-logic/` |
 | 5 | Cross-module impact | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` |
 | 6 | Evidence verification | `SOURCE_REGISTER.md` — confirm SRC-xxx status |
 

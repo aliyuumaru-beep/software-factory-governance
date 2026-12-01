@@ -12,7 +12,7 @@ oais:review-date: [YYYY-MM-DD]
 oais:decision-ref: [DEC-xxx if logged]
 -->
 
-# [Short recommendation title]
+## [Short recommendation title]
 
 **Odoo Version:** [17 / 18 / 19]
 **Edition:** [Community / Enterprise / Both]

@@ -10,7 +10,7 @@ oais:date: [ISO date]
 oais:contains-client-data: NO
 -->
 
-# [Short title of the lesson]
+## [Short title of the lesson]
 
 **Project:** [Project name]
 **Domain:** [Functional domain]
