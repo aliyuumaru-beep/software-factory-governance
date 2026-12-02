@@ -69,7 +69,19 @@ Retrieval alone does not imply technical verification. SOURCE_VERIFIED requires 
 
 | SRC-ID | Title | Publisher | Odoo Version | Edition | Topic | Doc Type | Date Accessed | Status | OAIS File |
 |--------|-------|-----------|--------------|---------|-------|----------|---------------|--------|-----------|
-| — | — | — | — | — | — | — | — | — | — |
+| SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py) | Odoo S.A. | 17 | Community | ORM / Framework | `SOURCE_CODE` | 2026-12-02 | `RETRIEVED` | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` |
+| SRC-002 | Odoo 17.0 Official Documentation — developer/reference/backend (orm, http, security, testing, performance, actions, module, mixins, reports, data) | Odoo S.A. | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/` |
+| SRC-003 | Odoo 17.0 Official Documentation — developer/reference (frontend, user_interface, backend, upgrades) | Odoo S.A. | 17 | Community | Views / Upgrades | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/frontend.rst`, `official-docs/v17/upgrades/upgrade.rst` |
+| SRC-004 | Odoo 17.0 Official Documentation — applications/finance/accounting (bank, customer_invoices, get_started, payments, reporting, taxes, vendor_bills) | Odoo S.A. | 17 | Community | Accounting | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/functional/accounting/` |
+| SRC-005 | Odoo 17.0 Official Documentation — developer/reference/backend/testing.rst | Odoo S.A. | 17 | Community | Testing | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/testing/testing.rst` |
+| SRC-006 | Odoo 17.0 Official Documentation — developer/reference/backend/performance.rst | Odoo S.A. | 17 | Community | Performance | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/performance/performance.rst` |
+| SRC-007 | Odoo 17.0 Official Documentation — administration/upgrade.rst | Odoo S.A. | 17 | Community | Upgrades / Deployment | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/upgrades/upgrade.rst` |
+
+**Repository commit pins:**
+- `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02)
+- `odoo/odoo 17.0` — commit `396bbffbbc89b2db11503feac313c30af8913002` (accessed 2026-12-02; SRC-001)
+
+**Licence notes (all OFFICIAL_DOCS entries):** CC BY-NC-SA 4.0. Stored internally in a private repository. Do not publish externally without replacing RST/HTML with summaries. See `official-docs/v17/README.md` for the repo-public constraint.
 
 ---
 
