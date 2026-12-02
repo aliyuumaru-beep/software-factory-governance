@@ -26,7 +26,7 @@ Formally adopt `.claude/hooks/gov_bootstrap.sh` and `.claude/settings.json` as r
 
 **Security notes (per G3 conditions C-004 and C-005):**
 - **Environment variable path override (lines 5–6):** The `GOV_HOME` variable allows governance gateway installation at a non-default path. This is an intentional design provision for non-standard installations. No production concern on this solo-developer repository. Risk accepted by sponsor.
-- **Case-pattern allowlist breadth (line 18):** Read-only command patterns use prefix matching, which is broader than strict anchored matching. The project-level hook is a defence-in-depth fallback; the user-level governance gateway is the primary enforcement layer and applies independent checking. Pattern tightening is deferred to Phase 4 security hardening. Risk accepted by sponsor.
+- **Case-pattern allowlist breadth (line 18):** Read-only command patterns use infix matching (e.g., `*install.sh*`), which is broader than strict anchored matching. The project-level hook is a defence-in-depth fallback; the user-level governance gateway is the primary enforcement layer and applies independent checking. Pattern tightening is deferred to Phase 4 security hardening. Risk accepted by sponsor.
 
 ### Deliverables Produced
 1. `.claude/hooks/gov_bootstrap.sh` — project-level fallback enforcement hook
