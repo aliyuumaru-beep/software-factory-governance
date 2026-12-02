@@ -15,3 +15,5 @@ Project Pods:
 Platform Profiles: Defined per Project Pod
 Governance Agents: Shared
 Delivery Agents: Per Project Pod
+
+Advisory Mode Constraint: DEC-016 — All EA authority decisions are advisory (non-binding) until Phase C graduation and a formal binding-mode activation decision is logged.
