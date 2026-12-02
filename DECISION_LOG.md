@@ -12,6 +12,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 **Type:** `ARCHITECTURE`
 **Status:** ACTIVE
 **Made By:** Human Sponsor / Claude Sonnet 4.6
+**Work Item:** DEC-021 (governing retroactive exception)
 **PR Reference:** feat/agent-framework-migration
 
 ### Title

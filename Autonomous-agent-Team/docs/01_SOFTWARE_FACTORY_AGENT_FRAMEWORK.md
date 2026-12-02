@@ -7,3 +7,5 @@ Core principle: maximize project progress within governance boundaries.
 Project pods include D1 Functional Architect, D2 Solution Builder, D3 Quality & Validation, and D4 Knowledge & Documentation.
 
 Governance agents are shared across pods: G1 Architecture & Odoo, G2 Quality & Documentation, G3 Security & Change.
+
+> **STATUS: STUB — Incomplete; will be expanded as this standard is exercised in delivery.**
