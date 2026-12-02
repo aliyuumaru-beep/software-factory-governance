@@ -21,7 +21,8 @@
     "roadmaps/",
     "Autonomous-agent-Team/",
     "odoo-architecture-intelligence/",
-    ".github/workflows/"
+    ".github/workflows/",
+    ".claude/"
   ],
   "required_doc_updates": [
     "CHANGELOG.md",

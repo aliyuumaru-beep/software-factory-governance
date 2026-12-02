@@ -40,7 +40,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ### Updated
 
-- `DECISION_LOG.md` — DEC-015 through DEC-020 added; DEC-021 and DEC-022 require manual insertion (auto-mode classifier blocks programmatic edit — see sponsor action item in PR description)
+- `DECISION_LOG.md` — DEC-015 through DEC-022 added
 - `IMPLEMENTATION_HISTORY.md` — IMP-010, IMP-011 added
 - `ROADMAP.md` — Active Enhancement Streams section added (AOP-013 Phase C, AOP-014 deployed)
 - `MODULE_REGISTRY.md` — REG-004 scope note updated; REG-008 through REG-013 added
@@ -63,6 +63,11 @@ locally on 2026-11-11 (pre-governance-gate). It is submitted through the full go
 the first time via `feat/agent-framework-migration`. Retroactive governance exception logged
 in DEC-021. DEC number collision with OAIS (which independently used DEC-013/014) resolved by
 renumbering migration content DEC-013→015 through DEC-018→020.
+
+**Sponsor acknowledgement (G3 C-004):** AOP-013 Phase C advisory pilot and AOP-014 NADF deployment
+both pre-dated this governance gate review. This is acknowledged in DEC-021 and IMP-012.
+The advisory-mode constraint (DEC-016) remains binding on AOP-013 authority decisions until a
+formal binding-mode activation decision is made and logged.
 
 ---
 

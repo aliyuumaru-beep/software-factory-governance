@@ -6,10 +6,87 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
-DEC-022 (enforcement hook adoption decision)
+## DEC-022
 
-DEC-021 (retroactive governance exception)
+**Date:** 2026-12-02
+**Type:** `ARCHITECTURE`
+**Status:** ACTIVE
+**Made By:** Human Sponsor / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration
 
+### Title
+Adopt project-level governance enforcement hook as a fallback layer for machines where the user-level governance gateway is not installed.
+
+### Context
+The Software Factory governance gateway is installed at the user level on the sponsor's development machine. If this repository is cloned on a machine where the gateway is absent, the governance write-block would not activate. The migration batch (DEC-015 through DEC-020) introduced `.claude/settings.json` and `.claude/hooks/gov_bootstrap.sh` as a project-level fallback: when the user-level gateway is absent, the project-level hook blocks all write operations and displays installation instructions.
+
+### Decision
+Formally adopt `.claude/hooks/gov_bootstrap.sh` and `.claude/settings.json` as registered governance infrastructure for this repository (REG-010). The hook implements two-layer guard logic: (1) if the user-level governance gateway is detected, the hook exits quietly — the user-level layer handles enforcement; (2) if the gateway is absent, all writes are blocked and the contributor is directed to install the governance gateway.
+
+**Security notes (per G3 conditions C-004 and C-005):**
+- **Environment variable path override (lines 5–6):** The `GOV_HOME` variable allows governance gateway installation at a non-default path. This is an intentional design provision for non-standard installations. No production concern on this solo-developer repository. Risk accepted by sponsor.
+- **Case-pattern allowlist breadth (line 18):** Read-only command patterns use prefix matching, which is broader than strict anchored matching. The project-level hook is a defence-in-depth fallback; the user-level governance gateway is the primary enforcement layer and applies independent checking. Pattern tightening is deferred to Phase 4 security hardening. Risk accepted by sponsor.
+
+### Deliverables Produced
+1. `.claude/hooks/gov_bootstrap.sh` — project-level fallback enforcement hook
+2. `.claude/settings.json` — project-level Claude Code hook configuration
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| User-level hook only | Does not protect the repository if cloned on an ungoverned machine |
+| README instruction only | Passive; a contributor can proceed without reading it |
+
+### Consequences
+- Any machine cloning this repository without the governance gateway will be blocked from making writes in Claude Code sessions.
+- Two accepted security risks are formally documented (see above) and will be revisited at Phase 4.
+
+### Related Entries
+DEC-021 (retroactive batch exception), DEC-014 (governance infrastructure onboarding)
+
+---
+
+## DEC-021
+
+**Date:** 2026-12-02
+**Type:** `GOVERNANCE_EXCEPTION`
+**Status:** ACTIVE
+**Made By:** Human Sponsor / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration
+
+### Title
+Migration batch (DEC-015 through DEC-020, 82 files, original commit 2026-11-11) is retroactively governed under a one-time exception, analogous to DEC-007.
+
+### Context
+Between 2026-06-25 and 2026-06-26, the sponsor produced a substantial body of work: AOP-013 Execution Authority Framework, AOP-014 Development Environment Trust Profile, AOP-015 Governance Approval Register Standard, the Autonomous Agent Team standards library, associated templates, and onboarding updates. This work was committed locally on 2026-11-11 (commit `1716c9b`) before the governance gate was enforced on this machine. The commit was never pushed to `origin/main`.
+
+When the OAIS Phase 1 work was merged (PR #6, 2026-11-25), it created a DEC number collision — the OAIS session independently assigned DEC-013 and DEC-014. The migration content has now been placed on a proper feature branch (`feat/agent-framework-migration`) with renumbered entries (DEC-013→015 through DEC-018→020) and is passing through the full governance gate for the first time.
+
+This situation is structurally analogous to DEC-007 (the bootstrap paradox): the work pre-dates the enforcement mechanism that now governs it.
+
+### Decision
+The migration batch (original commit `1716c9b`, 2026-11-11, covering DEC-015 through DEC-020, 82 files) is granted a one-time retroactive governance exception. The exception covers the following enhancements only: AOP-013, AOP-014, AOP-015, Autonomous Agent Team standards library. No further content may be introduced under this exception. All subsequent changes must go through the full governance standard from inception.
+
+This exception does not set a precedent for future ungoverned work. Any future migration of ungoverned content requires a fresh exception decision logged before the PR is opened.
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| Discard the migration content | Loss of substantial, high-quality governance work (AOP-013 through AOP-015) with no compensating benefit |
+| Force-merge to main without governance review | Contravenes the gate established to prevent exactly this pattern |
+| Split into 6 separate governed work items retroactively | Artificial overhead; the work was produced as a coherent batch; splitting adds no governance value |
+
+### Consequences
+- All 82 files and 6 decisions in the migration batch are now under governance and traceable.
+- The process gap identified by G3 (E1) is closed. No retroactive exception remains open after this PR merges.
+- Future development on AOP-013 (Phase C), AOP-014, and AOP-015 proceeds under full governance.
+
+### Related Entries
+DEC-007 (bootstrap exception precedent), DEC-015 through DEC-020, DEC-022 (enforcement hook decision)
+
+---
 ## DEC-020
 
 **Date:** 2026-06-26

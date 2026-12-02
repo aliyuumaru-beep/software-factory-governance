@@ -8,6 +8,80 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-013
+
+**Date:** 2026-06-26
+**Type:** `GOVERNANCE_UPDATE`
+**Status:** COMPLETE
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+**Work Item:** DEC-020
+
+### Title
+AOP-015 Governance Approval Register Standard — template, governance standard update, onboarding update, continuity template update, work package template update.
+
+### Description
+AOP-015 creates a mandatory consolidated executive view of all governance decisions for every Software Factory project. Five files were produced or updated to embed the standard across the governance lifecycle.
+
+### Scope
+
+| Deliverable | Change |
+|-------------|--------|
+| `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md` | New — blank reusable GAR template |
+| `governance/GOVERNANCE_STANDARD.md` | §3.2 added — Mandatory Governance Documents; GAR as required artifact |
+| `onboarding/AI_ONBOARDING_STANDARD.md` | Step 7 (read GAR) inserted; former Step 7 renumbered Step 8 |
+| `onboarding/PROJECT_CONTINUITY_BRIEFING_TEMPLATE.md` | §3 (Governance Approval Register) inserted; subsequent sections renumbered §4–§11 |
+| `templates/PEF_WORK_PACKAGE_TEMPLATE.md` | Mandatory Exit Gate Requirement section added; AC-GAR row added to checklist; v1.1 |
+
+### Outstanding Issues
+- None — all five deliverables complete and consistent.
+
+### References
+DEC-020, IMP-012 (enforcement hook), IMP-010 (AOP-013 Phase A)
+
+---
+
+## IMP-012
+
+**Date:** 2026-06-25
+**Type:** `INFRASTRUCTURE`
+**Status:** COMPLETE
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+**Work Item:** DEC-015 / DEC-018 / DEC-022
+
+### Title
+AOP-014 Development Environment Trust Profile + Autonomous Agent Team standards library + project-level governance enforcement hook.
+
+### Description
+Three infrastructure deliverable groups produced as part of the migration batch:
+
+**AOP-014 (7 files):** Three-level command classification framework (Level A auto-approve, Level B soft-approve, Level C always-confirm) for Claude Code sessions across all Software Factory pods. Level A whitelist deployed to NADF only per DEC-019. Advisory deployment pending evidence review for other pods.
+
+**Autonomous Agent Team (36 files):** 22 Software Factory operating standards (`Autonomous-agent-Team/docs/`), 1 platform profile (Odoo 17 Community), 9 agent prompt templates (A1, D1–D4, G1–G3, Bootstrap), 1 pod template, and active agent configuration. These are factory-wide reusable standards; REG-013 and REG-011.
+
+**Governance enforcement hook (2 files):** `.claude/hooks/gov_bootstrap.sh` and `.claude/settings.json` — project-level fallback layer that blocks writes in Claude Code when the user-level governance gateway is absent. Registered as REG-010 per DEC-022.
+
+### Scope
+
+| Group | Files | Registry |
+|-------|-------|----------|
+| AOP-014 trust profile | 7 (`enhancements/AOP-014/`) | REG-009 |
+| Agent standards library | 24 (`Autonomous-agent-Team/docs/` + `platform-profiles/` + `templates/`) | REG-013 |
+| Agent prompts | 9 (`Autonomous-agent-Team/prompts/`) | REG-011 |
+| Agent configuration | 1 (`ACTIVE_AGENT_CONFIGURATION.md`) | REG-004 |
+| Enforcement hook | 2 (`.claude/`) | REG-010 |
+
+### Outstanding Issues
+- AOP-013 Phase C advisory pilot IN FLIGHT at time of this gate review (pre-dates gate — acknowledged in DEC-021). Advisory-mode constraint (DEC-016) remains binding until formal binding-mode activation decision.
+- AOP-014 deployed to NADF before this gate review (pre-dates gate — acknowledged in DEC-021). Development environment only; no production risk. Quarterly trust profile review due 2026-Q3.
+- Stub standards in `Autonomous-agent-Team/docs/` (11+ files at 3–5 lines) will be expanded incrementally as each standard is exercised in delivery.
+
+### References
+DEC-015 (AOP-013 framework), DEC-018 (AOP-014 design), DEC-019 (AOP-014 NADF adoption), DEC-022 (enforcement hook), IMP-013 (AOP-015), IMP-011 (AOP-013 Phase B)
+
+---
+
 ## IMP-011
 
 **Date:** 2026-06-25
