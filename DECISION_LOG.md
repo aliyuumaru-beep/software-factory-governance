@@ -88,6 +88,7 @@ This exception does not set a precedent for future ungoverned work. Any future m
 DEC-007 (bootstrap exception precedent), DEC-015 through DEC-020, DEC-022 (enforcement hook decision)
 
 ---
+
 ## DEC-020
 
 **Date:** 2026-06-26
