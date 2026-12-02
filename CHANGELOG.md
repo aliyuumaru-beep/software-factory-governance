@@ -41,7 +41,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 ### Updated
 
 - `DECISION_LOG.md` — DEC-015 through DEC-022 added
-- `IMPLEMENTATION_HISTORY.md` — IMP-010, IMP-011 added
+- `IMPLEMENTATION_HISTORY.md` — IMP-010, IMP-011, IMP-012, IMP-013 added
 - `ROADMAP.md` — Active Enhancement Streams section added (AOP-013 Phase C, AOP-014 deployed)
 - `MODULE_REGISTRY.md` — REG-004 scope note updated; REG-008 through REG-013 added
 
