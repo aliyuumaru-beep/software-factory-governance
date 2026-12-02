@@ -81,3 +81,10 @@ MD025: false
 # pre-date lint enforcement and their format is consumed by tooling that
 # expects the existing tab-delimited structure.
 MD010: false
+
+# MD029 — Ordered list item prefix
+# Disabled: multi-phase activation and procedure documents in enhancements/
+# use globally-continuous numbering across sub-lists to let readers cite
+# individual steps by absolute step number (e.g., "complete step 11 before
+# step 14"). Resetting to 1 at each new list would break that citation model.
+MD029: false

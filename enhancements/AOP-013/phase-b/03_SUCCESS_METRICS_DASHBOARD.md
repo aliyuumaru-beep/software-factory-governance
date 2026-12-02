@@ -23,7 +23,7 @@ Overall Status : IN FLIGHT (WP-03 advisory decisions complete; execution pending
 ```
 
 **Notes on WP-03 data:**
-All WP-03 advisory decisions have been issued and logged. Metrics M-01 through M-05 and M-08 
+All WP-03 advisory decisions have been issued and logged. Metrics M-01 through M-05 and M-08
 reflect the advisory decision phase. Metrics M-06, M-07, and M-10 cannot be assessed until
 WP-03 execution completes and the exit gate review closes. WP-04 remains PENDING (work
 package definition not yet created).
@@ -148,7 +148,7 @@ All G1 checklist (6 items), G2 checklist (5 items), G3 checklist (5 items) fully
 G3 issued CONDITIONAL on EA-NADF-WP03-004 (EA-5 database mutation): new backup required
 before first shell mutation. Condition is pre-acknowledged in WP-03 Go/No-Go §3 — the
 backup requirement was already a planned pre-condition, not a new governance concern.
-Blocker rate = 1 CONDITIONAL / 4 decisions = 25% → AMBER (marginally above GREEN upper 
+Blocker rate = 1 CONDITIONAL / 4 decisions = 25% → AMBER (marginally above GREEN upper
 bound of 20%). To be reassessed after WP-04 to confirm this is within acceptable variance.
 
 **Threshold:** GREEN 5-20% | AMBER 1-4% or 21-30% | RED 0% or > 30%
