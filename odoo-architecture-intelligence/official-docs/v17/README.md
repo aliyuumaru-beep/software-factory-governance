@@ -1,6 +1,6 @@
 # Official Odoo 17 Documentation
 
-**Status:** REGISTERED — not yet acquired
+**Status:** ACQUISITION IN PROGRESS — DEC-023 approved 2026-12-02
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)
 **Source:** `https://github.com/odoo/documentation` branch `17.0`
@@ -25,6 +25,14 @@
 | Deployment | `content/administration/` | `deployment/` | REGISTERED |
 | Upgrades | `content/administration/upgrade.rst` | `upgrades/upgrade.rst` | REGISTERED |
 
+## Licence constraint — repository visibility (DEC-023)
+
+> **CONSTRAINT:** If `aliyuumaru-beep/software-factory-governance` is ever made **public**,
+> all RST/HTML files under `official-docs/v17/` must be replaced with internal summaries
+> before the visibility change. Storing raw CC BY-NC-SA 4.0 content in a public repository
+> constitutes prohibited redistribution under that licence.
+> Repository is confirmed **private** as of 2026-12-02.
+
 ## Download failures log
 
-No download attempts have been made yet. See `DOWNLOAD_FAILURES.md` once Phase 2 commences.
+No download attempts have been made yet. See `DOWNLOAD_FAILURES.md` if any domain fails.
