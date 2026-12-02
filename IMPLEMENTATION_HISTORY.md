@@ -72,10 +72,15 @@ Three infrastructure deliverable groups produced as part of the migration batch:
 | Agent configuration | 1 (`ACTIVE_AGENT_CONFIGURATION.md`) | REG-004 |
 | Enforcement hook | 2 (`.claude/`) | REG-010 |
 
+### Post-Delivery Verification
+- **Gateway-present test (PASS):** Hook verified on development machine (governance gateway installed). `gov_bootstrap.sh` exits at line 6 without blocking — confirmed during this delivery session. G2 C-02a.
+- **Gateway-absent test (PENDING):** Test on a machine without the governance gateway is pending a second machine. Expected behaviour: all Write/Edit/Bash calls blocked; installation message displayed. G2 C-02b.
+
 ### Outstanding Issues
 - AOP-013 Phase C advisory pilot IN FLIGHT at time of this gate review (pre-dates gate — acknowledged in DEC-021). Advisory-mode constraint (DEC-016) remains binding until formal binding-mode activation decision.
 - AOP-014 deployed to NADF before this gate review (pre-dates gate — acknowledged in DEC-021). Development environment only; no production risk. Quarterly trust profile review due 2026-Q3.
-- Stub standards in `Autonomous-agent-Team/docs/` (11+ files at 3–5 lines) will be expanded incrementally as each standard is exercised in delivery.
+- Stub standards in `Autonomous-agent-Team/docs/` (stub notices added per G2 C-002) MUST NOT be referenced as authoritative in any delivery decision until expanded. This constraint is binding on AOP-013 Phase C execution and all subsequent work packages referencing the standards library. G2 C-01.
+- `.governance.json` `code_paths` extended to include `enhancements/` (REG-008/009 AOP-013/014) and `.claude/` (REG-010 enforcement hook). Both additions effective from this delivery. G2 C-03.
 
 ### References
 DEC-015 (AOP-013 framework), DEC-018 (AOP-014 design), DEC-019 (AOP-014 NADF adoption), DEC-022 (enforcement hook), IMP-013 (AOP-015), IMP-011 (AOP-013 Phase B)
