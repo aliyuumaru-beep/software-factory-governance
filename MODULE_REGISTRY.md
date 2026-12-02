@@ -32,7 +32,6 @@ in `governance/REGISTRY_STANDARD.md`.
 | REG-005 | Governance Gate CI Stub | CI | ACTIVE | `.github/workflows/governance.yml` | DEC-014 | 2026-11-25 | Reserves `governance / gate` check name; full G1/G2/G3 CI is Phase 4 |
 | REG-006 | Gov Tooling Configuration | TOOLING | ACTIVE | `.governance.json` | DEC-014 | 2026-11-25 | Pod registration and code-path configuration for `gov` CLI tooling |
 | REG-007 | Agent Rules (AGENTS.md) | TOOLING | ACTIVE | `AGENTS.md` | DEC-014 | 2026-11-25 | Mandatory agent instructions for all tools working in this repository |
-
 | REG-008 | AOP-013 Execution Authority Framework | SHARED_CAPABILITY | ACTIVE | `enhancements/AOP-013/` | DEC-015 | 2026-06-25 | Agent execution authority levels, approval matrix, authority register, and Phase B/C pilot documentation |
 | REG-009 | AOP-014 Development Environment Trust Profile | SHARED_CAPABILITY | ACTIVE | `enhancements/AOP-014/` | DEC-018 | 2026-06-25 | Command classification matrix, whitelist/blacklist recommendations, trust profile; deployed to NADF only (DEC-019) |
 | REG-010 | Project-level Governance Enforcement Hook | TOOLING | ACTIVE | `.claude/` | DEC-022 | 2026-12-02 | Fallback write-blocking hook (`hooks/gov_bootstrap.sh` + `settings.json`); activates only when user-level governance gateway is absent |
