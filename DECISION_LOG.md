@@ -6,6 +6,10 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+DEC-022 (enforcement hook adoption decision)
+
+DEC-021 (retroactive governance exception)
+
 ## DEC-020
 
 **Date:** 2026-06-26
