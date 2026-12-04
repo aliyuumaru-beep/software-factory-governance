@@ -42,3 +42,6 @@ oais:date: 2026-12-04
 ## Notes
 
 Modules listed are directory names from `OCA/stock-logistics-warehouse@63baf7bbe32623ca450a112f35d46bb6103cf1c9`.
+Module descriptions are inferred from directory names; not sourced from individual module
+`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
+assessment. See `solution-assessment/by-domain/inventory/` for project-specific assessments.

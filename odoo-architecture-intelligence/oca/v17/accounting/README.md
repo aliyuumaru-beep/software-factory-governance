@@ -42,5 +42,6 @@ oais:date: 2026-12-04
 ## Notes
 
 Modules listed are directory names from `OCA/account-financial-tools@8a83b97d6180b72dd41249e016d3e171aed47e3a`.
-Suitability for specific projects requires individual assessment. See
-`solution-assessment/by-domain/accounting/` for project-specific assessments.
+Module descriptions are inferred from directory names; not sourced from individual module
+`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
+assessment. See `solution-assessment/by-domain/accounting/` for project-specific assessments.

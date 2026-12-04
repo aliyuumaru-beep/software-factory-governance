@@ -7,6 +7,10 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 ---
 
 ## DEC-023
+
+**Date:** 2026-12-02
+**Type:** `ARCHITECTURE`
+**Status:** ACTIVE
 **Made By:** Human Sponsor (Aliyu Umaru) — A1 Architecture Governor
 **PR Reference:** feat/oais-phase-2
 
@@ -127,6 +131,29 @@ within Phase 2 on the same branch. `oca/v17/hr/README.md` and
 (SRC-017: `f4e0c5e1`, SRC-018: `5dd0fcab`). The Phase 2.1 deferral is
 **VOID**. IMP-015 is not required; completion is recorded in IMP-014
 §Outstanding Issues. DEC-023 Deliverable #3 is complete (5/5).
+
+**Amendment 2026-12-04 — Official-docs domain coverage (Deliverable #1):**
+DEC-023 Deliverable #1 specifies "RST source files for all 16 domains." Of
+the 16 OAIS domains, 14 upstream documentation paths exist in
+`odoo/documentation 17.0` and are fully retrieved (79 RST files). Two domains
+have no dedicated upstream RST path:
+- **HR** (Domain 4) — Odoo 17 Community HR functional docs are embedded in
+  application-specific pages without a discrete developer-reference RST path.
+- **Domain 16 — Cross-Module Integration** — by definition has no discrete
+  upstream path; it is derived from other domains.
+These two domains are deferred to Phase 3 (source verification and
+intelligence population). `DOWNLOAD_FAILURES.md` documents the gap.
+
+**Amendment 2026-12-04 — OCA module description provenance:**
+DEC-023 Deliverable #3 specifies "a summary from each module's README.md
+and `__manifest__.py`." Due to GitHub API rate limiting and time constraints
+during Phase 2, all five OCA domain indexes were acquired from GitHub
+directory listings (`gh api repos/OCA/{repo}/contents`) rather than from
+individual module README.md or __manifest__.py files. Module descriptions
+in `oca/v17/*/README.md` are therefore inferred from directory names, not
+extracted from official module documentation. Each OCA README carries a
+`## Notes` disclosure. Full manifest-sourced descriptions are deferred to
+Phase 3 (OCA module assessments).
 
 ### Related Entries
 DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)
