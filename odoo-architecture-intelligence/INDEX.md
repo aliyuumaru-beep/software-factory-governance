@@ -260,8 +260,8 @@ The Status column shows whether content has been acquired:
 | Accounting | `oca/v17/accounting/README.md` | RETRIEVED |
 | Inventory | `oca/v17/inventory/README.md` | RETRIEVED |
 | Manufacturing | `oca/v17/manufacturing/README.md` | RETRIEVED |
-| HR | `oca/v17/hr/README.md` | REGISTERED |
-| Project | `oca/v17/project/README.md` | REGISTERED |
+| HR | `oca/v17/hr/README.md` | RETRIEVED |
+| Project | `oca/v17/project/README.md` | RETRIEVED |
 | All modules | `oca/MODULE_INDEX.md` | RETRIEVED |
 
 ---

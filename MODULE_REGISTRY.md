@@ -25,7 +25,7 @@ in `governance/REGISTRY_STANDARD.md`.
 
 | ID | Name | Type | Status | Path | Decision | Added | Description |
 |----|------|------|--------|------|----------|-------|-------------|
-| REG-001 | Odoo Architecture Intelligence System (OAIS) | SHARED_CAPABILITY | ACTIVE | `odoo-architecture-intelligence/` | DEC-013 | 2026-11-25 | Version-isolated Odoo architecture knowledge base; 16 domains; 6 epistemic layers; Phase 2 COMPLETE (DEC-023): 79 RST files (14 domains) + 11 source-code refs + OCA index (5/5); SOURCE_REGISTER SRC-001–SRC-018 |
+| REG-001 | Odoo Architecture Intelligence System (OAIS) | SHARED_CAPABILITY | ACTIVE | `odoo-architecture-intelligence/` | DEC-013 | 2026-11-25 | Version-isolated Odoo architecture knowledge base; 16 domains; 6 epistemic layers; Phase 2 COMPLETE (DEC-023): 79 RST files (15 domains) + 11 source-code refs + OCA index (5/5); SOURCE_REGISTER SRC-001–SRC-018 |
 | REG-002 | Governance Standards | STANDARD | ACTIVE | `governance/` | DEC-001 | 2026-05-29 | Master governance standards for all Software Factory projects |
 | REG-003 | Governance Templates | TEMPLATE | ACTIVE | `templates/` | DEC-001 | 2026-05-29 | Reusable document templates for governed repositories |
 | REG-004 | Autonomous Agent Team / Platform Profiles | SHARED_CAPABILITY | ACTIVE | `Autonomous-agent-Team/` | DEC-001 | 2026-05-29 | Platform profiles restricting project scope (e.g. Odoo 17 Community only) |

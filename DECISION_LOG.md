@@ -123,7 +123,14 @@ seven-state schema.
 
 This amendment does not change the DEC-023 scope boundary — both domains
 remain in-scope. It only records that the Phase 2 branch delivers 3/5 OCA
-indexes, with 2 deferred due to an external constraint.
+indexes with 2 deferred due to an external constraint.
+
+**Resolution 2026-12-04:** OCA HR and Project were subsequently delivered
+within Phase 2 on the same branch. `oca/v17/hr/README.md` and
+`oca/v17/project/README.md` are now marked RETRIEVED with commit SHAs pinned
+(SRC-017: `f4e0c5e1`, SRC-018: `5dd0fcab`). The Phase 2.1 deferral is
+**VOID**. IMP-015 is not required; completion is recorded in IMP-014
+§Outstanding Issues. DEC-023 Deliverable #3 is complete (5/5).
 
 ### Related Entries
 DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)

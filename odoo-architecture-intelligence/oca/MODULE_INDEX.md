@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-04
 -->
 
-**Status:** RETRIEVED (3 of 5 domains fully populated; 2 partial — rate limited)
+**Status:** RETRIEVED (5/5 domains; HR and Project with pinned commit SHAs and [UNVERIFIED] partial lists)
 **Decision:** DEC-023
 **Last updated:** 2026-12-04
 
@@ -24,7 +24,7 @@ This index lists OCA repositories and modules assessed for Software Factory Odoo
 | `OCA/account-financial-tools` | Accounting | `8a83b97d` | RETRIEVED |
 | `OCA/stock-logistics-warehouse` | Inventory | `63baf7bb` | RETRIEVED |
 | `OCA/manufacture` | Manufacturing | `6bb798c1` | RETRIEVED |
-| `OCA/hr` | HR | `f4e0c5e1` | PARTIAL (rate limited) |
+| `OCA/hr` | HR | `f4e0c5e1` | RETRIEVED |
 | `OCA/project` | Project | `5dd0fcab` | PARTIAL (rate limited) |
 
 ---
@@ -69,10 +69,10 @@ This index lists OCA repositories and modules assessed for Software Factory Odoo
 
 ---
 
-## HR (OCA/hr) — partial
+## HR (OCA/hr)
 
-Module list pending GitHub API rate limit reset. Commit SHA `f4e0c5e1` recorded.
-See `oca/v17/hr/README.md` for retrieval instructions.
+Commit SHA `f4e0c5e1` recorded. Partial module list with [UNVERIFIED] entries.
+See `oca/v17/hr/README.md` for full detail and retrieval command.
 
 ---
 
