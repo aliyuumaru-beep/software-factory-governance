@@ -2,7 +2,7 @@
 
 **Layer:** Software Factory
 **Current Phase:** Phase 1 — Governance Foundation (IN PROGRESS)
-**Last Updated:** 2026-11-25
+**Last Updated:** 2026-12-02
 
 ---
 
@@ -51,6 +51,16 @@
   - .github/PULL_REQUEST_TEMPLATE.md deployed
   - Commit type conflict resolved
   - Hotfix GIA conflict resolved
+
+---
+
+## Active Enhancement Streams
+
+| Enhancement | Name | Status | Target |
+|-------------|------|--------|--------|
+| AOP-013 | Execution Authority Framework (Agent OS v2.0) | **Phase C ACTIVE** — NADF advisory pilot; WP-03 advisory decisions issued 2026-06-25 | 2026-Q3 |
+| AOP-014 | Development Environment Trust Profile | **DEPLOYED — NADF ONLY** (DEC-019, 2026-06-26) | 2026-Q3 |
+| Phase 4 — Hook Security Hardening | Tighten `gov_bootstrap.sh` infix pattern allowlist to strict-anchor matching; disallow command chaining bypass (write-via-chaining); close accepted risks C-004/C-005 from DEC-022 | **DEFERRED** — scheduled for Phase 4 (DEC-022) | 2026-Q4 |
 
 ---
 
