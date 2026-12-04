@@ -38,6 +38,9 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ### Updated
 
+- `CLAUDE.md` — new §11 IP and Licence Constraints added (CC BY-NC-SA 4.0 private-repo constraint, source-code pointer constraint)
+- `IMPLEMENTATION_HISTORY.md` — IMP-014 added (OAIS Phase 2 delivery record)
+- `MODULE_REGISTRY.md` — REG-001 description updated with Phase 2 delivery summary
 - `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status changed to APPROVED; execution in progress on `feat/oais-phase-2`
 - `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition in progress; repo-public licence constraint added (DEC-023)
 - `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval)
