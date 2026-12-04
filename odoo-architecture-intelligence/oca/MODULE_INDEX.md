@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-04
 -->
 
-**Status:** RETRIEVED (5/5 domains; HR and Project with pinned commit SHAs and [UNVERIFIED] partial lists)
+**Status:** RETRIEVED (5/5 domains — all fully retrieved; see `oca/v17/{domain}/README.md` for full module lists)
 **Decision:** DEC-023
 **Last updated:** 2026-12-04
 
@@ -25,7 +25,7 @@ This index lists OCA repositories and modules assessed for Software Factory Odoo
 | `OCA/stock-logistics-warehouse` | Inventory | `63baf7bb` | RETRIEVED |
 | `OCA/manufacture` | Manufacturing | `6bb798c1` | RETRIEVED |
 | `OCA/hr` | HR | `f4e0c5e1` | RETRIEVED |
-| `OCA/project` | Project | `5dd0fcab` | PARTIAL (rate limited) |
+| `OCA/project` | Project | `5dd0fcab` | RETRIEVED |
 
 ---
 
@@ -71,15 +71,13 @@ This index lists OCA repositories and modules assessed for Software Factory Odoo
 
 ## HR (OCA/hr)
 
-Commit SHA `f4e0c5e1` recorded. Partial module list with [UNVERIFIED] entries.
-See `oca/v17/hr/README.md` for full detail and retrieval command.
+24 modules retrieved from commit `f4e0c5e1`. See `oca/v17/hr/README.md` for the full module list (SRC-017).
 
 ---
 
-## Project (OCA/project) — partial
+## Project (OCA/project)
 
-Module list pending GitHub API rate limit reset. Commit SHA `5dd0fcab` recorded.
-See `oca/v17/project/README.md` for retrieval instructions.
+40 modules retrieved from commit `5dd0fcab`. See `oca/v17/project/README.md` for the full module list (SRC-018).
 
 ---
 
