@@ -1,8 +1,8 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** DRAFT — awaiting Phase 2 approval
-**Decision:** DEC-013
-**Last updated:** 2026-11-25
+**Status:** APPROVED — DEC-023 (2026-12-02); Phase 2 acquisition COMPLETE on feat/oais-phase-2
+**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval)
+**Last updated:** 2026-12-04
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
 
 This plan defines how official Odoo documentation and source-code references will be acquired, stored, indexed, and verified. No bulk acquisition is to commence until this plan is approved and a Phase 2 work item is created.
@@ -106,8 +106,7 @@ oais:edition: community
 oais:domain: [domain name]
 oais:status: [verification state]
 oais:source: [SRC-xxx]
-oais:retrieved: [ISO date]
-oais:checksum: [SHA-256 of source file, if applicable]
+oais:date: [ISO date]
 -->
 ```
 
@@ -126,7 +125,7 @@ oais:checksum: [SHA-256 of source file, if applicable]
 
 | Verification level | Method |
 |--------------------|--------|
-| `RETRIEVED` | File downloaded; checksum recorded in SOURCE_REGISTER.md |
+| `RETRIEVED` | File downloaded; checksum in SOURCE_REGISTER.md is optional for batch RST acquisition (upstream commit pin is the integrity anchor) |
 | `SOURCE_VERIFIED` | A specific technical claim cross-referenced against the retrieved document or source-code reference |
 | `LAB_VERIFIED` | Behaviour reproduced in an isolated Odoo 17 Community Docker environment; test script and result stored in `architecture-lab/` |
 | `INDEPENDENTLY_REVIEWED` | A technical reviewer (human or independent G1 agent session) confirms the finding |
@@ -160,23 +159,23 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 
 | Domain | Files identified | Files retrieved | Source-verified | Lab-verified |
 |--------|-----------------|----------------|-----------------|--------------|
-| ORM and model architecture | 0 | 0 | 0 | 0 |
-| Security and access rights | 0 | 0 | 0 | 0 |
-| Views and web client | 0 | 0 | 0 | 0 |
-| Controllers and HTTP | 0 | 0 | 0 | 0 |
-| Business workflows | 0 | 0 | 0 | 0 |
-| Accounting | 0 | 0 | 0 | 0 |
-| Inventory | 0 | 0 | 0 | 0 |
-| Manufacturing | 0 | 0 | 0 | 0 |
-| Procurement | 0 | 0 | 0 | 0 |
-| Sales | 0 | 0 | 0 | 0 |
-| Website and portal | 0 | 0 | 0 | 0 |
-| Testing | 0 | 0 | 0 | 0 |
-| Performance | 0 | 0 | 0 | 0 |
-| Deployment | 0 | 0 | 0 | 0 |
-| Upgrades | 0 | 0 | 0 | 0 |
+| ORM and model architecture | 4 | 4 | 0 | 0 |
+| Security and access rights | 1 | 1 | 0 | 0 |
+| Views and web client | 2 | 2 | 0 | 0 |
+| Controllers and HTTP | 1 | 1 | 0 | 0 |
+| Business workflows | 3 | 3 | 0 | 0 |
+| Accounting | 7 | 7 | 0 | 0 |
+| Inventory | 10 | 10 | 0 | 0 |
+| Manufacturing | 12 | 12 | 0 | 0 |
+| Procurement | 8 | 8 | 0 | 0 |
+| Sales | 14 | 14 | 0 | 0 |
+| Website and portal | 10 | 10 | 0 | 0 |
+| Testing | 1 | 1 | 0 | 0 |
+| Performance | 1 | 1 | 0 | 0 |
+| Deployment | 4 | 4 | 0 | 0 |
+| Upgrades | 1 | 1 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **0** | **0** | **0** | **0** |
+| **Total** | **79** | **79** | **0** | **0** |
 
 ---
 

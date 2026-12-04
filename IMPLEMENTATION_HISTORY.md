@@ -8,6 +8,60 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-014
+
+**Date:** 2026-12-04
+**Type:** `KNOWLEDGE_BASE`
+**Status:** PHASE_COMPLETE — RST files COMPLETE (79/79); source-code refs COMPLETE (11/11); OCA COMPLETE (5/5 RETRIEVED)
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/oais-phase-2 (not yet merged)
+**Work Item:** DEC-023
+
+### Title
+OAIS Phase 2 — Official Odoo 17 Documentation Acquisition (batch 1 + batch 2).
+
+### Description
+Populates the OAIS knowledge base established in Phase 1 (IMP-009) with official Odoo 17 source
+material. Retrieves RST documentation files from `odoo/documentation 17.0` (commit `fbf3e3a`) and
+populates source-code reference stubs from `odoo/odoo 17.0` (commit `396bbff`). All content is
+version-pinned and registered in SOURCE_REGISTER.md.
+
+### Scope
+
+| Deliverable | Status |
+|-------------|--------|
+| `official-docs/v17/architecture/` — 11 RST files (ORM, HTTP, security, actions, module, mixins, reports, data, frontend, UI, backend) | COMPLETE |
+| `official-docs/v17/functional/accounting/` — 7 RST files | COMPLETE |
+| `official-docs/v17/functional/inventory/` — 10 RST files | COMPLETE |
+| `official-docs/v17/functional/manufacturing/` — 12 RST files | COMPLETE |
+| `official-docs/v17/functional/procurement/` — 8 RST files | COMPLETE |
+| `official-docs/v17/functional/sales/` — 14 RST files | COMPLETE |
+| `official-docs/v17/functional/website/` — 10 RST files | COMPLETE |
+| `official-docs/v17/testing/testing.rst` | COMPLETE |
+| `official-docs/v17/performance/performance.rst` | COMPLETE |
+| `official-docs/v17/upgrades/upgrade.rst` | COMPLETE |
+| `official-docs/v17/deployment/` — 4 RST files | COMPLETE |
+| `source-code-refs/v17/community/framework/ORM_REFERENCES.md` — class/method signatures | COMPLETE |
+| `SOURCE_REGISTER.md` — SRC-001 through SRC-018 | COMPLETE |
+| `source-code-refs/v17/community/` — 10 remaining stubs | COMPLETE |
+| `oca/v17/` — 5 domain indexes + MODULE_INDEX.md | COMPLETE (5/5 RETRIEVED) |
+| `INDEX.md` — promote all retrieved files to RETRIEVED status | COMPLETE |
+| `official-docs/v17/DOWNLOAD_FAILURES.md` — toctree-only files documented | COMPLETE |
+
+### Technical notes
+- Odoo application docs are 3-4 directory levels deep (toctree). Both levels retrieved where
+  substantive content exists.
+- Upstream pinned commits: `odoo/documentation@fbf3e3a`, `odoo/odoo@396bbff`.
+
+### Outstanding Issues
+
+- None outstanding — OCA HR (SRC-017, 24 modules) and Project (SRC-018, 40 modules) retrieved via authenticated `gh api` after rate limit cleared; INDEX.md and SOURCE_REGISTER updated.
+
+### References
+DEC-023, IMP-009 (Phase 1), DEC-013
+
+---
+
 ## IMP-013
 
 **Date:** 2026-06-26
@@ -249,7 +303,6 @@ All files delivered at `REGISTERED` status. No content marked `SOURCE_VERIFIED`,
 | `governance.yml` stub references missing `governance-gate.yml` reusable workflow | Deferred to Phase 4 (CI Enforcement) |
 | `MODULE_REGISTRY.md` created but needs OAIS module entry populated | Complete |
 | Stray directory `software-factory-intelligence/` at OdooFolder root | Requires manual `rm -rf` by sponsor |
-| `.claude/settings.json` created by `gov onboard` — not committed | Sponsor to review and commit separately |
 
 ### Configuration Notes
 

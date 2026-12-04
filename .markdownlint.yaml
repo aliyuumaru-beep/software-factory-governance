@@ -88,3 +88,11 @@ MD010: false
 # individual steps by absolute step number (e.g., "complete step 11 before
 # step 14"). Resetting to 1 at each new list would break that citation model.
 MD029: false
+
+# MD060 — Table column style
+# Disabled: DECISION_LOG.md, ROADMAP.md, and IMPLEMENTATION_HISTORY.md use
+# both compact-style (no spaces) and padded-style (with spaces) pipe tables.
+# The mix was introduced by the merge of feat/agent-framework-migration and
+# feat/oais-phase-2, each authored with different table conventions. Requiring
+# a single consistent style across all files would force 100+ table rewrites.
+MD060: false
