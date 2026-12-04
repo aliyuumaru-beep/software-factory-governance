@@ -35,8 +35,7 @@
 - [ ] **Create FamOil `.gitignore` + `git init`** ← Wave 1 begins here
 
 **Active parallel stream:**
-- [ ] **OAIS Phase 2** (DEC-023) — official docs acquisition, source-code refs, OCA index
-  — branch: `feat/oais-phase-2`
+- [x] **OAIS Phase 2** (DEC-023) — official docs acquisition, source-code refs, OCA index — COMPLETE 2026-12-04
 
 **Remaining:**
 - [ ] FamOil Wave 1: `CLAUDE.md`, `.github/PULL_REQUEST_TEMPLATE.md`
