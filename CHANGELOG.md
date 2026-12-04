@@ -31,10 +31,12 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `onboarding/AI_ONBOARDING_STANDARD.md` — Step 7 (read GAR) inserted; former Step 7 renumbered Step 8
 - `onboarding/PROJECT_CONTINUITY_BRIEFING_TEMPLATE.md` — §3 (Governance Approval Register) inserted; former §3–§9 renumbered §4–§10; §10 Open Questions added
 - `templates/PEF_WORK_PACKAGE_TEMPLATE.md` — Mandatory Exit Gate Requirement section added; AC-GAR row added to completeness checklist; version bumped to v1.1
+- `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` — SF-GOV pod GAR initialised; covers DEC-001 through DEC-022 across Executive Governance (16), ICT (5), and Operations (1) departments
 
 **Governance Infrastructure (DEC-021, DEC-022)**
 - `.claude/hooks/gov_bootstrap.sh` — project-level fallback enforcement hook (activates only when user-level governance gateway is absent)
 - `.claude/settings.json` — project-level Claude Code hook configuration
+- `.markdownlint.yaml` — extended with 5 additional disabled rules (MD041, MD025, MD010, MD029, MD012) to accommodate structural conventions in migration-batch content
 - `Autonomous-agent-Team/ACTIVE_AGENT_CONFIGURATION.md` — current agent team configuration
 - `Autonomous-agent-Team/templates/24_PROJECT_POD_TEMPLATE.md` — project pod template
 
