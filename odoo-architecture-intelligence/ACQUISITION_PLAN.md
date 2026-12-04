@@ -106,8 +106,7 @@ oais:edition: community
 oais:domain: [domain name]
 oais:status: [verification state]
 oais:source: [SRC-xxx]
-oais:retrieved: [ISO date]
-oais:checksum: [SHA-256 of source file, if applicable]
+oais:date: [ISO date]
 -->
 ```
 

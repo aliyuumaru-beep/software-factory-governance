@@ -104,6 +104,27 @@ as defined in ACQUISITION_PLAN.md §10:
   a `DECISION_LOG.md` merge conflict will arise; resolve by keeping both DEC-015–022
   and DEC-023.
 
+### Scope Amendments
+
+**Amendment 2026-12-04 — OCA HR and Project deferred to Phase 2.1:**
+DEC-023 Deliverable #3 specifies 5 OCA domain README files. Three are
+fully delivered (accounting: SRC-014, inventory: SRC-015, manufacturing:
+SRC-016). Two remain incomplete due to GitHub API rate limiting:
+- `oca/v17/hr/README.md` — commit SHA `f4e0c5e1` recorded; module list
+  pending. See `oca/v17/hr/README.md` for retrieval command.
+- `oca/v17/project/README.md` — commit SHA `5dd0fcab` recorded; module
+  list pending. See `oca/v17/project/README.md` for retrieval command.
+
+These two deliverables are formally deferred to Phase 2.1. A new IMP entry
+(IMP-015) must be created when the retrieval is completed. The current
+INDEX.md status for both is `REGISTERED` (commit SHA recorded; content
+not yet retrieved). This is consistent with the ACQUISITION_PLAN §5
+seven-state schema.
+
+This amendment does not change the DEC-023 scope boundary — both domains
+remain in-scope. It only records that the Phase 2 branch delivers 3/5 OCA
+indexes, with 2 deferred due to an external constraint.
+
 ### Related Entries
 DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)
 
