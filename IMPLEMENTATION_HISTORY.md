@@ -45,7 +45,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 | `SOURCE_REGISTER.md` — SRC-001 through SRC-013 | COMPLETE |
 | `source-code-refs/v17/community/` — 10 remaining stubs | PENDING |
 | `oca/v17/` — 5 domain indexes + MODULE_INDEX.md | PENDING |
-| `INDEX.md` — promote all retrieved files to RETRIEVED status | PENDING |
+| `INDEX.md` — promote all retrieved files to RETRIEVED status | COMPLETE |
 | `official-docs/v17/DOWNLOAD_FAILURES.md` — toctree-only files documented | COMPLETE |
 
 ### Technical notes

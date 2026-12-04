@@ -90,7 +90,13 @@ The Status column shows whether content has been acquired:
 | Multi-currency | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
 | Community vs Enterprise differences | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
 | Accounting engine source reference | `source-code-refs/v17/community/business-logic/ACCOUNTING_ENGINE_REFERENCES.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/functional/accounting/` (7 RST files) | RETRIEVED | — | — |
+| Official docs — Accounting setup / chart of accounts | `official-docs/v17/functional/accounting/get_started.rst` | RETRIEVED | — | — |
+| Official docs — Customer invoices and credit notes | `official-docs/v17/functional/accounting/customer_invoices.rst` | RETRIEVED | — | — |
+| Official docs — Vendor bills and payment terms | `official-docs/v17/functional/accounting/vendor_bills.rst` | RETRIEVED | — | — |
+| Official docs — Payments and payment matching | `official-docs/v17/functional/accounting/payments.rst` | RETRIEVED | — | — |
+| Official docs — Bank accounts and reconciliation | `official-docs/v17/functional/accounting/bank.rst` | RETRIEVED | — | — |
+| Official docs — Accounting reports | `official-docs/v17/functional/accounting/reporting.rst` | RETRIEVED | — | — |
+| Official docs — Tax configuration and fiscal positions | `official-docs/v17/functional/accounting/taxes.rst` | RETRIEVED | — | — |
 
 ## Domain 7 — Inventory
 
@@ -101,7 +107,16 @@ The Status column shows whether content has been acquired:
 | Lot and serial number tracking | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
 | Multi-warehouse and routes | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
 | Stock source reference | `source-code-refs/v17/community/business-logic/STOCK_MOVEMENTS_REFERENCES.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/functional/inventory/` (10 RST files) | RETRIEVED | — | — |
+| Official docs — Product management overview (toctree) | `official-docs/v17/functional/inventory/product_management.rst` | RETRIEVED | — | — |
+| Official docs — Product configuration | `official-docs/v17/functional/inventory/product_management/configure.rst` | RETRIEVED | — | — |
+| Official docs — Lot and serial number tracking | `official-docs/v17/functional/inventory/product_management/product_tracking.rst` | RETRIEVED | — | — |
+| Official docs — Inventory valuation (FIFO, AVCO, standard) | `official-docs/v17/functional/inventory/product_management/inventory_valuation.rst` | RETRIEVED | — | — |
+| Official docs — Warehouses and storage overview (toctree) | `official-docs/v17/functional/inventory/warehouses_storage.rst` | RETRIEVED | — | — |
+| Official docs — Inventory management and counting | `official-docs/v17/functional/inventory/warehouses_storage/inventory_management.rst` | RETRIEVED | — | — |
+| Official docs — Replenishment rules | `official-docs/v17/functional/inventory/warehouses_storage/replenishment.rst` | RETRIEVED | — | — |
+| Official docs — Shipping and receiving overview (toctree) | `official-docs/v17/functional/inventory/shipping_receiving.rst` | RETRIEVED | — | — |
+| Official docs — Shipping setup and configuration | `official-docs/v17/functional/inventory/shipping_receiving/setup_configuration.rst` | RETRIEVED | — | — |
+| Official docs — Picking methods overview (toctree) | `official-docs/v17/functional/inventory/shipping_receiving/picking_methods.rst` | RETRIEVED | — | — |
 
 ## Domain 8 — Manufacturing
 
@@ -111,7 +126,18 @@ The Status column shows whether content has been acquired:
 | Work orders and workcenter | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
 | By-products and scrap | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
 | Manufacturing engine source reference | `source-code-refs/v17/community/business-logic/MANUFACTURING_ENGINE_REFERENCES.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/functional/manufacturing/` (12 RST files) | RETRIEVED | — | — |
+| Official docs — Manufacturing basic setup overview (toctree) | `official-docs/v17/functional/manufacturing/basic_setup.rst` | RETRIEVED | — | — |
+| Official docs — Bill of Materials configuration | `official-docs/v17/functional/manufacturing/basic_setup/bill_configuration.rst` | RETRIEVED | — | — |
+| Official docs — Configure manufacturing products | `official-docs/v17/functional/manufacturing/basic_setup/configure_manufacturing_product.rst` | RETRIEVED | — | — |
+| Official docs — One-step manufacturing | `official-docs/v17/functional/manufacturing/basic_setup/one_step_manufacturing.rst` | RETRIEVED | — | — |
+| Official docs — Manufacturing workflows overview (toctree) | `official-docs/v17/functional/manufacturing/workflows.rst` | RETRIEVED | — | — |
+| Official docs — Manufacturing backorders | `official-docs/v17/functional/manufacturing/workflows/manufacturing_backorders.rst` | RETRIEVED | — | — |
+| Official docs — Master production schedule (MPS) | `official-docs/v17/functional/manufacturing/workflows/use_mps.rst` | RETRIEVED | — | — |
+| Official docs — Continuous improvement (Workcenter OEE) | `official-docs/v17/functional/manufacturing/workflows/continuous_improvement.rst` | RETRIEVED | — | — |
+| Official docs — Subcontracting | `official-docs/v17/functional/manufacturing/subcontracting.rst` | RETRIEVED | — | — |
+| Official docs — Shop floor operations (toctree) | `official-docs/v17/functional/manufacturing/shop_floor.rst` | RETRIEVED | — | — |
+| Official docs — Manufacturing reporting (toctree) | `official-docs/v17/functional/manufacturing/reporting.rst` | RETRIEVED | — | — |
+| Official docs — Advanced manufacturing configuration (toctree) | `official-docs/v17/functional/manufacturing/advanced_configuration.rst` | RETRIEVED | — | — |
 
 ## Domain 9 — Procurement
 
@@ -121,7 +147,14 @@ The Status column shows whether content has been acquired:
 | Replenishment rules (make-to-order, reorder) | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
 | Vendor management | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
 | Procurement source reference | `source-code-refs/v17/community/business-logic/PROCUREMENT_REFERENCES.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/functional/procurement/` (8 RST files) | RETRIEVED | — | — |
+| Official docs — Manage deals overview (toctree) | `official-docs/v17/functional/procurement/manage_deals.rst` | RETRIEVED | — | — |
+| Official docs — Request for quotation and purchase orders | `official-docs/v17/functional/procurement/manage_deals/rfq.rst` | RETRIEVED | — | — |
+| Official docs — Manage purchase orders | `official-docs/v17/functional/procurement/manage_deals/manage.rst` | RETRIEVED | — | — |
+| Official docs — Blanket orders | `official-docs/v17/functional/procurement/manage_deals/blanket_orders.rst` | RETRIEVED | — | — |
+| Official docs — Purchase product management (toctree) | `official-docs/v17/functional/procurement/products.rst` | RETRIEVED | — | — |
+| Official docs — Reordering rules | `official-docs/v17/functional/procurement/products/reordering.rst` | RETRIEVED | — | — |
+| Official docs — Units of measure | `official-docs/v17/functional/procurement/products/uom.rst` | RETRIEVED | — | — |
+| Official docs — Advanced procurement configuration (toctree) | `official-docs/v17/functional/procurement/advanced.rst` | RETRIEVED | — | — |
 
 ## Domain 10 — Sales
 
@@ -131,7 +164,20 @@ The Status column shows whether content has been acquired:
 | Pricelist and discount | `intelligence/v17/functional/SALES.md` | REGISTERED | — | — |
 | Sales–purchase–inventory integration | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
 | Sales and purchase source reference | `source-code-refs/v17/community/business-logic/SALES_PURCHASE_REFERENCES.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/functional/sales/` (14 RST files) | RETRIEVED | — | — |
+| Official docs — Quotation management overview (toctree) | `official-docs/v17/functional/sales/send_quotations.rst` | RETRIEVED | — | — |
+| Official docs — Create quotations and sales orders | `official-docs/v17/functional/sales/send_quotations/create_quotations.rst` | RETRIEVED | — | — |
+| Official docs — Quotation templates | `official-docs/v17/functional/sales/send_quotations/quote_template.rst` | RETRIEVED | — | — |
+| Official docs — Orders with product variants | `official-docs/v17/functional/sales/send_quotations/orders_and_variants.rst` | RETRIEVED | — | — |
+| Official docs — Sales invoicing overview (toctree) | `official-docs/v17/functional/sales/invoicing.rst` | RETRIEVED | — | — |
+| Official docs — Invoicing policies | `official-docs/v17/functional/sales/invoicing/invoicing_policy.rst` | RETRIEVED | — | — |
+| Official docs — Down payments | `official-docs/v17/functional/sales/invoicing/down_payment.rst` | RETRIEVED | — | — |
+| Official docs — Products and prices overview (toctree) | `official-docs/v17/functional/sales/products_prices.rst` | RETRIEVED | — | — |
+| Official docs — Sales product management (toctree) | `official-docs/v17/functional/sales/products_prices/products.rst` | RETRIEVED | — | — |
+| Official docs — Pricing overview (toctree) | `official-docs/v17/functional/sales/products_prices/prices.rst` | RETRIEVED | — | — |
+| Official docs — Pricelists and pricing rules | `official-docs/v17/functional/sales/products_prices/prices/pricing.rst` | RETRIEVED | — | — |
+| Official docs — Multi-currency in sales | `official-docs/v17/functional/sales/products_prices/prices/currencies.rst` | RETRIEVED | — | — |
+| Official docs — Amazon marketplace connector (toctree) | `official-docs/v17/functional/sales/amazon_connector.rst` | RETRIEVED | — | — |
+| Official docs — eBay marketplace connector (toctree) | `official-docs/v17/functional/sales/ebay_connector.rst` | RETRIEVED | — | — |
 
 ## Domain 11 — Website and Portal
 
@@ -140,7 +186,16 @@ The Status column shows whether content has been acquired:
 | Portal access and visibility | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
 | Website builder | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
 | eCommerce (Enterprise) | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/functional/website/` (10 RST files) | RETRIEVED | — | — |
+| Official docs — Website page management | `official-docs/v17/functional/website/pages.rst` | RETRIEVED | — | — |
+| Official docs — Website mail groups | `official-docs/v17/functional/website/mail_groups.rst` | RETRIEVED | — | — |
+| Official docs — Web design overview (toctree) | `official-docs/v17/functional/website/web_design.rst` | RETRIEVED | — | — |
+| Official docs — Building blocks (drag-and-drop editor) | `official-docs/v17/functional/website/web_design/building_blocks.rst` | RETRIEVED | — | — |
+| Official docs — Website themes | `official-docs/v17/functional/website/web_design/themes.rst` | RETRIEVED | — | — |
+| Official docs — Website configuration overview (toctree) | `official-docs/v17/functional/website/configuration.rst` | RETRIEVED | — | — |
+| Official docs — Domain name configuration | `official-docs/v17/functional/website/configuration/domain_names.rst` | RETRIEVED | — | — |
+| Official docs — Multi-website setup | `official-docs/v17/functional/website/configuration/multi_website.rst` | RETRIEVED | — | — |
+| Official docs — Website translation | `official-docs/v17/functional/website/configuration/translate.rst` | RETRIEVED | — | — |
+| Official docs — Website analytics and reporting (toctree) | `official-docs/v17/functional/website/reporting.rst` | RETRIEVED | — | — |
 
 ## Domain 12 — Testing
 
