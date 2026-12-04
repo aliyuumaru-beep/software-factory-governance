@@ -76,7 +76,7 @@ The Status column shows whether content has been acquired:
 |-----------|------|----------|----------|----------|
 | HTTP controllers and routes | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | REGISTERED | — | — |
 | JSON-RPC and REST patterns | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | REGISTERED | — | — |
-| Source-code reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | REGISTERED | — | — |
+| Source-code reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation | `official-docs/v17/architecture/http.rst` | RETRIEVED | — | — |
 
 ## Domain 5 — Business Workflows
