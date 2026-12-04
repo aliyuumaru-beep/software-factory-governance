@@ -32,17 +32,17 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `odoo-architecture-intelligence/oca/v17/accounting/README.md` — 16 modules from `OCA/account-financial-tools@8a83b97`
 - `odoo-architecture-intelligence/oca/v17/inventory/README.md` — 16 modules from `OCA/stock-logistics-warehouse@63baf7b`
 - `odoo-architecture-intelligence/oca/v17/manufacturing/README.md` — 15 modules from `OCA/manufacture@6bb798c`
-- `odoo-architecture-intelligence/oca/v17/hr/README.md` — PARTIAL: commit SHA `f4e0c5e` recorded; module list pending API rate limit
-- `odoo-architecture-intelligence/oca/v17/project/README.md` — PARTIAL: commit SHA `5dd0fca` recorded; module list pending API rate limit
-- `odoo-architecture-intelligence/oca/MODULE_INDEX.md` — master OCA index with 3/5 domains populated
+- `odoo-architecture-intelligence/oca/v17/hr/README.md` — 24 modules from `OCA/hr@f4e0c5e1`
+- `odoo-architecture-intelligence/oca/v17/project/README.md` — 40 modules from `OCA/project@5dd0fcab`
+- `odoo-architecture-intelligence/oca/MODULE_INDEX.md` — master OCA index with 5/5 domains populated
 
 ### Updated
 
 - `CLAUDE.md` — new §11 IP and Licence Constraints added (CC BY-NC-SA 4.0 private-repo constraint, source-code pointer constraint)
 - `IMPLEMENTATION_HISTORY.md` — IMP-014 added (OAIS Phase 2 delivery record)
 - `MODULE_REGISTRY.md` — REG-001 description updated with Phase 2 delivery summary
-- `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status changed to APPROVED; execution in progress on `feat/oais-phase-2`
-- `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition in progress; repo-public licence constraint added (DEC-023)
+- `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status APPROVED; Phase 2 acquisition complete (79 RST + 11 source-code refs + 5 OCA domains)
+- `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition complete (14 domains, 79 RST files); repo-public licence constraint added (DEC-023)
 - `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval)
 - `ROADMAP.md` — OAIS Phase 2 active parallel stream noted
 

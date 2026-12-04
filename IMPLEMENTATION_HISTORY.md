@@ -12,7 +12,7 @@ Entries are listed in reverse chronological order (newest first).
 
 **Date:** 2026-12-04
 **Type:** `KNOWLEDGE_BASE`
-**Status:** PHASE_COMPLETE (partial) — RST files COMPLETE (79/79); source-code refs COMPLETE (11/11); OCA PARTIAL (3/5 RETRIEVED — HR and Project rate-limited)
+**Status:** PHASE_COMPLETE — RST files COMPLETE (79/79); source-code refs COMPLETE (11/11); OCA COMPLETE (5/5 RETRIEVED)
 **Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
 **PR Reference:** feat/oais-phase-2 (not yet merged)
 **Work Item:** DEC-023
@@ -44,7 +44,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` — class/method signatures | COMPLETE |
 | `SOURCE_REGISTER.md` — SRC-001 through SRC-018 | COMPLETE |
 | `source-code-refs/v17/community/` — 10 remaining stubs | COMPLETE |
-| `oca/v17/` — 5 domain indexes + MODULE_INDEX.md | PARTIAL (3/5 RETRIEVED; 2 rate-limited) |
+| `oca/v17/` — 5 domain indexes + MODULE_INDEX.md | COMPLETE (5/5 RETRIEVED) |
 | `INDEX.md` — promote all retrieved files to RETRIEVED status | COMPLETE |
 | `official-docs/v17/DOWNLOAD_FAILURES.md` — toctree-only files documented | COMPLETE |
 
@@ -55,8 +55,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 
 ### Outstanding Issues
 
-- `oca/v17/hr/README.md` — module list pending: GitHub API rate limit reached during acquisition; commit SHA `f4e0c5e1` recorded; retrieval command documented in the file.
-- `oca/v17/project/README.md` — module list pending: same rate limit constraint; commit SHA `5dd0fcab` recorded; retrieval command documented in the file.
+- None outstanding — OCA HR (SRC-017, 24 modules) and Project (SRC-018, 40 modules) retrieved via authenticated `gh api` after rate limit cleared; INDEX.md and SOURCE_REGISTER updated.
 
 ### References
 DEC-023, IMP-009 (Phase 1), DEC-013

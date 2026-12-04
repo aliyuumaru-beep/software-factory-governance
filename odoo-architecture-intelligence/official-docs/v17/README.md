@@ -9,7 +9,7 @@ oais:source: SRC-002
 oais:date: 2026-12-02
 -->
 
-**Status:** ACQUISITION IN PROGRESS — DEC-023 approved 2026-12-02
+**Status:** ACQUISITION COMPLETE — 79 RST files, 14 domains; DEC-023; feat/oais-phase-2
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)
 **Source:** `https://github.com/odoo/documentation` branch `17.0`

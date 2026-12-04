@@ -4,12 +4,12 @@
 oais:version: 17
 oais:edition: Community
 oais:domain: HR
-oais:status: REGISTERED
+oais:status: RETRIEVED
 oais:source: SRC-017
 oais:date: 2026-12-04
 -->
 
-**Status:** PARTIAL — commit SHA recorded; module list pending GitHub rate limit reset
+**Status:** RETRIEVED — verified against `OCA/hr@f4e0c5e1`
 **Odoo Version:** 17
 **Decision:** DEC-023
 **Last updated:** 2026-12-04
@@ -19,23 +19,39 @@ oais:date: 2026-12-04
 
 ## Repository: OCA/hr
 
-Module directory listing was not retrieved due to GitHub API rate limiting during
-Phase 2 acquisition. Commit SHA is pinned above for reproducibility.
+Module directories at commit `f4e0c5e1`:
 
-To populate this file, run:
-```
-curl -s "https://api.github.com/repos/OCA/hr/contents?ref=f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f" | \
-  jq -r '.[] | select(.type=="dir") | .name' | sort
-```
+| Module | Notes |
+|--------|-------|
+| `hr_accident` | |
+| `hr_announcement` | |
+| `hr_contract_bonus` | |
+| `hr_course` | |
+| `hr_department_code` | |
+| `hr_employee_age` | |
+| `hr_employee_calendar_planning` | |
+| `hr_employee_document` | |
+| `hr_employee_document_from_applicant` | |
+| `hr_employee_firstname` | |
+| `hr_employee_id` | |
+| `hr_employee_language` | |
+| `hr_employee_medical_examination` | |
+| `hr_employee_partner_external` | |
+| `hr_employee_ppe` | |
+| `hr_employee_relative` | |
+| `hr_employee_second_lastname` | |
+| `hr_employee_ssn` | |
+| `hr_job_category` | |
+| `hr_personal_equipment_request` | |
+| `hr_personal_equipment_request_tier_validation` | |
+| `hr_professional_category` | |
+| `hr_study` | |
+| `hr_work_entry_profile` | |
+
+**Source:** `gh api repos/OCA/hr/contents?ref=f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f --jq '.[] | select(.type=="dir") | .name'`
 
 ---
 
-## Known key OCA HR modules (commonly deployed — not yet verified against commit)
+### References
 
-| Module | Description | Verification |
-|--------|-------------|--------------|
-| `hr_contract_reference` | Contract reference on employee | [UNVERIFIED — pending rate limit] |
-| `hr_expense_tier_validation` | Tiered approval on expense reports | [UNVERIFIED — pending rate limit] |
-| `hr_holidays_public` | Public holiday management | [UNVERIFIED — pending rate limit] |
-| `hr_leave_type_hr_manager` | HR manager restriction on leave types | [UNVERIFIED — pending rate limit] |
-
+SRC-017, DEC-023

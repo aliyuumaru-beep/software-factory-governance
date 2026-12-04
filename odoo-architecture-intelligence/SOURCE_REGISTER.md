@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-04
 -->
 
-**Status:** ACTIVE — 18 sources registered (SRC-001 through SRC-018); RST acquisition COMPLETE; source-code refs COMPLETE; OCA index PARTIAL (3/5 fully retrieved).
+**Status:** ACTIVE — 18 sources registered (SRC-001 through SRC-018); RST acquisition COMPLETE; source-code refs COMPLETE; OCA index COMPLETE (5/5 retrieved).
 **Decision:** DEC-013
 **Last updated:** 2026-12-04
 
@@ -106,8 +106,8 @@ per-row URL and Licence as the schema requires.
 | SRC-014 | OCA/account-financial-tools 17.0 — module directory listing | OCA | 17 | Community | Accounting | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/accounting/README.md` |
 | SRC-015 | OCA/stock-logistics-warehouse 17.0 — module directory listing | OCA | 17 | Community | Inventory | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/inventory/README.md` |
 | SRC-016 | OCA/manufacture 17.0 — module directory listing | OCA | 17 | Community | Manufacturing | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/manufacturing/README.md` |
-| SRC-017 | OCA/hr 17.0 — commit SHA recorded; module list pending rate limit | OCA | 17 | Community | HR | `OCA_README` | 2026-12-04 | `REGISTERED` | `oca/v17/hr/README.md` |
-| SRC-018 | OCA/project 17.0 — commit SHA recorded; module list pending rate limit | OCA | 17 | Community | Project | `OCA_README` | 2026-12-04 | `REGISTERED` | `oca/v17/project/README.md` |
+| SRC-017 | OCA/hr 17.0 — 24 module directories at commit f4e0c5e1 | OCA | 17 | Community | HR | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/hr/README.md` |
+| SRC-018 | OCA/project 17.0 — 40 module directories at commit 5dd0fcab | OCA | 17 | Community | Project | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/project/README.md` |
 
 **Repository commit pins:**
 - `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02; SRC-002–SRC-013)
