@@ -1,30 +1,45 @@
 # Source-Code References — Accounting Engine (Odoo 17 Community)
 
-**Status:** REGISTERED — not yet populated
+**Status:** RETRIEVED — populated from `odoo/odoo@396bbffbbc89b2db11503feac313c30af8913002`
 **Odoo Version:** 17
 **Edition:** Community
-**Decision:** DEC-013
+**Repository:** `https://github.com/odoo/odoo` branch `17.0`
+**Commit pin:** `396bbffbbc89b2db11503feac313c30af8913002`
+**Decision:** DEC-023
+**Source register:** SRC-001
 
-## Key files
-
-| File | Purpose |
-|------|---------|
-| `addons/account/models/account_move.py` | Journal entry (`account.move`) and line (`account.move.line`) |
-| `addons/account/models/account_journal.py` | Journal configuration |
-| `addons/account/models/account_account.py` | Chart of accounts |
-| `addons/account/models/account_tax.py` | Tax computation |
-| `addons/account/models/account_payment.py` | Payment registration |
-| `addons/account/models/account_reconcile_model.py` | Reconciliation rules |
-
-## Key classes
-
-| Class | File | Brief purpose |
-|-------|------|---------------|
-| `AccountMove` | `account_move.py` | Journal entry — the central accounting document |
-| `AccountMoveLine` | `account_move.py` | Individual debit/credit line |
-| `AccountTax` | `account_tax.py` | Tax definition and computation |
-| `AccountPayment` | `account_payment.py` | Customer/vendor payment |
+> Source-code references record file paths, class names, and method signatures only.
+> Do NOT copy source code into this file. SRC-001 (`odoo/odoo@396bbffbbc89b2db11503feac313c30af8913002`) is the upstream reference.
 
 ---
 
-*Populate with method signatures during Phase 2.*
+## Core files
+
+| File | Purpose |
+|------|---------|
+| `addons/account/models/account_move.py` | `AccountMove` — journal entries, invoices, credit notes |
+| `addons/account/models/account_move_line.py` | `AccountMoveLine` — individual debit/credit lines |
+| `addons/account/models/account_journal.py` | `AccountJournal` — journal configuration |
+| `addons/account/models/account_payment.py` | `AccountPayment` — payment records |
+| `addons/account/models/account_tax.py` | `AccountTax` — tax computation engine |
+
+---
+
+## `AccountMove` (`account_move.py`)
+
+| Class / Method | Line | Purpose |
+|---------------|------|---------|
+| `AccountMove(models.Model)` | 81 | Core journal entry model (`account.move`) |
+| `AccountMove.create(vals_list)` | 2527 | Creates journal entry; generates sequence name |
+| `AccountMove.write(vals)` | 2544 | Updates; enforces lock dates and state constraints |
+| `AccountMove.unlink` | 2644 | Only draft/cancelled entries may be deleted |
+| `AccountMove.action_post` | 4281 | Posts (confirms) journal entry; generates sequence, computes taxes |
+
+---
+
+## Notes
+
+- Journal entries flow: Draft → Posted → (optionally) Reversed
+- `action_post()` is the key state transition method
+- Posted entries are locked; only reversal entries can balance them
+

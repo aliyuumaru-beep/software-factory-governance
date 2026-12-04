@@ -1,6 +1,6 @@
 # OAIS — Master Index
 
-**Status:** PHASE 2 ACQUISITION IN PROGRESS — 79 RST files RETRIEVED across 15 domains (DEC-023)
+**Status:** PHASE 2 NEAR-COMPLETE — 79 RST + 11 source-code refs + OCA index (3/5) RETRIEVED (DEC-023)
 **Decision:** DEC-013
 **Last updated:** 2026-12-04
 
@@ -31,7 +31,9 @@ The Status column shows whether content has been acquired:
 | Model inheritance (classical, delegation, prototype) | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
 | Computed and related fields | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
 | Onchange and constraints | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
-| Source-code reference | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` | REGISTERED | — | — |
+| Source-code reference | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` | RETRIEVED | — | — |
+| Source-code reference (inheritance) | `source-code-refs/v17/community/framework/MODEL_INHERITANCE_REFERENCES.md` | RETRIEVED | — | — |
+| Source-code reference (module loading) | `source-code-refs/v17/community/framework/MODULE_LOADING_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation (ORM) | `official-docs/v17/architecture/orm.rst` | RETRIEVED | — | — |
 | Official documentation (module structure) | `official-docs/v17/architecture/module.rst` | RETRIEVED | — | — |
 | Official documentation (mixins) | `official-docs/v17/architecture/mixins.rst` | RETRIEVED | — | — |
@@ -44,7 +46,7 @@ The Status column shows whether content has been acquired:
 | Access rights model (groups, ACL) | `security/ACCESS_RIGHTS_MODEL.md` | REGISTERED | — | — |
 | Record rules | `security/RECORD_RULES.md` | REGISTERED | — | — |
 | Portal and API security | `security/PORTAL_AND_API_SECURITY.md` | REGISTERED | — | — |
-| Security enforcement in source | `source-code-refs/v17/community/framework/SECURITY_ENFORCEMENT_REFERENCES.md` | REGISTERED | — | — |
+| Security enforcement in source | `source-code-refs/v17/community/framework/SECURITY_ENFORCEMENT_REFERENCES.md` | RETRIEVED | — | — |
 | Security checklist | `security/SECURITY_CHECKLIST.md` | REGISTERED | — | — |
 | Official documentation | `official-docs/v17/architecture/security.rst` | RETRIEVED | — | — |
 
@@ -55,7 +57,7 @@ The Status column shows whether content has been acquired:
 | View types and structure | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | QWeb templates | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | OWL components (v17+) | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
-| Web client source reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | REGISTERED | — | — |
+| Web client source reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation (OWL/frontend) | `official-docs/v17/architecture/frontend.rst` | RETRIEVED | — | — |
 | Official documentation (UI reference) | `official-docs/v17/architecture/user_interface.rst` | RETRIEVED | — | — |
 
@@ -75,7 +77,7 @@ The Status column shows whether content has been acquired:
 | Automated actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
 | Scheduled actions (cron) | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
 | Server actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
-| Source-code reference | `source-code-refs/v17/community/business-logic/AUTOMATION_SCHEDULED_JOBS_REFERENCES.md` | REGISTERED | — | — |
+| Source-code reference | `source-code-refs/v17/community/business-logic/AUTOMATION_SCHEDULED_JOBS_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation (actions/server actions) | `official-docs/v17/architecture/actions.rst` | RETRIEVED | — | — |
 | Official documentation (data/XML records) | `official-docs/v17/architecture/data.rst` | RETRIEVED | — | — |
 | Official documentation (reports/QWeb) | `official-docs/v17/architecture/reports.rst` | RETRIEVED | — | — |
@@ -89,7 +91,7 @@ The Status column shows whether content has been acquired:
 | Reconciliation | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
 | Multi-currency | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
 | Community vs Enterprise differences | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
-| Accounting engine source reference | `source-code-refs/v17/community/business-logic/ACCOUNTING_ENGINE_REFERENCES.md` | REGISTERED | — | — |
+| Accounting engine source reference | `source-code-refs/v17/community/business-logic/ACCOUNTING_ENGINE_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Accounting setup / chart of accounts | `official-docs/v17/functional/accounting/get_started.rst` | RETRIEVED | — | — |
 | Official docs — Customer invoices and credit notes | `official-docs/v17/functional/accounting/customer_invoices.rst` | RETRIEVED | — | — |
 | Official docs — Vendor bills and payment terms | `official-docs/v17/functional/accounting/vendor_bills.rst` | RETRIEVED | — | — |
@@ -106,7 +108,7 @@ The Status column shows whether content has been acquired:
 | Valuation methods (FIFO, AVCO, standard) | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
 | Lot and serial number tracking | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
 | Multi-warehouse and routes | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
-| Stock source reference | `source-code-refs/v17/community/business-logic/STOCK_MOVEMENTS_REFERENCES.md` | REGISTERED | — | — |
+| Stock source reference | `source-code-refs/v17/community/business-logic/STOCK_MOVEMENTS_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Product management overview (toctree) | `official-docs/v17/functional/inventory/product_management.rst` | RETRIEVED | — | — |
 | Official docs — Product configuration | `official-docs/v17/functional/inventory/product_management/configure.rst` | RETRIEVED | — | — |
 | Official docs — Lot and serial number tracking | `official-docs/v17/functional/inventory/product_management/product_tracking.rst` | RETRIEVED | — | — |
@@ -125,7 +127,7 @@ The Status column shows whether content has been acquired:
 | Bill of materials and routing | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
 | Work orders and workcenter | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
 | By-products and scrap | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
-| Manufacturing engine source reference | `source-code-refs/v17/community/business-logic/MANUFACTURING_ENGINE_REFERENCES.md` | REGISTERED | — | — |
+| Manufacturing engine source reference | `source-code-refs/v17/community/business-logic/MANUFACTURING_ENGINE_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Manufacturing basic setup overview (toctree) | `official-docs/v17/functional/manufacturing/basic_setup.rst` | RETRIEVED | — | — |
 | Official docs — Bill of Materials configuration | `official-docs/v17/functional/manufacturing/basic_setup/bill_configuration.rst` | RETRIEVED | — | — |
 | Official docs — Configure manufacturing products | `official-docs/v17/functional/manufacturing/basic_setup/configure_manufacturing_product.rst` | RETRIEVED | — | — |
@@ -146,7 +148,7 @@ The Status column shows whether content has been acquired:
 | Purchase orders and approval | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
 | Replenishment rules (make-to-order, reorder) | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
 | Vendor management | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
-| Procurement source reference | `source-code-refs/v17/community/business-logic/PROCUREMENT_REFERENCES.md` | REGISTERED | — | — |
+| Procurement source reference | `source-code-refs/v17/community/business-logic/PROCUREMENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Manage deals overview (toctree) | `official-docs/v17/functional/procurement/manage_deals.rst` | RETRIEVED | — | — |
 | Official docs — Request for quotation and purchase orders | `official-docs/v17/functional/procurement/manage_deals/rfq.rst` | RETRIEVED | — | — |
 | Official docs — Manage purchase orders | `official-docs/v17/functional/procurement/manage_deals/manage.rst` | RETRIEVED | — | — |
@@ -163,7 +165,7 @@ The Status column shows whether content has been acquired:
 | Sales order lifecycle | `intelligence/v17/functional/SALES.md` | REGISTERED | — | — |
 | Pricelist and discount | `intelligence/v17/functional/SALES.md` | REGISTERED | — | — |
 | Sales–purchase–inventory integration | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
-| Sales and purchase source reference | `source-code-refs/v17/community/business-logic/SALES_PURCHASE_REFERENCES.md` | REGISTERED | — | — |
+| Sales and purchase source reference | `source-code-refs/v17/community/business-logic/SALES_PURCHASE_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Quotation management overview (toctree) | `official-docs/v17/functional/sales/send_quotations.rst` | RETRIEVED | — | — |
 | Official docs — Create quotations and sales orders | `official-docs/v17/functional/sales/send_quotations/create_quotations.rst` | RETRIEVED | — | — |
 | Official docs — Quotation templates | `official-docs/v17/functional/sales/send_quotations/quote_template.rst` | RETRIEVED | — | — |
@@ -246,12 +248,12 @@ The Status column shows whether content has been acquired:
 
 | Domain | Index file | Status |
 |--------|-----------|--------|
-| Accounting | `oca/v17/accounting/README.md` | REGISTERED |
-| Inventory | `oca/v17/inventory/README.md` | REGISTERED |
-| Manufacturing | `oca/v17/manufacturing/README.md` | REGISTERED |
-| HR | `oca/v17/hr/README.md` | REGISTERED |
-| Project | `oca/v17/project/README.md` | REGISTERED |
-| All modules | `oca/MODULE_INDEX.md` | REGISTERED |
+| Accounting | `oca/v17/accounting/README.md` | RETRIEVED |
+| Inventory | `oca/v17/inventory/README.md` | RETRIEVED |
+| Manufacturing | `oca/v17/manufacturing/README.md` | RETRIEVED |
+| HR | `oca/v17/hr/README.md` | PARTIAL |
+| Project | `oca/v17/project/README.md` | PARTIAL |
+| All modules | `oca/MODULE_INDEX.md` | RETRIEVED |
 
 ---
 

@@ -1,6 +1,6 @@
 # OAIS — Source Register
 
-**Status:** ACTIVE — 13 sources registered (SRC-001 through SRC-013); acquisition in progress per DEC-023.
+**Status:** ACTIVE — 18 sources registered (SRC-001 through SRC-018); RST acquisition COMPLETE; source-code refs COMPLETE; OCA index PARTIAL (3/5 fully retrieved).
 **Decision:** DEC-013
 **Last updated:** 2026-12-04
 
@@ -81,7 +81,7 @@ per-row URL and Licence as the schema requires.
 
 | SRC-ID | Title | Publisher | Odoo Version | Edition | Topic | Doc Type | Date Accessed | Status | OAIS File |
 |--------|-------|-----------|--------------|---------|-------|----------|---------------|--------|-----------|
-| SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py) | Odoo S.A. | 17 | Community | ORM / Framework | `SOURCE_CODE` | 2026-12-02 | `REGISTERED` | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` |
+| SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py, http.py) and `addons` (account, stock, mrp, sale, purchase, base_automation, base) | Odoo S.A. | 17 | Community | ORM / Framework / All domains | `SOURCE_CODE` | 2026-12-04 | `RETRIEVED` | `source-code-refs/v17/community/` (all 11 reference files) |
 | SRC-002 | Odoo 17.0 Official Documentation — developer/reference/backend (orm, http, security, testing, performance, actions, module, mixins, reports, data) | Odoo S.A. | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/` |
 | SRC-003 | Odoo 17.0 Official Documentation — developer/reference (frontend, user_interface, backend, upgrades) | Odoo S.A. | 17 | Community | Views / Upgrades | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/frontend.rst`, `official-docs/v17/upgrades/upgrade.rst` |
 | SRC-004 | Odoo 17.0 Official Documentation — applications/finance/accounting (bank, customer_invoices, get_started, payments, reporting, taxes, vendor_bills) | Odoo S.A. | 17 | Community | Accounting | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/functional/accounting/` |
@@ -95,9 +95,20 @@ per-row URL and Licence as the schema requires.
 | SRC-012 | Odoo 17.0 Official Documentation — applications/websites/website (pages, configuration, web_design, mail_groups) | Odoo S.A. | 17 | Community | Website / Portal | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/website/` |
 | SRC-013 | Odoo 17.0 Official Documentation — administration (on_premise, hosting, odoo_sh, neutralized_database) | Odoo S.A. | 17 | Community | Deployment | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/deployment/` |
 
+| SRC-014 | OCA/account-financial-tools 17.0 — module directory listing | OCA | 17 | Community | Accounting | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/accounting/README.md` |
+| SRC-015 | OCA/stock-logistics-warehouse 17.0 — module directory listing | OCA | 17 | Community | Inventory | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/inventory/README.md` |
+| SRC-016 | OCA/manufacture 17.0 — module directory listing | OCA | 17 | Community | Manufacturing | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/manufacturing/README.md` |
+| SRC-017 | OCA/hr 17.0 — commit SHA recorded; module list pending rate limit | OCA | 17 | Community | HR | `OCA_README` | 2026-12-04 | `REGISTERED` | `oca/v17/hr/README.md` |
+| SRC-018 | OCA/project 17.0 — commit SHA recorded; module list pending rate limit | OCA | 17 | Community | Project | `OCA_README` | 2026-12-04 | `REGISTERED` | `oca/v17/project/README.md` |
+
 **Repository commit pins:**
-- `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02)
-- `odoo/odoo 17.0` — commit `396bbffbbc89b2db11503feac313c30af8913002` (accessed 2026-12-02; SRC-001)
+- `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02; SRC-002–SRC-013)
+- `odoo/odoo 17.0` — commit `396bbffbbc89b2db11503feac313c30af8913002` (accessed 2026-12-04; SRC-001)
+- `OCA/account-financial-tools 17.0` — commit `8a83b97d6180b72dd41249e016d3e171aed47e3a` (accessed 2026-12-04; SRC-014)
+- `OCA/stock-logistics-warehouse 17.0` — commit `63baf7bbe32623ca450a112f35d46bb6103cf1c9` (accessed 2026-12-04; SRC-015)
+- `OCA/manufacture 17.0` — commit `6bb798c12b0a9cf863914f1d8d1a249275e99523` (accessed 2026-12-04; SRC-016)
+- `OCA/hr 17.0` — commit `f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f` (accessed 2026-12-04; SRC-017)
+- `OCA/project 17.0` — commit `5dd0fcabe8b544ffa88423a72a4c8f20f387d552` (accessed 2026-12-04; SRC-018)
 
 **Licence notes (all OFFICIAL_DOCS entries):** CC BY-NC-SA 4.0. Stored internally in a private repository. Do not publish externally without replacing RST/HTML with summaries. See `official-docs/v17/README.md` for the repo-public constraint.
 

@@ -27,8 +27,14 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `odoo-architecture-intelligence/official-docs/v17/performance/performance.rst` — performance reference (Domain 13)
 - `odoo-architecture-intelligence/official-docs/v17/upgrades/upgrade.rst` — upgrade reference (Domain 15)
 - `odoo-architecture-intelligence/official-docs/v17/deployment/` — 4 RST files: on-premise deployment, hosting overview, Odoo.sh overview, neutralized database (Domain 14)
-- `odoo-architecture-intelligence/source-code-refs/v17/community/framework/ORM_REFERENCES.md` — pending (Phase 2 acquisition covers official-docs RST only; source-code reference population is next)
-- `odoo-architecture-intelligence/SOURCE_REGISTER.md` — SRC-001 through SRC-013 registered with upstream commit pins and licence notes (SRC-001 downgraded to REGISTERED — ORM source-code reference not yet populated)
+- `odoo-architecture-intelligence/source-code-refs/v17/community/` — all 11 reference files populated from `odoo/odoo@396bbff`: framework (ORM, model inheritance, module loading, security) and business-logic (accounting, automation/cron, manufacturing, procurement, sales/purchase, stock movements, web client/HTTP)
+- `odoo-architecture-intelligence/SOURCE_REGISTER.md` — SRC-001 through SRC-018 registered with upstream commit pins and licence notes
+- `odoo-architecture-intelligence/oca/v17/accounting/README.md` — 16 modules from `OCA/account-financial-tools@8a83b97`
+- `odoo-architecture-intelligence/oca/v17/inventory/README.md` — 16 modules from `OCA/stock-logistics-warehouse@63baf7b`
+- `odoo-architecture-intelligence/oca/v17/manufacturing/README.md` — 15 modules from `OCA/manufacture@6bb798c`
+- `odoo-architecture-intelligence/oca/v17/hr/README.md` — PARTIAL: commit SHA `f4e0c5e` recorded; module list pending API rate limit
+- `odoo-architecture-intelligence/oca/v17/project/README.md` — PARTIAL: commit SHA `5dd0fca` recorded; module list pending API rate limit
+- `odoo-architecture-intelligence/oca/MODULE_INDEX.md` — master OCA index with 3/5 domains populated
 
 ### Updated
 
