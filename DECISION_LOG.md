@@ -149,7 +149,7 @@ DEC-023 Deliverable #3 specifies "a summary from each module's README.md
 and `__manifest__.py`." Due to GitHub API rate limiting and time constraints
 during Phase 2, all five OCA domain indexes were acquired from GitHub
 directory listings (`gh api repos/OCA/{repo}/contents`) rather than from
-individual module README.md or __manifest__.py files. Module descriptions
+individual module `README.md` or `__manifest__.py` files. Module descriptions
 in `oca/v17/*/README.md` are therefore inferred from directory names, not
 extracted from official module documentation. Each OCA README carries a
 `## Notes` disclosure. Full manifest-sourced descriptions are deferred to
