@@ -95,6 +95,11 @@ as defined in ACQUISITION_PLAN.md §10:
 - `INDEX.md` must be updated in the same commit as any new document (ACQUISITION_PLAN.md §4).
 - If the repository is made public in the future, `official-docs/v17/` RST/HTML must be
   replaced with summaries before the visibility change.
+- **Checksum optionality (execution amendment, 2026-12-04):** ACQUISITION_PLAN.md §5
+  originally required checksums for all RETRIEVED entries. During Phase 2 batch RST
+  acquisition, the upstream commit pin (`odoo/documentation@fbf3e3a`) is the integrity
+  anchor; file-level SHA-256 checksums are optional for batch OFFICIAL_DOCS from a
+  single commit pin. SOURCE_REGISTER.md schema amended accordingly.
 - When `feat/agent-framework-migration` (DEC-021/022) merges to main before this branch,
   a `DECISION_LOG.md` merge conflict will arise; resolve by keeping both DEC-015–022
   and DEC-023.

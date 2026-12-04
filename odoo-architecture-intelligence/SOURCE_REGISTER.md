@@ -1,8 +1,8 @@
 # OAIS — Source Register
 
-**Status:** Schema defined — no sources registered yet.
+**Status:** ACTIVE — 13 sources registered (SRC-001 through SRC-013); acquisition in progress per DEC-023.
 **Decision:** DEC-013
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-04
 
 This register is the single authoritative record of every source used or identified within the OAIS. Every document in this knowledge base that cites a source must reference an entry here by its SRC-xxx identifier.
 
@@ -37,6 +37,20 @@ Retrieval alone does not imply technical verification. SOURCE_VERIFIED requires 
 | `BLOG` | Technical blog post |
 | `BOOK` | Published technical book |
 | `INTERNAL` | Software Factory internal document |
+
+---
+
+## Schema amendment — batch RST acquisition (DEC-023)
+
+For batch RST acquisition from a single upstream repository and commit, the `URL` and
+`Licence` fields may be consolidated into a collective footer note rather than repeated
+per row. The footer must include: (a) the canonical repository URL, (b) the pinned commit
+SHA, (c) the licence identifier, and (d) any redistribution constraints. This amendment
+applies only to `OFFICIAL_DOCS` and `SOURCE_CODE` entries within the same commit pin.
+Individual entries that cannot be grouped (e.g. OCA repos, blog posts) must include
+per-row URL and Licence as the schema requires.
+
+**Amendment date:** 2026-12-04 | **Authority:** G2 condition resolution, DEC-023 execution
 
 ---
 

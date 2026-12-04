@@ -1,6 +1,6 @@
 # OAIS — Master Index
 
-**Status:** PHASE 2 ACQUISITION IN PROGRESS — 79 RST files RETRIEVED across 14 domains (DEC-023)
+**Status:** PHASE 2 ACQUISITION IN PROGRESS — 79 RST files RETRIEVED across 15 domains (DEC-023)
 **Decision:** DEC-013
 **Last updated:** 2026-12-04
 
