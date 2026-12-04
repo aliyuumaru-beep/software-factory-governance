@@ -21,32 +21,32 @@ oais:date: 2026-12-04
 
 Module directories at commit `f4e0c5e1`:
 
-| Module | Notes |
-|--------|-------|
-| `hr_accident` | |
-| `hr_announcement` | |
-| `hr_contract_bonus` | |
-| `hr_course` | |
-| `hr_department_code` | |
-| `hr_employee_age` | |
-| `hr_employee_calendar_planning` | |
-| `hr_employee_document` | |
-| `hr_employee_document_from_applicant` | |
-| `hr_employee_firstname` | |
-| `hr_employee_id` | |
-| `hr_employee_language` | |
-| `hr_employee_medical_examination` | |
-| `hr_employee_partner_external` | |
-| `hr_employee_ppe` | |
-| `hr_employee_relative` | |
-| `hr_employee_second_lastname` | |
-| `hr_employee_ssn` | |
-| `hr_job_category` | |
-| `hr_personal_equipment_request` | |
-| `hr_personal_equipment_request_tier_validation` | |
-| `hr_professional_category` | |
-| `hr_study` | |
-| `hr_work_entry_profile` | |
+| Module | Description |
+|--------|-------------|
+| `hr_accident` | Track and manage workplace accident records per employee |
+| `hr_announcement` | Post internal HR announcements visible to employees |
+| `hr_contract_bonus` | Add bonus and commission lines to employee contracts |
+| `hr_course` | Track employee training courses and certification history |
+| `hr_department_code` | Add a short code/reference field to HR departments |
+| `hr_employee_age` | Display employee age computed automatically from birth date |
+| `hr_employee_calendar_planning` | Plan and assign individual work schedules per employee |
+| `hr_employee_document` | Store and manage documents attached to employee records |
+| `hr_employee_document_from_applicant` | Copy applicant attachments to the employee record on hire |
+| `hr_employee_firstname` | Split employee name into separate first-name and last-name fields |
+| `hr_employee_id` | Add a unique identification number field to employees |
+| `hr_employee_language` | Record employee language skills and proficiency levels |
+| `hr_employee_medical_examination` | Track periodic medical examination dates and results |
+| `hr_employee_partner_external` | Link an employee to an external (non-portal) res.partner |
+| `hr_employee_ppe` | Manage personal protective equipment (PPE) assignments per employee |
+| `hr_employee_relative` | Record family members and dependants for each employee |
+| `hr_employee_second_lastname` | Add a second surname field to employee records |
+| `hr_employee_ssn` | Store national ID / social security number on the employee record |
+| `hr_job_category` | Classify job positions into named professional categories |
+| `hr_personal_equipment_request` | Request personal equipment through a structured HR workflow |
+| `hr_personal_equipment_request_tier_validation` | Add multi-tier approval to personal equipment requests |
+| `hr_professional_category` | Define and assign professional classification categories to employees |
+| `hr_study` | Record employee educational background and study qualifications |
+| `hr_work_entry_profile` | Define reusable work-entry type profiles for payroll computation |
 
 **Source:** `gh api repos/OCA/hr/contents?ref=f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f --jq '.[] | select(.type=="dir") | .name'`
 
