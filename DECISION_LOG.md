@@ -7,10 +7,6 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 ---
 
 ## DEC-023
-
-**Date:** 2026-12-02
-**Type:** `ARCHITECTURE`
-**Status:** ACTIVE
 **Made By:** Human Sponsor (Aliyu Umaru) — A1 Architecture Governor
 **PR Reference:** feat/oais-phase-2
 
@@ -134,7 +130,277 @@ within Phase 2 on the same branch. `oca/v17/hr/README.md` and
 
 ### Related Entries
 DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)
+---
 
+## DEC-022
+**Made By:** Human Sponsor / Claude Sonnet 4.6
+**Work Item:** DEC-021 (governing retroactive exception)
+**PR Reference:** feat/agent-framework-migration
+
+### Title
+Adopt project-level governance enforcement hook as a fallback layer for machines where the user-level governance gateway is not installed.
+
+### Context
+The Software Factory governance gateway is installed at the user level on the sponsor's development machine. If this repository is cloned on a machine where the gateway is absent, the governance write-block would not activate. The migration batch (DEC-015 through DEC-020) introduced `.claude/settings.json` and `.claude/hooks/gov_bootstrap.sh` as a project-level fallback: when the user-level gateway is absent, the project-level hook blocks all write operations and displays installation instructions.
+
+### Decision
+Formally adopt `.claude/hooks/gov_bootstrap.sh` and `.claude/settings.json` as registered governance infrastructure for this repository (REG-010). The hook implements two-layer guard logic: (1) if the user-level governance gateway is detected, the hook exits quietly — the user-level layer handles enforcement; (2) if the gateway is absent, all writes are blocked and the contributor is directed to install the governance gateway.
+
+**Security notes (per G3 conditions C-004 and C-005):**
+- **Environment variable path override (lines 5–6):** The `GOV_HOME` variable allows governance gateway installation at a non-default path. This is an intentional design provision for non-standard installations. No production concern on this solo-developer repository. Risk accepted by sponsor.
+- **Case-pattern allowlist breadth / write-via-chaining (line 18):** Read-only command patterns use infix matching (e.g., `*install.sh*`), which is broader than strict anchored matching. A command string containing an allowed infix pattern followed by a chained operator and a write command (e.g., `ls; rm -rf /`) would match and pass the hook's block. Write-via-chaining is therefore an accepted risk. The project-level hook is a defence-in-depth fallback; the user-level governance gateway is the primary enforcement layer and applies independent checking. Pattern tightening is deferred to Phase 4 security hardening. Risk accepted by sponsor.
+
+### Deliverables Produced
+1. `.claude/hooks/gov_bootstrap.sh` — project-level fallback enforcement hook
+2. `.claude/settings.json` — project-level Claude Code hook configuration
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| User-level hook only | Does not protect the repository if cloned on an ungoverned machine |
+| README instruction only | Passive; a contributor can proceed without reading it |
+
+### Consequences
+- Any machine cloning this repository without the governance gateway will be blocked from making writes in Claude Code sessions.
+- Two accepted security risks are formally documented (see above) and will be revisited at Phase 4.
+
+### Related Entries
+DEC-021 (retroactive batch exception), DEC-014 (governance infrastructure onboarding)
+
+---
+
+## DEC-021
+
+**Date:** 2026-12-02
+**Type:** `GOVERNANCE_EXCEPTION`
+**Status:** ACTIVE
+**Made By:** Human Sponsor / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration
+
+### Title
+Migration batch (DEC-015 through DEC-020, 82 files, original commit 2026-11-11) is retroactively governed under a one-time exception, analogous to DEC-007.
+
+### Context
+Between 2026-06-25 and 2026-06-26, the sponsor produced a substantial body of work: AOP-013 Execution Authority Framework, AOP-014 Development Environment Trust Profile, AOP-015 Governance Approval Register Standard, the Autonomous Agent Team standards library, associated templates, and onboarding updates. This work was committed locally on 2026-11-11 (commit `1716c9b`) before the governance gate was enforced on this machine. The commit was never pushed to `origin/main`.
+
+When the OAIS Phase 1 work was merged (PR #6, 2026-11-25), it created a DEC number collision — the OAIS session independently assigned DEC-013 and DEC-014. The migration content has now been placed on a proper feature branch (`feat/agent-framework-migration`) with renumbered entries (DEC-013→015 through DEC-018→020) and is passing through the full governance gate for the first time.
+
+This situation is structurally analogous to DEC-007 (the bootstrap paradox): the work pre-dates the enforcement mechanism that now governs it.
+
+### Decision
+The migration batch (original commit `1716c9b`, 2026-11-11, covering DEC-015 through DEC-020, 82 files) is granted a one-time retroactive governance exception. The exception covers the following enhancements only: AOP-013, AOP-014, AOP-015, Autonomous Agent Team standards library. No further content may be introduced under this exception. All subsequent changes must go through the full governance standard from inception.
+
+This exception does not set a precedent for future ungoverned work. Any future migration of ungoverned content requires a fresh exception decision logged before the PR is opened.
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| Discard the migration content | Loss of substantial, high-quality governance work (AOP-013 through AOP-015) with no compensating benefit |
+| Force-merge to main without governance review | Contravenes the gate established to prevent exactly this pattern |
+| Split into 6 separate governed work items retroactively | Artificial overhead; the work was produced as a coherent batch; splitting adds no governance value |
+
+### Consequences
+- All 82 files and 6 decisions in the migration batch are now under governance and traceable.
+- The process gap identified by G3 (E1) is closed. No retroactive exception remains open after this PR merges.
+- Future development on AOP-013 (Phase C), AOP-014, and AOP-015 proceeds under full governance.
+
+### Related Entries
+DEC-007 (bootstrap exception precedent), DEC-015 through DEC-020, DEC-022 (enforcement hook decision)
+
+---
+
+## DEC-020
+
+**Date:** 2026-06-26
+**Type:** `GOVERNANCE_STANDARD`
+**Status:** ACTIVE
+**Made By:** A1 Master Orchestrator — Human Sponsor ratified
+**Enhancement Ref:** AOP-015
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+
+### Title
+AOP-015 Governance Approval Register Standard — new mandatory Software Factory governance artifact providing single executive view of all decisions, grouped by business department.
+
+### Context
+Governance decisions are distributed across DECISION_LOG.md, IMPLEMENTATION_HISTORY.md, GOVERNANCE_GATE_REPORT.md, Work Package Exit Gate Reports, Governance Review Reports, and AOP-013 Authority Registers. This makes it difficult for the Sponsor or Executive Management to understand what decisions have been taken, why, which department they affect, and whether they remain active.
+
+### Decision
+Create and adopt the Governance Approval Register as a mandatory Software Factory governance standard. Every Software Factory product must contain `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md`, initialised from `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md`. The register provides a single consolidated executive view grouped by department. Every Work Package Exit Gate must include "Update Governance Approval Register" as a mandatory acceptance criterion.
+
+### Deliverables Produced
+1. `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md` — blank reusable template
+2. `governance/GOVERNANCE_STANDARD.md` — updated to include GAR as mandatory artifact (§3.2)
+3. `onboarding/AI_ONBOARDING_STANDARD.md` — updated to include GAR in mandatory onboarding sequence (Step 7)
+4. `onboarding/PROJECT_CONTINUITY_BRIEFING_TEMPLATE.md` — updated to reference GAR
+5. `templates/PEF_WORK_PACKAGE_TEMPLATE.md` — updated to include GAR update as mandatory exit gate AC
+
+### Consequences
+- All new Software Factory projects automatically include the GAR in their repository scaffold
+- No Work Package may close without updating the GAR
+- AI agents must read the GAR during the mandatory onboarding sequence (Step 7)
+- Executive Continuity Briefings must reference the GAR for decision history
+
+### Related Entries
+DEC-015 (AOP-013 authority framework), DEC-016 (AOP-013 adoption), DEC-019 (AOP-014 trust profile)
+
+---
+
+## DEC-019
+
+**Date:** 2026-06-26
+**Type:** `GOVERNANCE_POLICY`
+**Status:** ACTIVE
+**Made By:** Human Sponsor
+**Decision Ref:** DEC-AOP014-001
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+
+### Title
+AOP-014 Development Environment Trust Profile — ADOPT — NADF ONLY. Level A whitelist deployed to `/nadf_erp/.claude/settings.json`.
+
+### Context
+AOP-014 (DEC-018) defined a three-level command classification framework. The Human Sponsor reviewed the framework and issued a conditional adoption decision: deploy Level A whitelist to NADF only, pending evidence from production usage before broader rollout.
+
+### Decision
+Adopt AOP-014 Level A whitelist for NADF development environment. Deploy to `/nadf_erp/.claude/settings.json`. Deployment record stored at `enhancements/AOP-014/07_DEPLOYMENT_RECORD_NADF.md`.
+
+### Consequences
+- NADF gains automatic approval for Level A (read-only, non-destructive) commands
+- FamOil and WamaCare adoption deferred until NADF evidence is reviewed
+- Trust profile subject to quarterly review
+
+### Related Entries
+DEC-018 (AOP-014 design), DEC-015 (AOP-013 framework)
+
+---
+
+## DEC-018
+
+**Date:** 2026-06-25
+**Type:** `ARCHITECTURE`
+**Status:** DESIGN COMPLETE — AWAITING SPONSOR ADOPTION DECISION
+**Made By:** A1 Master Orchestrator
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+
+### Title
+AOP-014 Development Environment Trust Profile — three-level command classification for Claude Code approval behaviour across all Software Factory pods.
+
+### Context
+AOP-013 Execution Authority Framework (DEC-015) introduced structured authority grants for AI agents. A parallel concern is the volume of approval prompts generated by Claude Code for routine shell commands. AOP-014 addresses this by classifying every command type as Level A (auto-approve), Level B (soft-approve with timeout), or Level C (always-confirm).
+
+### Decision
+Design and adopt the AOP-014 three-level classification. Deliverables stored under `enhancements/AOP-014/`. Adoption decision deferred to per-pod review (see DEC-019).
+
+### Consequences
+- Provides a standard framework for configuring Claude Code trust levels across all pods
+- Level A commands approved without prompt; Level C always require human confirmation
+- Each pod adopts via its own `.claude/settings.json`
+
+### Related Entries
+DEC-015 (AOP-013 framework), DEC-019 (AOP-014 NADF adoption)
+
+---
+
+## DEC-017
+
+**Date:** 2026-06-25
+**Type:** `GOVERNANCE_EXCEPTION`
+**Status:** ACTIVE
+**Made By:** A1 Master Orchestrator (compiled from G1/G2/G3 reviews)
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+
+### Title
+Phase B Governance Review: CONDITIONAL PASS — pilot suspended pending resolution of G3-CON-001 (Mode field in register template) and G3-CON-002 (A1 protocol acknowledgement).
+
+### Context
+Phase B Governance Review was conducted by G1, G2, and G3 as independent instances. G1 and G2 passed with minor conditions. G3 raised two blocking conditions: the Mode field in the register template was ambiguous, and the A1 protocol acknowledgement was missing. The consolidated verdict is CONDITIONAL PASS: pilot may not start until both conditions are resolved.
+
+### Decision
+Accept CONDITIONAL PASS. Resolve G3-CON-001 and G3-CON-002 before pilot activation. Remediation report stored at `enhancements/AOP-013/phase-b/PHASE_B_REMEDIATION_REPORT.md`.
+
+### Consequences
+- Pilot start date deferred until conditions resolved
+- G3 verification required after remediation
+- Phase B consolidated decision stored at `enhancements/AOP-013/phase-b/PHASE_B_CONSOLIDATED_DECISION.md`
+
+### Related Entries
+DEC-016 (AOP-013 conditional adoption), DEC-015 (AOP-013 architecture)
+
+---
+
+## DEC-016
+
+**Date:** 2026-06-25
+**Type:** `GOVERNANCE_EXCEPTION`
+**Status:** ACTIVE
+**Made By:** Human Sponsor
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+
+### Title
+AOP-013 approved ADOPT WITH CONDITIONS — advisory-mode pilot on NADF WP-03/WP-04; no core modification; no delivery modification; portfolio rollout suspended until exit criteria met.
+
+### Context
+Following review of the AOP-013 Adoption Recommendation (document 12), the Human Sponsor issued a conditional adoption decision. The conditions modify the original Phase C pilot plan (which targeted WP-02) and add a critical safety constraint: all Execution Authority decisions during the pilot are advisory and non-binding. This allows the framework to be validated without risking delivery delays if the framework produces incorrect decisions.
+
+### Decision
+Proceed with AOP-013 Phase B (Governance Review) and Phase C (Pilot) under five binding conditions:
+
+1. No Agent OS core modification during pilot
+2. No NADF delivery modification
+3. Advisory mode only — authority decisions are non-binding until Pilot Graduation
+4. Pilot window is WP-03 and WP-04 (not WP-02 as originally planned)
+5. No portfolio rollout until exit criteria met and separate Sponsor activation issued
+
+### Consequences
+- Phase B Governance Review Package, Pilot Activation Package, Success Metrics Dashboard, Rollback Procedure, and Pilot Exit Criteria produced
+- Pilot uses advisory mode — D2 continues v1.0 Human Sponsor approval; A1 issues advisory grants in parallel for validation
+- Binding mode requires separate Sponsor decision after pilot GRADUATE outcome
+- FamOil and WamaCare adoption remain suspended
+
+### Related Entries
+DEC-015 (AOP-013 architecture decision), IMP-010 (Phase A delivery)
+
+---
+
+## DEC-015
+
+**Date:** 2026-06-25
+**Type:** `ARCHITECTURE`
+**Status:** ACTIVE
+**Made By:** Software Factory Governance Authority / A1 Master Orchestrator
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+
+### Title
+AOP-013 Execution Authority Framework approved for design phase — Agent OS v2.0 execution authority model replaces ad-hoc human approval of routine implementation tasks.
+
+### Context
+Agent OS v1.0 demonstrated governance-based delivery across NADF WP-01. Every execution action required Human Sponsor confirmation before D2 could proceed. This is correct for an initial pilot but creates a scalability bottleneck that prevents concurrent multi-project portfolio delivery (A1-NADF, A1-FamOil, A1-WamaCare operating simultaneously).
+
+AOP-013 was initiated to formally replace Human Sponsor task-level approval with structured, governance-driven authority grants (EA-1 through EA-6). The Human Sponsor transitions from operational gatekeeper to strategic decision-maker.
+
+### Decision
+Proceed with AOP-013 Execution Authority Framework design. All 12 deliverables are complete and stored under `enhancements/AOP-013/`. Phase B (Governance Review) and Phase C (NADF Pilot on WP-02) are approved to proceed.
+
+The framework introduces six authority classes (EA-1 Documentation through EA-6 Production). EA-1 through EA-5 can be granted by A1 after governance review. EA-6 is permanently reserved for the Human Sponsor.
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| Continue with v1.0 human approval model | Acceptable for one project; not acceptable for portfolio-scale delivery (three concurrent pods); Phase 5 and Phase 6 roadmap targets are unreachable |
+| Remove governance reviews entirely; full autonomy | Governance rigour is a non-negotiable principle; removing reviews would bypass risk controls and audit trail requirements |
+| Partial adoption (EA-1/EA-2 only) | Insufficient to remove the bottleneck; EA-3/EA-4 module installation and configuration are the most common bottleneck tasks |
+
+### Consequences
+- Agent OS v1.0 continues as-is until Phase B governance review completes
+- NADF WP-02 is designated as the pilot work package for Phase C
+- All twelve deliverables are committed to `enhancements/AOP-013/`
+- ACTIVE_AGENT_CONFIGURATION.md will be incremented to v2.0 after Phase B/C complete
+- Human Sponsor involvement reduced to: phase gates, scope changes, EA-6, escalation triggers
+
+### Related Entries
+DEC-001 (governance as standalone repo), DEC-002 (four-layer model)
 ---
 
 ## DEC-013

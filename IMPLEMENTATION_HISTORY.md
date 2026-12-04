@@ -59,7 +59,168 @@ version-pinned and registered in SOURCE_REGISTER.md.
 
 ### References
 DEC-023, IMP-009 (Phase 1), DEC-013
+---
 
+## IMP-013
+
+**Date:** 2026-06-26
+**Type:** `GOVERNANCE_UPDATE`
+**Status:** COMPLETE
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+**Work Item:** DEC-020
+
+### Title
+AOP-015 Governance Approval Register Standard — template, governance standard update, onboarding update, continuity template update, work package template update.
+
+### Description
+AOP-015 creates a mandatory consolidated executive view of all governance decisions for every Software Factory project. Five files were produced or updated to embed the standard across the governance lifecycle.
+
+### Scope
+
+| Deliverable | Change |
+|-------------|--------|
+| `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md` | New — blank reusable GAR template |
+| `governance/GOVERNANCE_STANDARD.md` | §3.2 added — Mandatory Governance Documents; GAR as required artifact |
+| `onboarding/AI_ONBOARDING_STANDARD.md` | Step 7 (read GAR) inserted; former Step 7 renumbered Step 8 |
+| `onboarding/PROJECT_CONTINUITY_BRIEFING_TEMPLATE.md` | §3 (Governance Approval Register) inserted; subsequent sections renumbered §4–§11 |
+| `templates/PEF_WORK_PACKAGE_TEMPLATE.md` | Mandatory Exit Gate Requirement section added; AC-GAR row added to checklist; v1.1 |
+
+### Outstanding Issues
+- None — all five deliverables complete and consistent.
+
+### References
+DEC-020, IMP-012 (enforcement hook), IMP-010 (AOP-013 Phase A)
+
+---
+
+## IMP-012
+
+**Date:** 2026-06-25
+**Type:** `INFRASTRUCTURE`
+**Status:** COMPLETE
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+**Work Item:** DEC-015 / DEC-018 / DEC-022
+
+### Title
+AOP-014 Development Environment Trust Profile + Autonomous Agent Team standards library + project-level governance enforcement hook.
+
+### Description
+Three infrastructure deliverable groups produced as part of the migration batch:
+
+**AOP-014 (7 files):** Three-level command classification framework (Level A auto-approve, Level B soft-approve, Level C always-confirm) for Claude Code sessions across all Software Factory pods. Level A whitelist deployed to NADF only per DEC-019. Advisory deployment pending evidence review for other pods.
+
+**Autonomous Agent Team (36 files):** 22 Software Factory operating standards (`Autonomous-agent-Team/docs/`), 1 platform profile (Odoo 17 Community), 9 agent prompt templates (A1, D1–D4, G1–G3, Bootstrap), 1 pod template, and active agent configuration. These are factory-wide reusable standards; REG-013 and REG-011.
+
+**Governance enforcement hook (2 files):** `.claude/hooks/gov_bootstrap.sh` and `.claude/settings.json` — project-level fallback layer that blocks writes in Claude Code when the user-level governance gateway is absent. Registered as REG-010 per DEC-022.
+
+### Scope
+
+| Group | Files | Registry |
+|-------|-------|----------|
+| AOP-014 trust profile | 7 (`enhancements/AOP-014/`) | REG-009 |
+| Agent standards library | 24 (`Autonomous-agent-Team/docs/` + `platform-profiles/` + `templates/`) | REG-013 |
+| Agent prompts | 9 (`Autonomous-agent-Team/prompts/`) | REG-011 |
+| Agent configuration | 1 (`ACTIVE_AGENT_CONFIGURATION.md`) | REG-004 |
+| Enforcement hook | 2 (`.claude/`) | REG-010 |
+
+### Post-Delivery Verification
+- **Gateway-present test (PASS):** Hook verified on development machine (governance gateway installed). `gov_bootstrap.sh` exits at line 6 without blocking — confirmed during this delivery session. G2 C-02a.
+- **Gateway-absent test (PENDING):** Test on a machine without the governance gateway is pending a second machine. Expected behaviour: all Write/Edit/Bash calls blocked; installation message displayed. G2 C-02b.
+
+### Outstanding Issues
+- AOP-013 Phase C advisory pilot IN FLIGHT at time of this gate review (pre-dates gate — acknowledged in DEC-021). Advisory-mode constraint (DEC-016) remains binding until formal binding-mode activation decision.
+- AOP-014 deployed to NADF before this gate review (pre-dates gate — acknowledged in DEC-021). Development environment only; no production risk. Quarterly trust profile review due 2026-Q3.
+- Stub standards in `Autonomous-agent-Team/docs/` (stub notices added per G2 C-002) MUST NOT be referenced as authoritative in any delivery decision until expanded. This constraint is binding on AOP-013 Phase C execution and all subsequent work packages referencing the standards library. G2 C-01.
+- `.governance.json` `code_paths` extended to include `enhancements/` (REG-008/009 AOP-013/014) and `.claude/` (REG-010 enforcement hook). Both additions effective from this delivery. G2 C-03.
+
+### References
+DEC-015 (AOP-013 framework), DEC-018 (AOP-014 design), DEC-019 (AOP-014 NADF adoption), DEC-022 (enforcement hook), IMP-013 (AOP-015), IMP-011 (AOP-013 Phase B)
+
+---
+
+## IMP-011
+
+**Date:** 2026-06-25
+**Type:** `GOVERNANCE_UPDATE`
+**Status:** COMPLETE
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+**Work Item:** DEC-016
+
+### Title
+AOP-013 Phase B Package produced — Governance Review Package, Pilot Activation Package, Success Metrics Dashboard, Rollback Procedure, Pilot Exit Criteria.
+
+### Description
+Following Sponsor Decision AOP-013-SD-001 (ADOPT WITH CONDITIONS / DEC-016), five Phase B deliverables were produced and placed under `enhancements/AOP-013/phase-b/`. The deliverables incorporate all five Sponsor conditions, with advisory mode as the primary safety condition for the pilot.
+
+### Scope
+
+**New directory: `enhancements/AOP-013/phase-b/` (6 files)**
+
+| File | Content |
+|------|---------|
+| `00_PHASE_B_INDEX.md` | Phase B index and sequence |
+| `00_SPONSOR_DECISION.md` | Formal record of ADOPT WITH CONDITIONS decision |
+| `01_GOVERNANCE_REVIEW_PACKAGE.md` | G1/G2/G3 review checklists; advisory mode compatibility; OBS-001/002/003 |
+| `02_NADF_PILOT_ACTIVATION_PACKAGE.md` | Advisory mode definition; per-WP operating protocol; role assignments |
+| `03_SUCCESS_METRICS_DASHBOARD.md` | 10 metrics across 6 sections; baseline set; update protocol |
+| `04_ROLLBACK_PROCEDURE.md` | 5 triggers (T-01 to T-05); 7-step procedure; re-pilot conditions |
+| `05_PILOT_EXIT_CRITERIA.md` | 7 exit criteria (EC-1 to EC-7); GRADUATE/EXTEND/REVISE/TERMINATE; binding mode activation |
+
+### Outstanding Issues
+- ~~G1/G2/G3 must complete Phase B governance reviews before pilot activates~~ **RESOLVED** — Phase B G1/G2/G3 reviews complete; CONDITIONAL PASS issued (DEC-017); see `enhancements/AOP-013/phase-b/`
+- ~~Pilot Plan (Phase A document 10) references WP-02; superseded by Sponsor Condition 4 (WP-03/WP-04)~~ **RESOLVED** — Supersession documented in `enhancements/AOP-013/phase-b/00_SPONSOR_DECISION.md`
+- EXECUTION_AUTHORITY_REGISTER.md and AUTHORITY_DECISION_LOG.md not yet deployed to NADF project root — **DEFERRED** to Phase C per PSR-001; NADF advisory pilot active, binding mode pending pilot exit criteria
+
+### References
+DEC-015, DEC-016 (Sponsor decision), DEC-017 (Phase B CONDITIONAL PASS), IMP-010 (Phase A delivery), PSR-001 (`enhancements/AOP-013/phase-c/PHASE_C_PILOT_STATUS_REPORT_001.md`)
+
+---
+
+## IMP-010
+
+**Date:** 2026-06-25
+**Type:** `GOVERNANCE_UPDATE`
+**Status:** COMPLETE
+**Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
+**PR Reference:** feat/agent-framework-migration (retroactively governed; originally committed 2026-11-11)
+**Work Item:** DEC-015
+
+### Title
+AOP-013 Execution Authority Framework — all 12 design deliverables complete; enhancement package placed under `enhancements/AOP-013/`.
+
+### Description
+AOP-013 is a strategic enhancement to Agent OS designed to enable multi-project portfolio delivery by replacing Human Sponsor task-level approval with a formal, governance-driven execution authority model. The complete design package (12 documents, 2,778 lines) was produced in a single session following the AOP-013 program specification.
+
+### Scope
+
+**New directory: `enhancements/AOP-013/` (13 files)**
+
+| File | Content |
+|------|---------|
+| `00_README.md` | Package index and next-step instructions |
+| `01_AOP-013_SPECIFICATION.md` | Core specification: problem, principles, scope, success criteria |
+| `02_ARCHITECTURE_IMPACT_ASSESSMENT.md` | Impact on Agent OS v1.0 architecture |
+| `03_GOVERNANCE_IMPACT_ASSESSMENT.md` | Impact on governance model and artifacts |
+| `04_AGENT_OS_V2_DESIGN.md` | Full v2.0 design: flows, formats, protocols, config |
+| `05_AUTHORITY_CLASSIFICATION_STANDARD.md` | EA-1 through EA-6 definitions and classification rules |
+| `06_APPROVAL_MATRIX.md` | Reviewer requirements per authority class |
+| `07_EXECUTION_AUTHORITY_REGISTER.md` | NADF register template with retrospective pilot entries |
+| `08_MIGRATION_PLAN.md` | Phase A–F migration across all three pods |
+| `09_RISK_ASSESSMENT.md` | 10 risks identified; all Low/Medium post-mitigation |
+| `10_PILOT_PLAN.md` | NADF WP-02 pilot execution plan |
+| `11_VALIDATION_PLAN.md` | 7 measurable validation criteria |
+| `12_ADOPTION_RECOMMENDATION.md` | A1 recommendation to Human Sponsor |
+
+### Outstanding Issues
+- Phase B: G1/G2/G3 must formally review and approve the AOP-013 package
+- Phase C: NADF pilot execution required before wider adoption
+- Agent prompts (A1, G1, G2, G3, D2) must be updated before Phase C begins
+
+### References
+DEC-015 (AOP-013 architecture decision)
 ---
 
 ## IMP-009

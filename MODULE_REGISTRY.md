@@ -28,10 +28,16 @@ in `governance/REGISTRY_STANDARD.md`.
 | REG-001 | Odoo Architecture Intelligence System (OAIS) | SHARED_CAPABILITY | ACTIVE | `odoo-architecture-intelligence/` | DEC-013 | 2026-11-25 | Version-isolated Odoo architecture knowledge base; 16 domains; 6 epistemic layers; Phase 2 COMPLETE (DEC-023): 79 RST files (15 domains) + 11 source-code refs + OCA index (5/5); SOURCE_REGISTER SRC-001–SRC-018 |
 | REG-002 | Governance Standards | STANDARD | ACTIVE | `governance/` | DEC-001 | 2026-05-29 | Master governance standards for all Software Factory projects |
 | REG-003 | Governance Templates | TEMPLATE | ACTIVE | `templates/` | DEC-001 | 2026-05-29 | Reusable document templates for governed repositories |
-| REG-004 | Autonomous Agent Team / Platform Profiles | SHARED_CAPABILITY | ACTIVE | `Autonomous-agent-Team/` | DEC-001 | 2026-05-29 | Platform profiles restricting project scope (e.g. Odoo 17 Community only) |
+| REG-004 | Autonomous Agent Team / Platform Profiles | SHARED_CAPABILITY | ACTIVE | `Autonomous-agent-Team/` | DEC-001 | 2026-05-29 | Platform profiles restricting project scope (e.g. Odoo 17 Community only); docs standards (REG-013) and agent prompts (REG-011) registered separately |
 | REG-005 | Governance Gate CI Stub | CI | ACTIVE | `.github/workflows/governance.yml` | DEC-014 | 2026-11-25 | Reserves `governance / gate` check name; full G1/G2/G3 CI is Phase 4 |
 | REG-006 | Gov Tooling Configuration | TOOLING | ACTIVE | `.governance.json` | DEC-014 | 2026-11-25 | Pod registration and code-path configuration for `gov` CLI tooling |
 | REG-007 | Agent Rules (AGENTS.md) | TOOLING | ACTIVE | `AGENTS.md` | DEC-014 | 2026-11-25 | Mandatory agent instructions for all tools working in this repository |
+| REG-008 | AOP-013 Execution Authority Framework | SHARED_CAPABILITY | ACTIVE | `enhancements/AOP-013/` | DEC-015 | 2026-06-25 | Agent execution authority levels, approval matrix, authority register, and Phase B/C pilot documentation |
+| REG-009 | AOP-014 Development Environment Trust Profile | SHARED_CAPABILITY | ACTIVE | `enhancements/AOP-014/` | DEC-018 | 2026-06-25 | Command classification matrix, whitelist/blacklist recommendations, trust profile; deployed to NADF only (DEC-019) |
+| REG-010 | Project-level Governance Enforcement Hook | TOOLING | ACTIVE | `.claude/` | DEC-022 | 2026-12-02 | Fallback write-blocking hook (`hooks/gov_bootstrap.sh` + `settings.json`); activates only when user-level governance gateway is absent |
+| REG-011 | Agent Prompts Library | SHARED_CAPABILITY | ACTIVE | `Autonomous-agent-Team/prompts/` | DEC-015 | 2026-06-25 | Claude Code prompt templates for A1 Orchestrator, D1–D4 Delivery agents, G1–G3 Governance reviewers |
+| REG-012 | Governance Approval Register Template | TEMPLATE | ACTIVE | `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md` | DEC-020 | 2026-06-26 | Blank reusable GAR template; mandatory for all project repositories per AOP-015 standard |
+| REG-013 | Autonomous Agent Team Documentation Standards | STANDARD | ACTIVE | `Autonomous-agent-Team/docs/` | DEC-015 | 2026-06-25 | 22 Software Factory operating standards covering authority, escalation, work packages, CI/CD, platform profiles, and agent operating manual |
 
 ---
 

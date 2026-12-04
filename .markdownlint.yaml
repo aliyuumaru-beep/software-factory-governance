@@ -59,3 +59,32 @@ MD032: false
 # as inline section labels within changelog entries. Converting them to
 # headings would disrupt the CHANGELOG format and visual hierarchy.
 MD036: false
+
+# MD041 — First line in a file should be a top-level heading
+# Disabled: ACTIVE_AGENT_CONFIGURATION.md and PEF_STATUS.md are structured
+# configuration/status files whose first line is intentionally the filename
+# as a document identifier, not a Markdown heading. Forcing a heading would
+# break the established config-file convention for these operational documents.
+MD041: false
+
+# MD025 — Multiple top-level headings in the same document
+# Disabled: AI prompt files (Autonomous-agent-Team/prompts/) and
+# 05_PROJECT_STATE_STANDARD.md use multiple H1 headings as deliberate
+# top-level section dividers in documents consumed by AI agents, not
+# rendered as HTML. The H1 convention signals major section breaks
+# in machine-read instructional text.
+MD025: false
+
+# MD010 — Hard tabs
+# Disabled: ACTIVE_AGENT_CONFIGURATION.md and PEF_STATUS.md use hard tabs
+# as field separators in their key-value configuration format. These files
+# pre-date lint enforcement and their format is consumed by tooling that
+# expects the existing tab-delimited structure.
+MD010: false
+
+# MD029 — Ordered list item prefix
+# Disabled: multi-phase activation and procedure documents in enhancements/
+# use globally-continuous numbering across sub-lists to let readers cite
+# individual steps by absolute step number (e.g., "complete step 11 before
+# step 14"). Resetting to 1 at each new list would break that citation model.
+MD029: false
