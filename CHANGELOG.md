@@ -11,6 +11,46 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.1.0] — 2026-12-04
+
+### Added
+
+**OAIS Phase 2 — Official Documentation Acquisition (DEC-023)**
+- `odoo-architecture-intelligence/official-docs/v17/architecture/` — 11 RST files from `odoo/documentation 17.0` covering: ORM, HTTP/controllers, security, actions, module structure, mixins, reports, data files, frontend, user interface, backend overview (Domains 1–5, 11; commit `fbf3e3a`)
+- `odoo-architecture-intelligence/official-docs/v17/functional/accounting/` — 7 RST files: bank, customer invoices, get started, payments, reporting, taxes, vendor bills (Domain 6)
+- `odoo-architecture-intelligence/official-docs/v17/functional/inventory/` — 10 RST files covering product management, tracking, valuation, warehouse management, replenishment, inbound/outbound flow (Domain 7)
+- `odoo-architecture-intelligence/official-docs/v17/functional/manufacturing/` — 12 RST files covering BoM configuration, MO workflow, workflows, subcontracting (Domain 8)
+- `odoo-architecture-intelligence/official-docs/v17/functional/procurement/` — 8 RST files covering RFQ/PO flow, blanket orders, reordering, UoM (Domain 9)
+- `odoo-architecture-intelligence/official-docs/v17/functional/sales/` — 14 RST files covering quotations, invoicing policy, down payments, pricing, currencies (Domain 10)
+- `odoo-architecture-intelligence/official-docs/v17/functional/website/` — 10 RST files covering pages, mail groups, configuration, domain names, multi-site, web design (Domain 11)
+- `odoo-architecture-intelligence/official-docs/v17/testing/testing.rst` — developer testing reference (Domain 12)
+- `odoo-architecture-intelligence/official-docs/v17/performance/performance.rst` — performance reference (Domain 13)
+- `odoo-architecture-intelligence/official-docs/v17/upgrades/upgrade.rst` — upgrade reference (Domain 15)
+- `odoo-architecture-intelligence/official-docs/v17/deployment/` — 4 RST files: on-premise deployment, hosting overview, Odoo.sh overview, neutralized database (Domain 14)
+- `odoo-architecture-intelligence/source-code-refs/v17/community/framework/ORM_REFERENCES.md` — fully populated with verified class/method signatures from `odoo/odoo@396bbff`: BaseModel CRUD, search, recordset ops, Environment, all `@api.*` decorators, all 20+ field types including v17-new Properties and Command
+- `odoo-architecture-intelligence/SOURCE_REGISTER.md` — SRC-001 through SRC-013 registered with upstream commit pins and licence notes
+
+### Updated
+
+- `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status changed to APPROVED; execution in progress on `feat/oais-phase-2`
+- `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition in progress; repo-public licence constraint added (DEC-023)
+- `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval)
+- `ROADMAP.md` — OAIS Phase 2 active parallel stream noted
+
+### Governance Records
+
+- DEC-023: OAIS Phase 2 — official Odoo 17 documentation acquisition approved; ACQUISITION_PLAN.md v1.0 approved for execution
+
+### Notes
+
+**Merge-time note:** `feat/agent-framework-migration` will also add a [2.1.0] entry. When that
+branch merges, renumber whichever merges second as [2.2.0] (or later). Keep both entries.
+
+Acquisition note: Odoo application documentation is 3–4 levels deep (toctree). Deeper pages not
+retrieved are documented in `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md`.
+
+---
+
 ## [2.0.0] — 2026-11-25
 
 ### Added

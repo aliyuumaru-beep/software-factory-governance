@@ -65,8 +65,6 @@ Retrieval alone does not imply technical verification. SOURCE_VERIFIED requires 
 
 ## Source Register
 
-*No sources registered yet. Phase 2 (Official Documentation Acquisition) will populate this register.*
-
 | SRC-ID | Title | Publisher | Odoo Version | Edition | Topic | Doc Type | Date Accessed | Status | OAIS File |
 |--------|-------|-----------|--------------|---------|-------|----------|---------------|--------|-----------|
 | SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py) | Odoo S.A. | 17 | Community | ORM / Framework | `SOURCE_CODE` | 2026-12-02 | `RETRIEVED` | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` |
@@ -76,6 +74,13 @@ Retrieval alone does not imply technical verification. SOURCE_VERIFIED requires 
 | SRC-005 | Odoo 17.0 Official Documentation — developer/reference/backend/testing.rst | Odoo S.A. | 17 | Community | Testing | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/testing/testing.rst` |
 | SRC-006 | Odoo 17.0 Official Documentation — developer/reference/backend/performance.rst | Odoo S.A. | 17 | Community | Performance | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/performance/performance.rst` |
 | SRC-007 | Odoo 17.0 Official Documentation — administration/upgrade.rst | Odoo S.A. | 17 | Community | Upgrades / Deployment | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/upgrades/upgrade.rst` |
+
+| SRC-008 | Odoo 17.0 Official Documentation — applications/inventory_and_mrp/inventory (product_management, warehouses_storage, shipping_receiving) | Odoo S.A. | 17 | Community | Inventory | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/inventory/` |
+| SRC-009 | Odoo 17.0 Official Documentation — applications/inventory_and_mrp/manufacturing (basic_setup, workflows, subcontracting) | Odoo S.A. | 17 | Community | Manufacturing | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/manufacturing/` |
+| SRC-010 | Odoo 17.0 Official Documentation — applications/inventory_and_mrp/purchase (manage_deals, products) | Odoo S.A. | 17 | Community | Procurement | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/procurement/` |
+| SRC-011 | Odoo 17.0 Official Documentation — applications/sales/sales (send_quotations, invoicing, products_prices) | Odoo S.A. | 17 | Community | Sales | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/sales/` |
+| SRC-012 | Odoo 17.0 Official Documentation — applications/websites/website (pages, configuration, web_design, mail_groups) | Odoo S.A. | 17 | Community | Website / Portal | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/website/` |
+| SRC-013 | Odoo 17.0 Official Documentation — administration (on_premise, hosting, odoo_sh, neutralized_database) | Odoo S.A. | 17 | Community | Deployment | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/deployment/` |
 
 **Repository commit pins:**
 - `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02)
