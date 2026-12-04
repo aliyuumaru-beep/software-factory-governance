@@ -1,5 +1,14 @@
 # OAIS — Master Index
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: ALL
+oais:status: RETRIEVED
+oais:source: NONE
+oais:date: 2026-12-04
+-->
+
 **Status:** PHASE 2 NEAR-COMPLETE — 79 RST + 11 source-code refs + OCA index (3/5) RETRIEVED (DEC-023)
 **Decision:** DEC-013
 **Last updated:** 2026-12-04

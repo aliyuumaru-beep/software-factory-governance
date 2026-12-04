@@ -1,5 +1,14 @@
 # Official Odoo 17 Documentation
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: ALL
+oais:status: RETRIEVED
+oais:source: SRC-002
+oais:date: 2026-12-02
+-->
+
 **Status:** ACQUISITION IN PROGRESS — DEC-023 approved 2026-12-02
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)

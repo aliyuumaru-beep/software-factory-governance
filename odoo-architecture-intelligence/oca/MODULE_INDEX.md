@@ -1,5 +1,14 @@
 # OCA Module Index
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: ALL
+oais:status: RETRIEVED
+oais:source: NONE
+oais:date: 2026-12-04
+-->
+
 **Status:** RETRIEVED (3 of 5 domains fully populated; 2 partial — rate limited)
 **Decision:** DEC-023
 **Last updated:** 2026-12-04

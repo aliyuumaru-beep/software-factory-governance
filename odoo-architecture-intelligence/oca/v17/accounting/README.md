@@ -1,5 +1,14 @@
 # OCA Modules — Odoo 17 Accounting
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: Accounting
+oais:status: RETRIEVED
+oais:source: SRC-014
+oais:date: 2026-12-04
+-->
+
 **Status:** RETRIEVED — populated from `OCA/account-financial-tools@8a83b97d6180b72dd41249e016d3e171aed47e3a`
 **Odoo Version:** 17
 **Decision:** DEC-023

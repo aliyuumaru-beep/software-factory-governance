@@ -1,5 +1,14 @@
 # OCA Modules — Odoo 17 HR
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: HR
+oais:status: REGISTERED
+oais:source: SRC-017
+oais:date: 2026-12-04
+-->
+
 **Status:** PARTIAL — commit SHA recorded; module list pending GitHub rate limit reset
 **Odoo Version:** 17
 **Decision:** DEC-023

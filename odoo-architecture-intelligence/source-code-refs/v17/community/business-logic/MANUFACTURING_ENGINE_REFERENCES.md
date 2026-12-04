@@ -1,5 +1,14 @@
 # Source-Code References — Manufacturing Engine (Odoo 17 Community)
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: Manufacturing
+oais:status: RETRIEVED
+oais:source: SRC-001
+oais:date: 2026-12-04
+-->
+
 **Status:** RETRIEVED — populated from `odoo/odoo@396bbffbbc89b2db11503feac313c30af8913002`
 **Odoo Version:** 17
 **Edition:** Community

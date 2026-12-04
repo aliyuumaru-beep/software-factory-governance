@@ -12,7 +12,7 @@ Entries are listed in reverse chronological order (newest first).
 
 **Date:** 2026-12-04
 **Type:** `KNOWLEDGE_BASE`
-**Status:** IN PROGRESS — batch 2 of acquisition complete; OCA index and 10 source-code ref files pending
+**Status:** PHASE_COMPLETE (partial) — RST files COMPLETE (79/79); source-code refs COMPLETE (11/11); OCA PARTIAL (3/5 RETRIEVED — HR and Project rate-limited)
 **Delivered By:** A1 Master Orchestrator / Claude Sonnet 4.6
 **PR Reference:** feat/oais-phase-2 (not yet merged)
 **Work Item:** DEC-023
@@ -42,7 +42,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 | `official-docs/v17/upgrades/upgrade.rst` | COMPLETE |
 | `official-docs/v17/deployment/` — 4 RST files | COMPLETE |
 | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` — class/method signatures | COMPLETE |
-| `SOURCE_REGISTER.md` — SRC-001 through SRC-013 | COMPLETE |
+| `SOURCE_REGISTER.md` — SRC-001 through SRC-018 | COMPLETE |
 | `source-code-refs/v17/community/` — 10 remaining stubs | COMPLETE |
 | `oca/v17/` — 5 domain indexes + MODULE_INDEX.md | PARTIAL (3/5 RETRIEVED; 2 rate-limited) |
 | `INDEX.md` — promote all retrieved files to RETRIEVED status | COMPLETE |
@@ -135,33 +135,8 @@ All files delivered at `REGISTERED` status. No content marked `SOURCE_VERIFIED`,
 
 ### Outstanding Issues
 
-| Issue | Status |
-|-------|--------|
-| `governance.yml` stub references missing `governance-gate.yml` reusable workflow | Deferred to Phase 4 (CI Enforcement) |
-| `MODULE_REGISTRY.md` created but needs OAIS module entry populated | Complete |
-| Stray directory `software-factory-intelligence/` at OdooFolder root | Requires manual `rm -rf` by sponsor |
-| `.claude/settings.json` created by `gov onboard` — not committed | Sponsor to review and commit separately |
-
-### Configuration Notes
-
-- All OAIS content is non-binding guidance: it informs architecture decisions but does not
-  replace project-level DECISION_LOG entries, MODULE_REGISTRY entries, or the CLAUDE.md
-  instruction hierarchy.
-- Enterprise features are out of scope for all current projects (see platform profile
-  `Autonomous-agent-Team/platform-profiles/23_PLATFORM_PROFILE_ODOO17_COMMUNITY.md`).
-- v18 and v19 directories are intentional stubs — they start empty and are populated only
-  from their own version's authoritative sources when those versions are adopted.
-
-### Post-Delivery Verification
-
-- `git log` confirms commit `8e892853` on branch `feat/oais-knowledge-base`
-- `gov status` confirms work item DEC-013 active
-- `gov review` run: G3=APPROVED_WITH_CONDITIONS, G2=REJECTED, G1=ESCALATE
-- Fix commit resolves all G1/G2/G3 blocking conditions
-
-### References
-
-DEC-013 (OAIS architecture decision), DEC-014 (governance infrastructure onboarding)
+- `oca/v17/hr/README.md` — module list pending: GitHub API rate limit reached during acquisition; commit SHA `f4e0c5e1` recorded; retrieval command documented in the file.
+- `oca/v17/project/README.md` — module list pending: same rate limit constraint; commit SHA `5dd0fcab` recorded; retrieval command documented in the file.
 
 ---
 

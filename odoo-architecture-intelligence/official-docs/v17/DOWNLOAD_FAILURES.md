@@ -1,5 +1,14 @@
 # DOWNLOAD_FAILURES.md — OAIS Phase 2 Acquisition
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: ALL
+oais:status: RETRIEVED
+oais:source: SRC-002
+oais:date: 2026-12-02
+-->
+
 **Status:** Partial — toctree index files and deep sub-pages not retrieved
 **Branch:** feat/oais-phase-2
 **Last updated:** 2026-12-04

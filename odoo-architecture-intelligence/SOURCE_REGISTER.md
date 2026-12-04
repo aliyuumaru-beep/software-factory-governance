@@ -1,5 +1,14 @@
 # OAIS — Source Register
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: ALL
+oais:status: RETRIEVED
+oais:source: NONE
+oais:date: 2026-12-04
+-->
+
 **Status:** ACTIVE — 18 sources registered (SRC-001 through SRC-018); RST acquisition COMPLETE; source-code refs COMPLETE; OCA index PARTIAL (3/5 fully retrieved).
 **Decision:** DEC-013
 **Last updated:** 2026-12-04

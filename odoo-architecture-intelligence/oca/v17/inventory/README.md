@@ -1,5 +1,14 @@
 # OCA Modules — Odoo 17 Inventory / Stock
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: Inventory
+oais:status: RETRIEVED
+oais:source: SRC-015
+oais:date: 2026-12-04
+-->
+
 **Status:** RETRIEVED — populated from `OCA/stock-logistics-warehouse@63baf7bbe32623ca450a112f35d46bb6103cf1c9`
 **Odoo Version:** 17
 **Decision:** DEC-023

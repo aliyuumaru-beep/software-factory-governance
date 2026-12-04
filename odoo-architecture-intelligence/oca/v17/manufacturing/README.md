@@ -1,5 +1,14 @@
 # OCA Modules — Odoo 17 Manufacturing
 
+<!--
+oais:version: 17
+oais:edition: Community
+oais:domain: Manufacturing
+oais:status: RETRIEVED
+oais:source: SRC-016
+oais:date: 2026-12-04
+-->
+
 **Status:** RETRIEVED — populated from `OCA/manufacture@6bb798c12b0a9cf863914f1d8d1a249275e99523`
 **Odoo Version:** 17
 **Decision:** DEC-023
