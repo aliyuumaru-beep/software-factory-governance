@@ -59,6 +59,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 
 ### References
 DEC-023, IMP-009 (Phase 1), DEC-013
+
 ---
 
 ## IMP-013
@@ -221,6 +222,7 @@ AOP-013 is a strategic enhancement to Agent OS designed to enable multi-project 
 
 ### References
 DEC-015 (AOP-013 architecture decision)
+
 ---
 
 ## IMP-009

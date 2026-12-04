@@ -130,6 +130,7 @@ within Phase 2 on the same branch. `oca/v17/hr/README.md` and
 
 ### Related Entries
 DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)
+
 ---
 
 ## DEC-022
@@ -401,6 +402,7 @@ The framework introduces six authority classes (EA-1 Documentation through EA-6 
 
 ### Related Entries
 DEC-001 (governance as standalone repo), DEC-002 (four-layer model)
+
 ---
 
 ## DEC-013
