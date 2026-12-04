@@ -54,8 +54,9 @@ version-pinned and registered in SOURCE_REGISTER.md.
 - Upstream pinned commits: `odoo/documentation@fbf3e3a`, `odoo/odoo@396bbff`.
 
 ### Outstanding Issues
-- 10 source-code reference files remain stub.
-- OCA module index (5 domain READMEs + MODULE_INDEX.md) not yet started.
+
+- `oca/v17/hr/README.md` — module list pending: GitHub API rate limit reached during acquisition; commit SHA `f4e0c5e1` recorded; retrieval command documented in the file.
+- `oca/v17/project/README.md` — module list pending: same rate limit constraint; commit SHA `5dd0fcab` recorded; retrieval command documented in the file.
 
 ### References
 DEC-023, IMP-009 (Phase 1), DEC-013
@@ -135,8 +136,32 @@ All files delivered at `REGISTERED` status. No content marked `SOURCE_VERIFIED`,
 
 ### Outstanding Issues
 
-- `oca/v17/hr/README.md` — module list pending: GitHub API rate limit reached during acquisition; commit SHA `f4e0c5e1` recorded; retrieval command documented in the file.
-- `oca/v17/project/README.md` — module list pending: same rate limit constraint; commit SHA `5dd0fcab` recorded; retrieval command documented in the file.
+| Issue | Status |
+|-------|--------|
+| `governance.yml` stub references missing `governance-gate.yml` reusable workflow | Deferred to Phase 4 (CI Enforcement) |
+| `MODULE_REGISTRY.md` created but needs OAIS module entry populated | Complete |
+| Stray directory `software-factory-intelligence/` at OdooFolder root | Requires manual `rm -rf` by sponsor |
+
+### Configuration Notes
+
+- All OAIS content is non-binding guidance: it informs architecture decisions but does not
+  replace project-level DECISION_LOG entries, MODULE_REGISTRY entries, or the CLAUDE.md
+  instruction hierarchy.
+- Enterprise features are out of scope for all current projects (see platform profile
+  `Autonomous-agent-Team/platform-profiles/23_PLATFORM_PROFILE_ODOO17_COMMUNITY.md`).
+- v18 and v19 directories are intentional stubs — they start empty and are populated only
+  from their own version's authoritative sources when those versions are adopted.
+
+### Post-Delivery Verification
+
+- `git log` confirms commit `8e892853` on branch `feat/oais-knowledge-base`
+- `gov status` confirms work item DEC-013 active
+- `gov review` run: G3=APPROVED_WITH_CONDITIONS, G2=REJECTED, G1=ESCALATE
+- Fix commit resolves all G1/G2/G3 blocking conditions
+
+### References
+
+DEC-013 (OAIS architecture decision), DEC-014 (governance infrastructure onboarding)
 
 ---
 

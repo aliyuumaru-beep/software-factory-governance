@@ -103,7 +103,6 @@ per-row URL and Licence as the schema requires.
 | SRC-011 | Odoo 17.0 Official Documentation — applications/sales/sales (send_quotations, invoicing, products_prices) | Odoo S.A. | 17 | Community | Sales | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/sales/` |
 | SRC-012 | Odoo 17.0 Official Documentation — applications/websites/website (pages, configuration, web_design, mail_groups) | Odoo S.A. | 17 | Community | Website / Portal | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/website/` |
 | SRC-013 | Odoo 17.0 Official Documentation — administration (on_premise, hosting, odoo_sh, neutralized_database) | Odoo S.A. | 17 | Community | Deployment | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/deployment/` |
-
 | SRC-014 | OCA/account-financial-tools 17.0 — module directory listing | OCA | 17 | Community | Accounting | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/accounting/README.md` |
 | SRC-015 | OCA/stock-logistics-warehouse 17.0 — module directory listing | OCA | 17 | Community | Inventory | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/inventory/README.md` |
 | SRC-016 | OCA/manufacture 17.0 — module directory listing | OCA | 17 | Community | Manufacturing | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/manufacturing/README.md` |
