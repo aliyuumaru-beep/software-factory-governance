@@ -126,7 +126,7 @@ oais:checksum: [SHA-256 of source file, if applicable]
 
 | Verification level | Method |
 |--------------------|--------|
-| `RETRIEVED` | File downloaded; checksum recorded in SOURCE_REGISTER.md |
+| `RETRIEVED` | File downloaded; checksum in SOURCE_REGISTER.md is optional for batch RST acquisition (upstream commit pin is the integrity anchor) |
 | `SOURCE_VERIFIED` | A specific technical claim cross-referenced against the retrieved document or source-code reference |
 | `LAB_VERIFIED` | Behaviour reproduced in an isolated Odoo 17 Community Docker environment; test script and result stored in `architecture-lab/` |
 | `INDEPENDENTLY_REVIEWED` | A technical reviewer (human or independent G1 agent session) confirms the finding |

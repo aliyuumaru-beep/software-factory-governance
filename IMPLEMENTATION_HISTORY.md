@@ -56,7 +56,6 @@ version-pinned and registered in SOURCE_REGISTER.md.
 ### Outstanding Issues
 - 10 source-code reference files remain stub.
 - OCA module index (5 domain READMEs + MODULE_INDEX.md) not yet started.
-- INDEX.md status promotions not yet committed.
 
 ### References
 DEC-023, IMP-009 (Phase 1), DEC-013

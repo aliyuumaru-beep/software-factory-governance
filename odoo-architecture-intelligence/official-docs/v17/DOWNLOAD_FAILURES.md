@@ -65,7 +65,6 @@ They can be added in a future acquisition batch by following the same pattern (d
 | Procurement — advanced | purchase/advanced/ | 3 (analyze, procurement_expenses, vendor_costs) |
 | Sales — optional products | sales/send_quotations/optional_products.rst | 1 |
 | Sales — delivery addresses | sales/send_quotations/different_addresses.rst | 1 |
-| Sales — product variants | sales/send_quotations/orders_and_variants.rst | 1 |
 | Sales — time & materials | sales/invoicing/time_materials.rst | 1 |
 | Sales — milestone invoicing | sales/invoicing/milestone.rst | 1 |
 | Sales — products overview | sales/products_prices/products.rst sub-pages | multiple |
