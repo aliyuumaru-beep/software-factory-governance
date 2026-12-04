@@ -71,3 +71,10 @@ Module directories at commit `5dd0fcab`:
 ### References
 
 SRC-018, DEC-023
+
+## Notes
+
+Modules listed are directory names from `OCA/project@5dd0fcabe8b544ffa88423a72a4c8f20f387d552`.
+Module descriptions are inferred from directory names; not sourced from individual module
+`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
+assessment. See `solution-assessment/by-domain/project/` for project-specific assessments.

@@ -55,3 +55,10 @@ Module directories at commit `f4e0c5e1`:
 ### References
 
 SRC-017, DEC-023
+
+## Notes
+
+Modules listed are directory names from `OCA/hr@f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f`.
+Module descriptions are inferred from directory names; not sourced from individual module
+`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
+assessment. See `solution-assessment/by-domain/hr/` for project-specific assessments.
