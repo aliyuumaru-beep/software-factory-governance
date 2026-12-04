@@ -27,8 +27,8 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `odoo-architecture-intelligence/official-docs/v17/performance/performance.rst` — performance reference (Domain 13)
 - `odoo-architecture-intelligence/official-docs/v17/upgrades/upgrade.rst` — upgrade reference (Domain 15)
 - `odoo-architecture-intelligence/official-docs/v17/deployment/` — 4 RST files: on-premise deployment, hosting overview, Odoo.sh overview, neutralized database (Domain 14)
-- `odoo-architecture-intelligence/source-code-refs/v17/community/framework/ORM_REFERENCES.md` — fully populated with verified class/method signatures from `odoo/odoo@396bbff`: BaseModel CRUD, search, recordset ops, Environment, all `@api.*` decorators, all 20+ field types including v17-new Properties and Command
-- `odoo-architecture-intelligence/SOURCE_REGISTER.md` — SRC-001 through SRC-013 registered with upstream commit pins and licence notes
+- `odoo-architecture-intelligence/source-code-refs/v17/community/framework/ORM_REFERENCES.md` — pending (Phase 2 acquisition covers official-docs RST only; source-code reference population is next)
+- `odoo-architecture-intelligence/SOURCE_REGISTER.md` — SRC-001 through SRC-013 registered with upstream commit pins and licence notes (SRC-001 downgraded to REGISTERED — ORM source-code reference not yet populated)
 
 ### Updated
 

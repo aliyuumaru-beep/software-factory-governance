@@ -160,23 +160,23 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 
 | Domain | Files identified | Files retrieved | Source-verified | Lab-verified |
 |--------|-----------------|----------------|-----------------|--------------|
-| ORM and model architecture | 0 | 0 | 0 | 0 |
-| Security and access rights | 0 | 0 | 0 | 0 |
-| Views and web client | 0 | 0 | 0 | 0 |
-| Controllers and HTTP | 0 | 0 | 0 | 0 |
-| Business workflows | 0 | 0 | 0 | 0 |
-| Accounting | 0 | 0 | 0 | 0 |
-| Inventory | 0 | 0 | 0 | 0 |
-| Manufacturing | 0 | 0 | 0 | 0 |
-| Procurement | 0 | 0 | 0 | 0 |
-| Sales | 0 | 0 | 0 | 0 |
-| Website and portal | 0 | 0 | 0 | 0 |
-| Testing | 0 | 0 | 0 | 0 |
-| Performance | 0 | 0 | 0 | 0 |
-| Deployment | 0 | 0 | 0 | 0 |
-| Upgrades | 0 | 0 | 0 | 0 |
+| ORM and model architecture | 4 | 4 | 0 | 0 |
+| Security and access rights | 1 | 1 | 0 | 0 |
+| Views and web client | 2 | 2 | 0 | 0 |
+| Controllers and HTTP | 1 | 1 | 0 | 0 |
+| Business workflows | 3 | 3 | 0 | 0 |
+| Accounting | 7 | 7 | 0 | 0 |
+| Inventory | 10 | 10 | 0 | 0 |
+| Manufacturing | 12 | 12 | 0 | 0 |
+| Procurement | 8 | 8 | 0 | 0 |
+| Sales | 14 | 14 | 0 | 0 |
+| Website and portal | 10 | 10 | 0 | 0 |
+| Testing | 1 | 1 | 0 | 0 |
+| Performance | 1 | 1 | 0 | 0 |
+| Deployment | 4 | 4 | 0 | 0 |
+| Upgrades | 1 | 1 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **0** | **0** | **0** | **0** |
+| **Total** | **79** | **79** | **0** | **0** |
 
 ---
 

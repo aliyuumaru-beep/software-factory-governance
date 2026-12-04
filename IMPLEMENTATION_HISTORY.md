@@ -41,7 +41,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 | `official-docs/v17/performance/performance.rst` | COMPLETE |
 | `official-docs/v17/upgrades/upgrade.rst` | COMPLETE |
 | `official-docs/v17/deployment/` — 4 RST files | COMPLETE |
-| `source-code-refs/v17/community/framework/ORM_REFERENCES.md` — class/method signatures | COMPLETE |
+| `source-code-refs/v17/community/framework/ORM_REFERENCES.md` — class/method signatures | PENDING |
 | `SOURCE_REGISTER.md` — SRC-001 through SRC-013 | COMPLETE |
 | `source-code-refs/v17/community/` — 10 remaining stubs | PENDING |
 | `oca/v17/` — 5 domain indexes + MODULE_INDEX.md | PENDING |

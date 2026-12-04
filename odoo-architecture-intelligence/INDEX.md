@@ -1,8 +1,8 @@
 # OAIS — Master Index
 
-**Status:** STUB — table structure defined; file paths will be populated as content is added.
+**Status:** PHASE 2 ACQUISITION IN PROGRESS — 79 RST files RETRIEVED across 14 domains (DEC-023)
 **Decision:** DEC-013
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-04
 
 Read this file first. Identify the domain and version, then follow the path to the relevant file.
 
@@ -32,7 +32,10 @@ The Status column shows whether content has been acquired:
 | Computed and related fields | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
 | Onchange and constraints | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
 | Source-code reference | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` | REGISTERED | — | — |
-| Official documentation | `official-docs/v17/README.md` | REGISTERED | — | — |
+| Official documentation (ORM) | `official-docs/v17/architecture/orm.rst` | RETRIEVED | — | — |
+| Official documentation (module structure) | `official-docs/v17/architecture/module.rst` | RETRIEVED | — | — |
+| Official documentation (mixins) | `official-docs/v17/architecture/mixins.rst` | RETRIEVED | — | — |
+| Official documentation (backend overview) | `official-docs/v17/architecture/backend.rst` | RETRIEVED | — | — |
 
 ## Domain 2 — Security and Access Rights
 
@@ -43,6 +46,7 @@ The Status column shows whether content has been acquired:
 | Portal and API security | `security/PORTAL_AND_API_SECURITY.md` | REGISTERED | — | — |
 | Security enforcement in source | `source-code-refs/v17/community/framework/SECURITY_ENFORCEMENT_REFERENCES.md` | REGISTERED | — | — |
 | Security checklist | `security/SECURITY_CHECKLIST.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/architecture/security.rst` | RETRIEVED | — | — |
 
 ## Domain 3 — Views and Web Client
 
@@ -52,6 +56,8 @@ The Status column shows whether content has been acquired:
 | QWeb templates | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | OWL components (v17+) | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | Web client source reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation (OWL/frontend) | `official-docs/v17/architecture/frontend.rst` | RETRIEVED | — | — |
+| Official documentation (UI reference) | `official-docs/v17/architecture/user_interface.rst` | RETRIEVED | — | — |
 
 ## Domain 4 — Controllers and HTTP
 
@@ -60,6 +66,7 @@ The Status column shows whether content has been acquired:
 | HTTP controllers and routes | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | REGISTERED | — | — |
 | JSON-RPC and REST patterns | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | REGISTERED | — | — |
 | Source-code reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/architecture/http.rst` | RETRIEVED | — | — |
 
 ## Domain 5 — Business Workflows
 
@@ -69,6 +76,9 @@ The Status column shows whether content has been acquired:
 | Scheduled actions (cron) | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
 | Server actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
 | Source-code reference | `source-code-refs/v17/community/business-logic/AUTOMATION_SCHEDULED_JOBS_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation (actions/server actions) | `official-docs/v17/architecture/actions.rst` | RETRIEVED | — | — |
+| Official documentation (data/XML records) | `official-docs/v17/architecture/data.rst` | RETRIEVED | — | — |
+| Official documentation (reports/QWeb) | `official-docs/v17/architecture/reports.rst` | RETRIEVED | — | — |
 
 ## Domain 6 — Accounting
 
@@ -80,6 +90,7 @@ The Status column shows whether content has been acquired:
 | Multi-currency | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
 | Community vs Enterprise differences | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
 | Accounting engine source reference | `source-code-refs/v17/community/business-logic/ACCOUNTING_ENGINE_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/functional/accounting/` (7 RST files) | RETRIEVED | — | — |
 
 ## Domain 7 — Inventory
 
@@ -90,6 +101,7 @@ The Status column shows whether content has been acquired:
 | Lot and serial number tracking | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
 | Multi-warehouse and routes | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
 | Stock source reference | `source-code-refs/v17/community/business-logic/STOCK_MOVEMENTS_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/functional/inventory/` (10 RST files) | RETRIEVED | — | — |
 
 ## Domain 8 — Manufacturing
 
@@ -99,6 +111,7 @@ The Status column shows whether content has been acquired:
 | Work orders and workcenter | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
 | By-products and scrap | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
 | Manufacturing engine source reference | `source-code-refs/v17/community/business-logic/MANUFACTURING_ENGINE_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/functional/manufacturing/` (12 RST files) | RETRIEVED | — | — |
 
 ## Domain 9 — Procurement
 
@@ -108,6 +121,7 @@ The Status column shows whether content has been acquired:
 | Replenishment rules (make-to-order, reorder) | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
 | Vendor management | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
 | Procurement source reference | `source-code-refs/v17/community/business-logic/PROCUREMENT_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/functional/procurement/` (8 RST files) | RETRIEVED | — | — |
 
 ## Domain 10 — Sales
 
@@ -117,6 +131,7 @@ The Status column shows whether content has been acquired:
 | Pricelist and discount | `intelligence/v17/functional/SALES.md` | REGISTERED | — | — |
 | Sales–purchase–inventory integration | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
 | Sales and purchase source reference | `source-code-refs/v17/community/business-logic/SALES_PURCHASE_REFERENCES.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/functional/sales/` (14 RST files) | RETRIEVED | — | — |
 
 ## Domain 11 — Website and Portal
 
@@ -125,6 +140,7 @@ The Status column shows whether content has been acquired:
 | Portal access and visibility | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
 | Website builder | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
 | eCommerce (Enterprise) | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/functional/website/` (10 RST files) | RETRIEVED | — | — |
 
 ## Domain 12 — Testing
 
@@ -133,6 +149,7 @@ The Status column shows whether content has been acquired:
 | Unit testing framework | `testing-and-qa/UNIT_TESTING.md` | REGISTERED | — | — |
 | Tour testing | `testing-and-qa/TOUR_TESTING.md` | REGISTERED | — | — |
 | Performance testing | `testing-and-qa/PERFORMANCE_TESTING.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/testing/testing.rst` | RETRIEVED | — | — |
 
 ## Domain 13 — Performance
 
@@ -141,20 +158,22 @@ The Status column shows whether content has been acquired:
 | ORM performance patterns | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
 | Caching and prefetch | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
 | Database indexing guidance | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
+| Official documentation | `official-docs/v17/performance/performance.rst` | RETRIEVED | — | — |
 
 ## Domain 14 — Deployment
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Docker and docker-compose | `official-docs/v17/README.md` | REGISTERED | — | — |
-| Nginx and reverse proxy | `official-docs/v17/README.md` | REGISTERED | — | — |
-| Configuration parameters | `official-docs/v17/README.md` | REGISTERED | — | — |
+| Official documentation (on-premise) | `official-docs/v17/deployment/on_premise.rst` | RETRIEVED | — | — |
+| Official documentation (hosting) | `official-docs/v17/deployment/hosting.rst` | RETRIEVED | — | — |
+| Official documentation (Odoo.sh) | `official-docs/v17/deployment/odoo_sh.rst` | RETRIEVED | — | — |
+| Official documentation (neutralized DB) | `official-docs/v17/deployment/neutralized_database.rst` | RETRIEVED | — | — |
 
 ## Domain 15 — Upgrades
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| v16 → v17 migration | `official-docs/v17/README.md` (stub — upgrade stub pending Phase 2) | REGISTERED | — | — |
+| Official documentation (upgrade guide) | `official-docs/v17/upgrades/upgrade.rst` | RETRIEVED | — | — |
 | v17 → v18 migration | `odoo/cross-version/VERSION_COMPATIBILITY_MATRIX.md` | REGISTERED | — | — |
 | Deprecated APIs and features | `odoo/cross-version/DEPRECATION_TRACKER.md` | REGISTERED | — | — |
 

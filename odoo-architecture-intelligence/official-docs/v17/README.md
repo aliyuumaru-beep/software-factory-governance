@@ -10,20 +10,20 @@
 
 | Domain | Upstream path | Local path | Status |
 |--------|--------------|------------|--------|
-| ORM and models | `content/developer/reference/backend/orm.rst` | `architecture/orm.rst` | REGISTERED |
-| Views | `content/developer/reference/backend/views.rst` | `architecture/views.rst` | REGISTERED |
-| Controllers | `content/developer/reference/backend/http.rst` | `architecture/http.rst` | REGISTERED |
-| Security | `content/developer/reference/backend/security.rst` | `architecture/security.rst` | REGISTERED |
-| Accounting | `content/applications/finance/accounting/` | `functional/accounting/` | REGISTERED |
-| Inventory | `content/applications/inventory_and_mrp/inventory/` | `functional/inventory/` | REGISTERED |
-| Manufacturing | `content/applications/inventory_and_mrp/manufacturing/` | `functional/manufacturing/` | REGISTERED |
-| Purchase | `content/applications/inventory_and_mrp/purchase/` | `functional/procurement/` | REGISTERED |
-| Sales | `content/applications/sales/sales/` | `functional/sales/` | REGISTERED |
-| Website | `content/applications/websites/website/` | `functional/website/` | REGISTERED |
-| Testing | `content/developer/reference/backend/testing.rst` | `testing/testing.rst` | REGISTERED |
-| Performance | `content/developer/reference/backend/performance.rst` | `performance/performance.rst` | REGISTERED |
-| Deployment | `content/administration/` | `deployment/` | REGISTERED |
-| Upgrades | `content/administration/upgrade.rst` | `upgrades/upgrade.rst` | REGISTERED |
+| ORM and models | `content/developer/reference/backend/orm.rst` | `architecture/orm.rst` | RETRIEVED |
+| Views | `content/developer/reference/backend/views.rst` | `architecture/views.rst` | RETRIEVED (toctree-only index; sub-pages in `architecture/frontend.rst`, `architecture/user_interface.rst`) |
+| Controllers | `content/developer/reference/backend/http.rst` | `architecture/http.rst` | RETRIEVED |
+| Security | `content/developer/reference/backend/security.rst` | `architecture/security.rst` | RETRIEVED |
+| Accounting | `content/applications/finance/accounting/` | `functional/accounting/` | RETRIEVED (7 RST files) |
+| Inventory | `content/applications/inventory_and_mrp/inventory/` | `functional/inventory/` | RETRIEVED (10 RST files) |
+| Manufacturing | `content/applications/inventory_and_mrp/manufacturing/` | `functional/manufacturing/` | RETRIEVED (12 RST files) |
+| Purchase | `content/applications/inventory_and_mrp/purchase/` | `functional/procurement/` | RETRIEVED (8 RST files) |
+| Sales | `content/applications/sales/sales/` | `functional/sales/` | RETRIEVED (14 RST files) |
+| Website | `content/applications/websites/website/` | `functional/website/` | RETRIEVED (10 RST files) |
+| Testing | `content/developer/reference/backend/testing.rst` | `testing/testing.rst` | RETRIEVED |
+| Performance | `content/developer/reference/backend/performance.rst` | `performance/performance.rst` | RETRIEVED |
+| Deployment | `content/administration/` | `deployment/` | RETRIEVED (4 RST files; sub-pages in DOWNLOAD_FAILURES.md) |
+| Upgrades | `content/administration/upgrade.rst` | `upgrades/upgrade.rst` | RETRIEVED |
 
 ## Licence constraint — repository visibility (DEC-023)
 
@@ -35,4 +35,4 @@
 
 ## Download failures log
 
-No download attempts have been made yet. See `DOWNLOAD_FAILURES.md` if any domain fails.
+Acquisition complete for 14 of 14 planned domains (79 RST files, `odoo/documentation@fbf3e3a`). Deeper sub-pages and toctree-only indexes documented in `DOWNLOAD_FAILURES.md`. Domains without RST content (HR, Project, Cross-Module Integration) are Phase 3 candidates.
