@@ -25,8 +25,8 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 22 |
-| Active | 22 |
+| **Total Decisions** | 23 |
+| Active | 23 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
 | Closed | 0 |
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 5 |
+| ICT | 6 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **22** |
+| **Total** | **23** |
 
 ---
 
@@ -111,6 +111,7 @@
 | ICT | DEC-013 | PR #6 | Architecture Decision | Establish OAIS (Odoo Architecture Intelligence System) as permanent shared architecture knowledge base — 101 files, 16 domains, 6 epistemic layers | Provide version-isolated Odoo architecture intelligence accessible to all Software Factory projects | Sponsor / Claude Sonnet 4.6 | Pre-AOP-013 | Active | 2026-11-25 | DECISION_LOG.md#DEC-013 |
 | ICT | DEC-018 | feat/agent-framework-migration | Architecture Decision | Design AOP-014 Development Environment Trust Profile — three-level command classification for Claude Code sessions (Level A/B/C) | Reduce approval friction for routine read-only commands while maintaining human control over write operations | A1 Master Orchestrator | Pre-AOP-013 | Active | 2026-06-25 | DECISION_LOG.md#DEC-018 |
 | ICT | DEC-019 | feat/agent-framework-migration | Sponsor Decision | ADOPT AOP-014 Level A whitelist — NADF ONLY. Deploy to `/nadf_erp/.claude/settings.json` | Validate trust profile in production use before broader rollout | Human Sponsor | Pre-AOP-013 | Active | 2026-06-26 | DECISION_LOG.md#DEC-019 |
+| ICT | DEC-023 | feat/oais-phase-2 | Architecture Decision | OAIS Phase 2 — approve ACQUISITION_PLAN.md for execution: 79 RST files (15 domains), 11 source-code refs, 5 OCA domain indexes (SRC-001–SRC-018) | Provide sourced Odoo 17 architecture intelligence to replace AI-only knowledge in all G1/project-agent decisions | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-04 | DECISION_LOG.md#DEC-023 |
 
 ---
 
@@ -212,6 +213,7 @@
 | DEC-009 to DEC-012 | `DECISION_LOG.md` | FamOil readiness / PR #2 | Adoption planning + ruleset |
 | DEC-013 to DEC-014 | `DECISION_LOG.md` | PR #6 | OAIS + repo onboarding |
 | DEC-015 to DEC-022 | `DECISION_LOG.md` | feat/agent-framework-migration | AOP-013/014/015 + hook |
+| DEC-023 | `DECISION_LOG.md` | feat/oais-phase-2 | OAIS Phase 2 — official documentation acquisition |
 
 ---
 
@@ -220,6 +222,7 @@
 | Date | Updated By | Version | Change Description | Trigger |
 |------|-----------|---------|-------------------|---------|
 | 2026-12-02 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.0 | Initial creation — DEC-001 through DEC-022 | AOP-015 deployment via feat/agent-framework-migration |
+| 2026-12-04 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Add DEC-023 (OAIS Phase 2); ICT count 5→6; Total 22→23 | feat/oais-phase-2 WP exit gate (G2 C-01) |
 
 ---
 

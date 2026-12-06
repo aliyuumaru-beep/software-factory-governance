@@ -137,7 +137,7 @@ DEC-023 Deliverable #1 specifies "RST source files for all 16 domains." Of
 the 16 OAIS domains, 14 upstream documentation paths exist in
 `odoo/documentation 17.0` and are fully retrieved (79 RST files). Two domains
 have no dedicated upstream RST path:
-- **HR** (Domain 4) — Odoo 17 Community HR functional docs are embedded in
+- **HR** (no assigned OAIS domain number) — Odoo 17 Community HR functional docs are embedded in
   application-specific pages without a discrete developer-reference RST path.
 - **Domain 16 — Cross-Module Integration** — by definition has no discrete
   upstream path; it is derived from other domains.
