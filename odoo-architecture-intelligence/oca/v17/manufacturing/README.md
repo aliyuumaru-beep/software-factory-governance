@@ -20,27 +20,21 @@ oais:date: 2026-12-04
 
 | Module | Description |
 |--------|-------------|
-| `mrp_bom_attribute_match` | Automatic BoM variant selection |
-| `mrp_bom_component_menu` | Direct menu access to BoM components |
-| `mrp_bom_hierarchy` | BoM hierarchy navigation |
-| `mrp_bom_tracking` | Change tracking on Bill of Materials |
-| `mrp_lot_number_propagation` | Propagate lot numbers from components to MO |
-| `mrp_lot_production_date` | Record production date on lot numbers |
-| `mrp_mass_production_order` | Create multiple MOs in bulk |
-| `mrp_multi_level` | Multi-level MRP planning |
-| `mrp_multi_level_estimate` | Demand estimates in multi-level MRP |
-| `mrp_planned_order_matrix` | Planning matrix for suggested orders |
-| `mrp_production_back_to_draft` | Allow resetting confirmed MO to draft |
-| `mrp_production_note` | Internal notes on manufacturing orders |
-| `mrp_attachment_mgmt` | Attachment management on MO components |
-| `mrp_component_operation` | Operations on specific components |
-| `account_move_line_mrp_info` | MO info on accounting journal lines |
+| `mrp_bom_attribute_match` | Dynamically select BOM components based on product attributes |
+| `mrp_bom_component_menu` | Add a menu to browse BOM components directly |
+| `mrp_bom_hierarchy` | Navigate through bill-of-materials hierarchy easily |
+| `mrp_bom_tracking` | Log all changes to a BOM in the chatter |
+| `mrp_lot_number_propagation` | Propagate serial number from a component to a finished product |
+| `mrp_lot_production_date` | Record and display production date on manufactured lots |
+| `mrp_mass_production_order` | Create multiple manufacturing orders in one step |
+| `mrp_multi_level` | MRP scheduler for multi-level bill-of-materials planning |
+| `mrp_multi_level_estimate` | Incorporate demand estimates into the MRP multi-level scheduler |
+| `mrp_planned_order_matrix` | Create fixed planned orders on a grid/matrix view |
+| `mrp_production_back_to_draft` | Return a confirmed or cancelled manufacturing order to draft |
+| `mrp_production_note` | Add freetext notes to production orders |
+| `mrp_attachment_mgmt` | Manage and display attachments on manufacturing orders |
+| `mrp_component_operation` | Operate on components directly from a manufacturing order |
+| `account_move_line_mrp_info` | Link manufacturing order info to accounting journal entry lines |
 
 ---
 
-## Notes
-
-Modules listed are directory names from `OCA/manufacture@6bb798c12b0a9cf863914f1d8d1a249275e99523`.
-Module descriptions are inferred from directory names; not sourced from individual module
-`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
-assessment. See `solution-assessment/by-domain/manufacturing/` for project-specific assessments.
