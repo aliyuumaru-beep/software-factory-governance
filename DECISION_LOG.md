@@ -89,7 +89,7 @@ as defined in ACQUISITION_PLAN.md §10:
 ### Consequences
 - `ACQUISITION_PLAN.md` is now an approved execution plan, not a draft.
 - All acquisition work executes on branch `feat/oais-phase-2`.
-- All retrieved files must carry the frontmatter schema defined in ACQUISITION_PLAN.md §3.
+- All **Markdown** files retrieved must carry the frontmatter schema defined in ACQUISITION_PLAN.md §3 (RST files are stored verbatim, as retrieved).
 - Each source must be registered in `SOURCE_REGISTER.md` before or in the same commit as
   the document that cites it.
 - `INDEX.md` must be updated in the same commit as any new document (ACQUISITION_PLAN.md §4).
@@ -169,7 +169,7 @@ DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 
 
 ## DEC-022
 **Date:** 2026-12-02
-**Type:** ARCHITECTURE
+**Type:** `ARCHITECTURE`
 **Status:** ACTIVE
 **Made By:** Human Sponsor / Claude Sonnet 4.6
 **Work Item:** DEC-021 (governing retroactive exception)
