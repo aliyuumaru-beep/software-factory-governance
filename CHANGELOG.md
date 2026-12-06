@@ -30,7 +30,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 ### Added
 
 **OAIS Phase 2 — Official Documentation Acquisition (DEC-023)**
-- `odoo-architecture-intelligence/official-docs/v17/architecture/` — 11 RST files from `odoo/documentation 17.0` covering: ORM, HTTP/controllers, security, actions, module structure, mixins, reports, data files, frontend, user interface, backend overview (Domains 1–5; commit `fbf3e3a`)
+- `odoo-architecture-intelligence/official-docs/v17/architecture/` — 12 RST files from `odoo/documentation 17.0` covering: ORM, HTTP/controllers, security, actions, module structure, mixins, reports, data files, frontend, user interface, backend overview (Domains 1–5; commit `fbf3e3a`)
 - `odoo-architecture-intelligence/official-docs/v17/functional/accounting/` — 7 RST files: bank, customer invoices, get started, payments, reporting, taxes, vendor bills (Domain 6)
 - `odoo-architecture-intelligence/official-docs/v17/functional/inventory/` — 10 RST files covering product management, tracking, valuation, warehouse management, replenishment, inbound/outbound flow (Domain 7)
 - `odoo-architecture-intelligence/official-docs/v17/functional/manufacturing/` — 12 RST files covering BoM configuration, MO workflow, workflows, subcontracting (Domain 8)

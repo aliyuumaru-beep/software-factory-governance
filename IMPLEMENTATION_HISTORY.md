@@ -30,7 +30,7 @@ version-pinned and registered in SOURCE_REGISTER.md.
 
 | Deliverable | Status |
 |-------------|--------|
-| `official-docs/v17/architecture/` — 11 RST files (ORM, HTTP, security, actions, module, mixins, reports, data, frontend, UI, backend) | COMPLETE |
+| `official-docs/v17/architecture/` — 12 RST files (ORM, HTTP, security, actions, module, mixins, reports, data, frontend, UI, backend, views index) | COMPLETE |
 | `official-docs/v17/functional/accounting/` — 7 RST files | COMPLETE |
 | `official-docs/v17/functional/inventory/` — 10 RST files | COMPLETE |
 | `official-docs/v17/functional/manufacturing/` — 12 RST files | COMPLETE |
