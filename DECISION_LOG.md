@@ -168,6 +168,9 @@ DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 
 ---
 
 ## DEC-022
+**Date:** 2026-12-02
+**Type:** ARCHITECTURE
+**Status:** ACTIVE
 **Made By:** Human Sponsor / Claude Sonnet 4.6
 **Work Item:** DEC-021 (governing retroactive exception)
 **PR Reference:** feat/agent-framework-migration

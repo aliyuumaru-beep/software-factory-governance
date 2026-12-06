@@ -35,6 +35,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `odoo-architecture-intelligence/oca/v17/hr/README.md` — 24 modules from `OCA/hr@f4e0c5e1`
 - `odoo-architecture-intelligence/oca/v17/project/README.md` — 40 modules from `OCA/project@5dd0fcab`
 - `odoo-architecture-intelligence/oca/MODULE_INDEX.md` — master OCA index with 5/5 domains populated
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — created to document toctree-only index files, unretrieved sub-pages, and domains with no official-docs coverage (DEC-023 Deliverable #9)
 
 ### Updated
 
@@ -47,7 +48,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `ROADMAP.md` — OAIS Phase 2 active parallel stream marked COMPLETE 2026-12-04
 - `.markdownlint.yaml` — MD058 and MD060 disabled (table-style mix from two parallel development branches); MD050 false positive resolved by backtick-escaping `__manifest__.py` in DECISION_LOG.md
 - `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` — DEC-023 row added (ICT category); version bumped to 1.1
-- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — edition risk notes added to amazon_connector.rst and ebay_connector.rst rows (G1 Phase 3 pre-condition)
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — edition risk notes added to amazon_connector.rst and ebay_connector.rst rows (G1 C-001 Phase 3 pre-condition)
 
 ### Governance Records
 
