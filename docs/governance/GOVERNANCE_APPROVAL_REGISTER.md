@@ -6,7 +6,7 @@
 **Document Type:** Mandatory Governance Artifact — Software Factory Governance Standard (AOP-015)
 **Project Pod:** SF-GOV
 **Product / Programme:** Software Factory Governance Repository
-**Version:** 1.0
+**Version:** 1.1
 **Date Initialised:** 2026-12-02
 **Maintained by:** A1 Master Orchestrator — SF-GOV
 **Classification:** Executive — Governance
