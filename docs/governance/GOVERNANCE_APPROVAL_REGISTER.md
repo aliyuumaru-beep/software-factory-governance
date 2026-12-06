@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-06
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -223,6 +223,7 @@
 |------|-----------|---------|-------------------|---------|
 | 2026-12-02 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.0 | Initial creation — DEC-001 through DEC-022 | AOP-015 deployment via feat/agent-framework-migration |
 | 2026-12-04 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Add DEC-023 (OAIS Phase 2); ICT count 5→6; Total 22→23 | feat/oais-phase-2 WP exit gate (G2 C-01) |
+| 2026-12-06 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Correct DEC-023 date 2026-12-04→2026-12-02 (decision date, not execution date); RST count 79→80 | G1/G2/G3 fix commits (v2.2.1) |
 
 ---
 

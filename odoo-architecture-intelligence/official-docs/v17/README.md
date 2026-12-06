@@ -9,7 +9,7 @@ oais:source: SRC-002
 oais:date: 2026-12-02
 -->
 
-**Status:** ACQUISITION COMPLETE — 79 RST files, 14 domains; DEC-023; feat/oais-phase-2
+**Status:** ACQUISITION COMPLETE — 80 RST files, 14 domains; DEC-023; feat/oais-phase-2
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)
 **Source:** `https://github.com/odoo/documentation` branch `17.0`
@@ -44,4 +44,4 @@ oais:date: 2026-12-02
 
 ## Download failures log
 
-Acquisition complete for 14 of 14 planned domains (79 RST files, `odoo/documentation@fbf3e3a`). Deeper sub-pages and toctree-only indexes documented in `DOWNLOAD_FAILURES.md`. Domains without RST content (HR, Project, Cross-Module Integration) are Phase 3 candidates.
+Acquisition complete for 14 of 14 planned domains (80 RST files, `odoo/documentation@fbf3e3a`). Deeper sub-pages and toctree-only indexes documented in `DOWNLOAD_FAILURES.md`. Domains without RST content (HR, Project, Cross-Module Integration) are Phase 3 candidates.
