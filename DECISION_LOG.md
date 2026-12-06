@@ -155,6 +155,13 @@ extracted from official module documentation. Each OCA README carries a
 `## Notes` disclosure. Full manifest-sourced descriptions are deferred to
 Phase 3 (OCA module assessments).
 
+**Amendment 2026-12-06 — ACQUISITION_PLAN.md frontmatter field rename:**
+During Phase 2 execution, the OAIS file frontmatter schema field was renamed
+from `oais:retrieved:` to `oais:date:` in `ACQUISITION_PLAN.md` (line 106) to
+better reflect that the field records the retrieval/last-updated date rather than
+a boolean flag. All new files created in Phase 2 use `oais:date:`. The change is
+additive and backward-compatible; existing files are unaffected.
+
 ### Related Entries
 DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)
 

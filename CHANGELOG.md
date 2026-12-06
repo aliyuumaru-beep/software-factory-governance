@@ -43,9 +43,11 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `MODULE_REGISTRY.md` — REG-001 description updated with Phase 2 delivery summary
 - `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status APPROVED; Phase 2 acquisition complete (79 RST + 11 source-code refs + 5 OCA domains)
 - `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition complete (14 domains, 79 RST files); repo-public licence constraint added (DEC-023)
-- `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval)
+- `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval) with four scope amendments (OCA HR/Project deferred to Phase 2.1; official-docs 14/16 domain coverage; OCA description provenance; frontmatter field rename)
 - `ROADMAP.md` — OAIS Phase 2 active parallel stream marked COMPLETE 2026-12-04
-- `.markdownlint.yaml` — MD058 and MD060 disabled (table-style mix from two parallel development branches)
+- `.markdownlint.yaml` — MD058 and MD060 disabled (table-style mix from two parallel development branches); MD050 false positive resolved by backtick-escaping `__manifest__.py` in DECISION_LOG.md
+- `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` — DEC-023 row added (ICT category); version bumped to 1.1
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — edition risk notes added to amazon_connector.rst and ebay_connector.rst rows (G1 Phase 3 pre-condition)
 
 ### Governance Records
 
