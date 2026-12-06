@@ -11,6 +11,70 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.2.1] — 2026-12-06
+
+### Fixed
+
+- `odoo-architecture-intelligence/official-docs/v17/architecture/views.rst` — added missing toctree-only stub (G1 C-001; file was claimed RETRIEVED in `official-docs/v17/README.md` but not created during Phase 2)
+- RST count corrected from 79 to 80 across ACQUISITION_PLAN.md, INDEX.md, IMPLEMENTATION_HISTORY.md, CHANGELOG.md, and GOVERNANCE_APPROVAL_REGISTER.md
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — added views.rst toctree row
+- `odoo-architecture-intelligence/INDEX.md` Domain 3 — added views.rst row
+- `DECISION_LOG.md` — restored DEC-022 Date/Type/Status header fields (dropped during merge conflict resolution); added DEC-023 scope amendment for frontmatter field rename
+- `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` — corrected DEC-023 date from 2026-12-04 to 2026-12-02 (decision date, not execution date)
+- `.markdownlint.yaml` — added MD058: false (pre-existing template table spacing); MD050 false positive resolved by backtick-escaping `__manifest__.py`
+
+---
+
+## [2.2.0] — 2026-12-04
+
+### Added
+
+**OAIS Phase 2 — Official Documentation Acquisition (DEC-023)**
+- `odoo-architecture-intelligence/official-docs/v17/architecture/` — 12 RST files from `odoo/documentation 17.0` covering: ORM, HTTP/controllers, security, actions, module structure, mixins, reports, data files, frontend, user interface, backend overview (Domains 1–5; commit `fbf3e3a`)
+- `odoo-architecture-intelligence/official-docs/v17/functional/accounting/` — 7 RST files: bank, customer invoices, get started, payments, reporting, taxes, vendor bills (Domain 6)
+- `odoo-architecture-intelligence/official-docs/v17/functional/inventory/` — 10 RST files covering product management, tracking, valuation, warehouse management, replenishment, inbound/outbound flow (Domain 7)
+- `odoo-architecture-intelligence/official-docs/v17/functional/manufacturing/` — 12 RST files covering BoM configuration, MO workflow, workflows, subcontracting (Domain 8)
+- `odoo-architecture-intelligence/official-docs/v17/functional/procurement/` — 8 RST files covering RFQ/PO flow, blanket orders, reordering, UoM (Domain 9)
+- `odoo-architecture-intelligence/official-docs/v17/functional/sales/` — 14 RST files covering quotations, invoicing policy, down payments, pricing, currencies (Domain 10)
+- `odoo-architecture-intelligence/official-docs/v17/functional/website/` — 10 RST files covering pages, mail groups, configuration, domain names, multi-site, web design (Domain 11)
+- `odoo-architecture-intelligence/official-docs/v17/testing/testing.rst` — developer testing reference (Domain 12)
+- `odoo-architecture-intelligence/official-docs/v17/performance/performance.rst` — performance reference (Domain 13)
+- `odoo-architecture-intelligence/official-docs/v17/upgrades/upgrade.rst` — upgrade reference (Domain 15)
+- `odoo-architecture-intelligence/official-docs/v17/deployment/` — 4 RST files: on-premise deployment, hosting overview, Odoo.sh overview, neutralized database (Domain 14)
+- `odoo-architecture-intelligence/source-code-refs/v17/community/` — all 11 reference files populated from `odoo/odoo@396bbff`: framework (ORM, model inheritance, module loading, security) and business-logic (accounting, automation/cron, manufacturing, procurement, sales/purchase, stock movements, web client/HTTP)
+- `odoo-architecture-intelligence/SOURCE_REGISTER.md` — SRC-001 through SRC-018 registered with upstream commit pins and licence notes
+- `odoo-architecture-intelligence/oca/v17/accounting/README.md` — 16 modules from `OCA/account-financial-tools@8a83b97`
+- `odoo-architecture-intelligence/oca/v17/inventory/README.md` — 16 modules from `OCA/stock-logistics-warehouse@63baf7b`
+- `odoo-architecture-intelligence/oca/v17/manufacturing/README.md` — 15 modules from `OCA/manufacture@6bb798c`
+- `odoo-architecture-intelligence/oca/v17/hr/README.md` — 24 modules from `OCA/hr@f4e0c5e1`
+- `odoo-architecture-intelligence/oca/v17/project/README.md` — 40 modules from `OCA/project@5dd0fcab`
+- `odoo-architecture-intelligence/oca/MODULE_INDEX.md` — master OCA index with 5/5 domains populated
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — created to document toctree-only index files, unretrieved sub-pages, and domains with no official-docs coverage (DEC-023 Deliverable #9)
+
+### Updated
+
+- `CLAUDE.md` — new §11 IP and Licence Constraints added (CC BY-NC-SA 4.0 private-repo constraint, source-code pointer constraint)
+- `IMPLEMENTATION_HISTORY.md` — IMP-014 added (OAIS Phase 2 delivery record)
+- `MODULE_REGISTRY.md` — REG-001 description updated with Phase 2 delivery summary
+- `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status APPROVED; Phase 2 acquisition complete (80 RST + 11 source-code refs + 5 OCA domains)
+- `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition complete (14 domains, 80 RST files); repo-public licence constraint added (DEC-023)
+- `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval) with four scope amendments (OCA HR/Project deferred to Phase 2.1; official-docs 14/16 domain coverage; OCA description provenance; frontmatter field rename)
+- `ROADMAP.md` — OAIS Phase 2 active parallel stream marked COMPLETE 2026-12-04
+- `.markdownlint.yaml` — MD058 and MD060 disabled (table-style mix from two parallel development branches); MD050 false positive resolved by backtick-escaping `__manifest__.py` in DECISION_LOG.md
+- `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` — DEC-023 row added (ICT category); version bumped to 1.1
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — edition risk notes added to amazon_connector.rst and ebay_connector.rst rows (G1 C-001 Phase 3 pre-condition)
+
+### Governance Records
+
+- DEC-023: OAIS Phase 2 — official Odoo 17 documentation acquisition approved; ACQUISITION_PLAN.md v1.0 approved for execution
+
+### Notes
+
+Acquisition note: Odoo application documentation is 3–4 levels deep (toctree). Deeper pages not
+retrieved are documented in `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md`.
+
+---
+
 ## [2.1.0] — 2026-12-02
 
 ### Added

@@ -6,8 +6,168 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
-## DEC-022
+## DEC-023
 
+**Date:** 2026-12-02
+**Type:** `ARCHITECTURE`
+**Status:** ACTIVE
+**Made By:** Human Sponsor (Aliyu Umaru) — A1 Architecture Governor
+**PR Reference:** feat/oais-phase-2
+
+### Title
+OAIS Phase 2 — approve ACQUISITION_PLAN.md for execution: official Odoo 17 documentation retrieval, source-code referencing, and OCA module index across all 16 domains.
+
+### Context
+OAIS Phase 1 (DEC-013, IMP-009, PR #6, 2026-11-25) established a 101-file skeleton across
+16 domains and six epistemic layers under `odoo-architecture-intelligence/`. All 101 files
+are at `REGISTERED` status — directory structure, protocol files, schema definitions, and
+stubs only. Zero content has been acquired. `SOURCE_REGISTER.md` is empty. The coverage
+table in `ACQUISITION_PLAN.md` §8 reads 0/0/0/0 for all 16 domains.
+
+`ACQUISITION_PLAN.md` (last updated 2026-11-25) defines acquisition method, storage format,
+licence handling, source verification levels, and Phase 2 scope boundary. It states: "No
+bulk acquisition is to commence until this plan is approved and a Phase 2 work item is
+created." This DEC-023 entry is that work item.
+
+**Licence risk — resolved (2026-12-02):** Repository `aliyuumaru-beep/software-factory-governance`
+is confirmed **private**. The CC BY-NC-SA 4.0 public-redistribution restriction cited in
+ACQUISITION_PLAN.md §1.1 does not apply; RST source files from `odoo/documentation 17.0`
+may be stored internally. If the repository is ever made public, `official-docs/v17/`
+RST/HTML content must be replaced with internal summaries before the visibility change.
+This constraint is recorded in `official-docs/v17/README.md` as part of this delivery.
+
+### Decision
+Approve `ACQUISITION_PLAN.md` v1.0 (2026-11-25) for execution. Phase 2 scope is exactly
+as defined in ACQUISITION_PLAN.md §10:
+
+**In scope:**
+
+1. **Official Odoo 17 Community documentation** — retrieve RST source files from
+   `github.com/odoo/documentation 17.0` for all 16 domains. The 14 upstream paths are
+   defined in `official-docs/v17/README.md`. Store under `official-docs/v17/{domain}/`.
+   Register each retrieval in `SOURCE_REGISTER.md` with upstream commit SHA and checksum.
+
+2. **Source-code references** — populate the 11 existing stub files under
+   `source-code-refs/v17/community/` (4 framework + 7 business-logic) with file paths,
+   class names, and key method signatures from `github.com/odoo/odoo 17.0`. Do NOT copy
+   source code — record pointers only (paths, class names, signatures, commit SHA).
+
+3. **OCA module index** — populate `oca/v17/{domain}/README.md` for the 5 initial domains
+   (accounting, inventory, manufacturing, HR, project) and `oca/MODULE_INDEX.md`. Record
+   module name, repository, 17.0 branch commit SHA, and a summary from each module's
+   `README.md` and `__manifest__.py`.
+
+**Explicit out of scope (Phase 2):**
+- Odoo 18 or v19 content.
+- Enterprise edition content (platform profile confirms Community-only for all current pods).
+- Lab verification (Phase 3).
+- OCA individual module assessments beyond domain indexes (Phase 3).
+- Architecture recommendations (Phase 4 — after SOURCE_VERIFIED content exists).
+- Populating `intelligence/v17/` files — these are written only after official content
+  exists to verify against.
+
+### Deliverables Expected
+1. RST source files in `official-docs/v17/{domain}/` for all 16 domains (14 upstream paths).
+2. 11 source-code reference files populated under `source-code-refs/v17/community/`.
+3. 5 OCA domain `README.md` files populated (`oca/v17/{domain}/README.md`).
+4. `oca/MODULE_INDEX.md` populated.
+5. `SOURCE_REGISTER.md` populated with SRC-xxx entries for every retrieved source.
+6. `ACQUISITION_PLAN.md` §8 coverage table updated with retrieved counts.
+7. `INDEX.md` updated: all retrieved/populated files promoted to `RETRIEVED` status.
+8. `official-docs/v17/README.md` updated with the repo-public constraint notice.
+9. `official-docs/v17/DOWNLOAD_FAILURES.md` created if any domain retrieval fails.
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| Populate `intelligence/` first (AI-generated summaries) | Contradicts OAIS epistemic model: intelligence must be derived from official sources, not invented from AI training data; sources must exist first. |
+| Acquire docs from Odoo official site (HTML scraping) | Official site lacks version-pinned stable URLs and RST structure; `github.com/odoo/documentation 17.0` is the canonical, version-stable source. |
+| Single large acquisition in one commit | Difficult to review and verify; acquisition by domain allows individual verification and partial re-runs if failures occur. |
+| Defer until OAIS drives a real architecture decision | G1 and project agents currently have no sourced reference for any domain; every architecture decision until Phase 2 completes relies on AI training data only — the risk OAIS was created to eliminate. |
+
+### Consequences
+- `ACQUISITION_PLAN.md` is now an approved execution plan, not a draft.
+- All acquisition work executes on branch `feat/oais-phase-2`.
+- All **Markdown** files retrieved must carry the frontmatter schema defined in ACQUISITION_PLAN.md §3 (RST files are stored verbatim, as retrieved).
+- Each source must be registered in `SOURCE_REGISTER.md` before or in the same commit as
+  the document that cites it.
+- `INDEX.md` must be updated in the same commit as any new document (ACQUISITION_PLAN.md §4).
+- If the repository is made public in the future, `official-docs/v17/` RST/HTML must be
+  replaced with summaries before the visibility change.
+- **Checksum optionality (execution amendment, 2026-12-04):** ACQUISITION_PLAN.md §5
+  originally required checksums for all RETRIEVED entries. During Phase 2 batch RST
+  acquisition, the upstream commit pin (`odoo/documentation@fbf3e3a`) is the integrity
+  anchor; file-level SHA-256 checksums are optional for batch OFFICIAL_DOCS from a
+  single commit pin. SOURCE_REGISTER.md schema amended accordingly.
+- When `feat/agent-framework-migration` (DEC-021/022) merges to main before this branch,
+  a `DECISION_LOG.md` merge conflict will arise; resolve by keeping both DEC-015–022
+  and DEC-023.
+
+### Scope Amendments
+
+**Amendment 2026-12-04 — OCA HR and Project deferred to Phase 2.1:**
+DEC-023 Deliverable #3 specifies 5 OCA domain README files. Three are
+fully delivered (accounting: SRC-014, inventory: SRC-015, manufacturing:
+SRC-016). Two remain incomplete due to GitHub API rate limiting:
+- `oca/v17/hr/README.md` — commit SHA `f4e0c5e1` recorded; module list
+  pending. See `oca/v17/hr/README.md` for retrieval command.
+- `oca/v17/project/README.md` — commit SHA `5dd0fcab` recorded; module
+  list pending. See `oca/v17/project/README.md` for retrieval command.
+
+These two deliverables are formally deferred to Phase 2.1. A new IMP entry
+(IMP-015) must be created when the retrieval is completed. The current
+INDEX.md status for both is `REGISTERED` (commit SHA recorded; content
+not yet retrieved). This is consistent with the ACQUISITION_PLAN §5
+seven-state schema.
+
+This amendment does not change the DEC-023 scope boundary — both domains
+remain in-scope. It only records that the Phase 2 branch delivers 3/5 OCA
+indexes with 2 deferred due to an external constraint.
+
+**Resolution 2026-12-04:** OCA HR and Project were subsequently delivered
+within Phase 2 on the same branch. `oca/v17/hr/README.md` and
+`oca/v17/project/README.md` are now marked RETRIEVED with commit SHAs pinned
+(SRC-017: `f4e0c5e1`, SRC-018: `5dd0fcab`). The Phase 2.1 deferral is
+**VOID**. IMP-015 is not required; completion is recorded in IMP-014
+§Outstanding Issues. DEC-023 Deliverable #3 is complete (5/5).
+
+**Amendment 2026-12-04 — Official-docs domain coverage (Deliverable #1):**
+DEC-023 Deliverable #1 specifies "RST source files for all 16 domains." Of
+the 16 OAIS domains, 14 upstream documentation paths exist in
+`odoo/documentation 17.0` and are fully retrieved (79 RST files). Two domains
+have no dedicated upstream RST path:
+- **HR** (no assigned OAIS domain number) — Odoo 17 Community HR functional docs are embedded in
+  application-specific pages without a discrete developer-reference RST path.
+- **Domain 16 — Cross-Module Integration** — by definition has no discrete
+  upstream path; it is derived from other domains.
+These two domains are deferred to Phase 3 (source verification and
+intelligence population). `DOWNLOAD_FAILURES.md` documents the gap.
+
+**Amendment 2026-12-04 — OCA module description provenance:**
+DEC-023 Deliverable #3 specifies "a summary from each module's README.md
+and `__manifest__.py`." Due to GitHub API rate limiting and time constraints
+during Phase 2, all five OCA domain indexes were acquired from GitHub
+directory listings (`gh api repos/OCA/{repo}/contents`) rather than from
+individual module `README.md` or `__manifest__.py` files. Module descriptions
+in `oca/v17/*/README.md` are therefore inferred from directory names, not
+extracted from official module documentation. Each OCA README carries a
+`## Notes` disclosure. Full manifest-sourced descriptions are deferred to
+Phase 3 (OCA module assessments).
+
+**Amendment 2026-12-06 — ACQUISITION_PLAN.md frontmatter field rename:**
+During Phase 2 execution, the OAIS file frontmatter schema field was renamed
+from `oais:retrieved:` to `oais:date:` in `ACQUISITION_PLAN.md` (line 106) to
+better reflect that the field records the retrieval/last-updated date rather than
+a boolean flag. All new files created in Phase 2 use `oais:date:`. The change is
+additive and backward-compatible; existing files are unaffected.
+
+### Related Entries
+DEC-013 (OAIS established), DEC-014 (governance infrastructure), IMP-009 (Phase 1 delivery)
+
+---
+
+## DEC-022
 **Date:** 2026-12-02
 **Type:** `ARCHITECTURE`
 **Status:** ACTIVE

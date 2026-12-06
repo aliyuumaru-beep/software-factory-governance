@@ -165,5 +165,24 @@ Summary:
 
 ---
 
+## 11. IP and Licence Constraints
+
+The OAIS knowledge base (`odoo-architecture-intelligence/`) contains content retrieved
+from third-party repositories under their respective licences:
+
+| Content | Licence | Redistribution |
+|---------|---------|----------------|
+| `official-docs/v17/` RST/HTML files | CC BY-NC-SA 4.0 | **Private repository only** |
+| `source-code-refs/v17/` path and signature records | LGPL-3 (source code pointers, not copies) | Permitted |
+| `oca/v17/` module index content | Varies per module | Permitted (summaries) |
+
+**You must NEVER:**
+- Change repository visibility to public without first replacing all RST/HTML content
+  under `official-docs/v17/` with internal summaries. This is a DEC-023 §Consequences
+  requirement. The constraint is also recorded in `official-docs/v17/README.md`.
+- Copy Odoo source code (`.py` files) into this repository. Source-code reference files
+  record file paths, class names, and method signatures only.
+
+
 *This file was initialized as part of the Software Factory Governance bootstrap on 2026-05-29.*
 *It governs all AI agents operating in any Software Factory project.*
