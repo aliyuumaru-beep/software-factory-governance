@@ -161,7 +161,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 |--------|-----------------|----------------|-----------------|--------------|
 | ORM and model architecture | 4 | 4 | 0 | 0 |
 | Security and access rights | 1 | 1 | 0 | 0 |
-| Views and web client | 2 | 2 | 0 | 0 |
+| Views and web client | 3 | 3 | 0 | 0 |
 | Controllers and HTTP | 1 | 1 | 0 | 0 |
 | Business workflows | 3 | 3 | 0 | 0 |
 | Accounting | 7 | 7 | 0 | 0 |
@@ -175,7 +175,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | Deployment | 4 | 4 | 0 | 0 |
 | Upgrades | 1 | 1 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **79** | **79** | **0** | **0** |
+| **Total** | **80** | **80** | **0** | **0** |
 
 ---
 

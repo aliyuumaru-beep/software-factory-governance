@@ -11,6 +11,20 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.2.1] — 2026-12-06
+
+### Fixed
+
+- `odoo-architecture-intelligence/official-docs/v17/architecture/views.rst` — added missing toctree-only stub (G1 C-001; file was claimed RETRIEVED in `official-docs/v17/README.md` but not created during Phase 2)
+- RST count corrected from 79 to 80 across ACQUISITION_PLAN.md, INDEX.md, IMPLEMENTATION_HISTORY.md, CHANGELOG.md, and GOVERNANCE_APPROVAL_REGISTER.md
+- `odoo-architecture-intelligence/official-docs/v17/DOWNLOAD_FAILURES.md` — added views.rst toctree row
+- `odoo-architecture-intelligence/INDEX.md` Domain 3 — added views.rst row
+- `DECISION_LOG.md` — restored DEC-022 Date/Type/Status header fields (dropped during merge conflict resolution); added DEC-023 scope amendment for frontmatter field rename
+- `docs/governance/GOVERNANCE_APPROVAL_REGISTER.md` — corrected DEC-023 date from 2026-12-04 to 2026-12-02 (decision date, not execution date)
+- `.markdownlint.yaml` — added MD058: false (pre-existing template table spacing); MD050 false positive resolved by backtick-escaping `__manifest__.py`
+
+---
+
 ## [2.2.0] — 2026-12-04
 
 ### Added
@@ -42,8 +56,8 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `CLAUDE.md` — new §11 IP and Licence Constraints added (CC BY-NC-SA 4.0 private-repo constraint, source-code pointer constraint)
 - `IMPLEMENTATION_HISTORY.md` — IMP-014 added (OAIS Phase 2 delivery record)
 - `MODULE_REGISTRY.md` — REG-001 description updated with Phase 2 delivery summary
-- `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status APPROVED; Phase 2 acquisition complete (79 RST + 11 source-code refs + 5 OCA domains)
-- `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition complete (14 domains, 79 RST files); repo-public licence constraint added (DEC-023)
+- `odoo-architecture-intelligence/ACQUISITION_PLAN.md` — status APPROVED; Phase 2 acquisition complete (80 RST + 11 source-code refs + 5 OCA domains)
+- `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition complete (14 domains, 80 RST files); repo-public licence constraint added (DEC-023)
 - `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval) with four scope amendments (OCA HR/Project deferred to Phase 2.1; official-docs 14/16 domain coverage; OCA description provenance; frontmatter field rename)
 - `ROADMAP.md` — OAIS Phase 2 active parallel stream marked COMPLETE 2026-12-04
 - `.markdownlint.yaml` — MD058 and MD060 disabled (table-style mix from two parallel development branches); MD050 false positive resolved by backtick-escaping `__manifest__.py` in DECISION_LOG.md

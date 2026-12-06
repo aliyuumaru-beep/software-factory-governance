@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-04
 -->
 
-**Status:** PHASE 2 COMPLETE — 79 RST + 11 source-code refs + OCA index (5/5) RETRIEVED (DEC-023)
+**Status:** PHASE 2 COMPLETE — 80 RST + 11 source-code refs + OCA index (5/5) RETRIEVED (DEC-023)
 **Decision:** DEC-013
 **Last updated:** 2026-12-04
 
@@ -67,6 +67,7 @@ The Status column shows whether content has been acquired:
 | QWeb templates | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | OWL components (v17+) | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | Web client source reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | RETRIEVED | — | — |
+| Official documentation (views toctree index) | `official-docs/v17/architecture/views.rst` | RETRIEVED (toctree-only) | — | — |
 | Official documentation (OWL/frontend) | `official-docs/v17/architecture/frontend.rst` | RETRIEVED | — | — |
 | Official documentation (UI reference) | `official-docs/v17/architecture/user_interface.rst` | RETRIEVED | — | — |
 
