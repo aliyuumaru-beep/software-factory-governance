@@ -10,8 +10,8 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-06
 **Type:** `ARCHITECTURE`
-**Status:** DRAFT — pending sponsor approval
-**Made By:** Claude Sonnet 4.6 (drafted) — Human Sponsor approval required before execution
+**Status:** ACTIVE
+**Made By:** Human Sponsor (Aliyu Umaru) — approved 2026-12-06
 **PR Reference:** feat/oais-phase-3
 
 ### Title
