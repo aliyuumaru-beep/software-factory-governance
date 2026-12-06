@@ -45,6 +45,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - `odoo-architecture-intelligence/official-docs/v17/README.md` — acquisition complete (14 domains, 79 RST files); repo-public licence constraint added (DEC-023)
 - `DECISION_LOG.md` — DEC-023 added (OAIS Phase 2 approval)
 - `ROADMAP.md` — OAIS Phase 2 active parallel stream marked COMPLETE 2026-12-04
+- `.markdownlint.yaml` — MD058 and MD060 disabled (table-style mix from two parallel development branches)
 
 ### Governance Records
 
