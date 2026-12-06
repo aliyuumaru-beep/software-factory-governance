@@ -50,8 +50,8 @@ sub-pages that were not retrieved in this batch.
 | `functional/sales/products_prices.rst` | sales/products_prices.rst | Toctree index only (3 sub-pages) |
 | `functional/sales/products_prices/prices.rst` | .../prices.rst | Toctree index → prices/pricing.rst + currencies.rst (both retrieved) |
 | `functional/sales/products_prices/products.rst` | .../products.rst | Toctree index only |
-| `functional/sales/amazon_connector.rst` | sales/amazon_connector.rst | Toctree index only |
-| `functional/sales/ebay_connector.rst` | sales/ebay_connector.rst | Toctree index only |
+| `functional/sales/amazon_connector.rst` | sales/amazon_connector.rst | Toctree index only — sub-pages may reference Odoo Enterprise features (Amazon Seller integration); edition status must be confirmed and DEC-023 scope amended before Phase 3 retrieval |
+| `functional/sales/ebay_connector.rst` | sales/ebay_connector.rst | Toctree index only — sub-pages may reference Odoo Enterprise features (eBay integration); edition status must be confirmed and DEC-023 scope amended before Phase 3 retrieval |
 | `functional/website/reporting.rst` | website/reporting.rst | Toctree index only |
 | `functional/website/web_design.rst` | website/web_design.rst | Toctree index only (4 sub-pages — themes/elements/building_blocks/visibility) |
 | `functional/website/configuration.rst` | website/configuration.rst | Toctree index only (8 sub-pages) |
