@@ -6,7 +6,7 @@
 **Document Type:** Mandatory Governance Artifact — Software Factory Governance Standard (AOP-015)
 **Project Pod:** SF-GOV
 **Product / Programme:** Software Factory Governance Repository
-**Version:** 1.1
+**Version:** 1.2
 **Date Initialised:** 2026-12-02
 **Maintained by:** A1 Master Orchestrator — SF-GOV
 **Classification:** Executive — Governance
@@ -25,8 +25,8 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 23 |
-| Active | 23 |
+| **Total Decisions** | 24 |
+| Active | 24 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
 | Closed | 0 |
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-07
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 6 |
+| ICT | 7 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **23** |
+| **Total** | **24** |
 
 ---
 
@@ -112,6 +112,7 @@
 | ICT | DEC-018 | feat/agent-framework-migration | Architecture Decision | Design AOP-014 Development Environment Trust Profile — three-level command classification for Claude Code sessions (Level A/B/C) | Reduce approval friction for routine read-only commands while maintaining human control over write operations | A1 Master Orchestrator | Pre-AOP-013 | Active | 2026-06-25 | DECISION_LOG.md#DEC-018 |
 | ICT | DEC-019 | feat/agent-framework-migration | Sponsor Decision | ADOPT AOP-014 Level A whitelist — NADF ONLY. Deploy to `/nadf_erp/.claude/settings.json` | Validate trust profile in production use before broader rollout | Human Sponsor | Pre-AOP-013 | Active | 2026-06-26 | DECISION_LOG.md#DEC-019 |
 | ICT | DEC-023 | feat/oais-phase-2 | Architecture Decision | OAIS Phase 2 — approve ACQUISITION_PLAN.md for execution: 80 RST files (14 domains), 11 source-code refs, 5 OCA domain indexes (SRC-001–SRC-018) | Provide sourced Odoo 17 architecture intelligence to replace AI-only knowledge in all G1/project-agent decisions | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-02 | DECISION_LOG.md#DEC-023 |
+| ICT | DEC-024 | feat/oais-phase-3 | Architecture Decision | OAIS Phase 3 — documentation acquisition completion: 132 RST sub-pages/HR/Project, OCA manifest descriptions, amazon/ebay gate resolution (total 212 RST files) | Complete OAIS coverage for all practical functional domains before Phase 4 lab verification | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-06 | DECISION_LOG.md#DEC-024 |
 
 ---
 
@@ -214,6 +215,7 @@
 | DEC-013 to DEC-014 | `DECISION_LOG.md` | PR #6 | OAIS + repo onboarding |
 | DEC-015 to DEC-022 | `DECISION_LOG.md` | feat/agent-framework-migration | AOP-013/014/015 + hook |
 | DEC-023 | `DECISION_LOG.md` | feat/oais-phase-2 | OAIS Phase 2 — official documentation acquisition |
+| DEC-024 | `DECISION_LOG.md` | feat/oais-phase-3 | OAIS Phase 3 — acquisition completion (sub-pages, HR, Project, OCA manifests) |
 
 ---
 
@@ -224,6 +226,7 @@
 | 2026-12-02 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.0 | Initial creation — DEC-001 through DEC-022 | AOP-015 deployment via feat/agent-framework-migration |
 | 2026-12-04 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Add DEC-023 (OAIS Phase 2); ICT count 5→6; Total 22→23 | feat/oais-phase-2 WP exit gate (G2 C-01) |
 | 2026-12-06 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Correct DEC-023 date 2026-12-04→2026-12-02 (decision date, not execution date); RST count 79→80 | G1/G2/G3 fix commits (v2.2.1) |
+| 2026-12-07 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Add DEC-024 (OAIS Phase 3); ICT count 6→7; Total 23→24 | feat/oais-phase-3 WP exit gate |
 
 ---
 
