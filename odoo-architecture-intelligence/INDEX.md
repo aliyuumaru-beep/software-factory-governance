@@ -246,7 +246,7 @@ The Status column shows whether content has been acquired:
 | Deprecated APIs and features | `odoo/cross-version/DEPRECATION_TRACKER.md` | REGISTERED | — | — |
 
 
-## Domain — HR / Human Resources
+## Domain — HR / Human Resources (unnumbered — added Phase 3; outside original 15-domain scheme)
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
@@ -272,7 +272,7 @@ The Status column shows whether content has been acquired:
 | Fleet — sub-pages (4) | `official-docs/v17/functional/hr/fleet/` | RETRIEVED | — | — |
 | OCA HR module index | `oca/v17/hr/README.md` | RETRIEVED | — | — |
 
-## Domain — Project Management
+## Domain — Project Management (unnumbered — added Phase 3; outside original 15-domain scheme)
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|

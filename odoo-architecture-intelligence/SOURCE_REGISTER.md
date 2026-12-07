@@ -108,8 +108,8 @@ per-row URL and Licence as the schema requires.
 | SRC-016 | OCA/manufacture 17.0 — 15 modules; descriptions from __manifest__.py at 6bb798c1 | OCA | 17 | Community | Manufacturing | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/manufacturing/README.md` |
 | SRC-017 | OCA/hr 17.0 — 24 modules; descriptions from __manifest__.py at f4e0c5e1 | OCA | 17 | Community | HR | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/hr/README.md` |
 | SRC-018 | OCA/project 17.0 — 40 modules; descriptions from __manifest__.py at 5dd0fcab | OCA | 17 | Community | Project | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/project/README.md` |
-| SRC-019 | Odoo 17 HR application docs — employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet (50 RST files) | Odoo official docs | 17 | Community | HR | `RST` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/hr/` |
-| SRC-020 | Odoo 17 Project application docs — project management, dashboard, tasks (9 RST files) | Odoo official docs | 17 | Community | Project | `RST` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/project/` |
+| SRC-019 | Odoo 17 HR application docs — employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet (50 RST files) | Odoo official docs | 17 | Community | HR | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/hr/` |
+| SRC-020 | Odoo 17 Project application docs — project management, dashboard, tasks (9 RST files) | Odoo official docs | 17 | Community | Project | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/project/` |
 
 **Repository commit pins:**
 - `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02; SRC-002–SRC-013)

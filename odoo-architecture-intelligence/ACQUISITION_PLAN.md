@@ -1,8 +1,8 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** APPROVED — DEC-023 (2026-12-02); Phase 2 acquisition COMPLETE on feat/oais-phase-2
-**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval)
-**Last updated:** 2026-12-04
+**Status:** PHASE 3 COMPLETE — DEC-024 (2026-12-07); 212 RST files acquired on feat/oais-phase-3
+**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval)
+**Last updated:** 2026-12-07
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
 
 This plan defines how official Odoo documentation and source-code references will be acquired, stored, indexed, and verified. No bulk acquisition is to commence until this plan is approved and a Phase 2 work item is created.
