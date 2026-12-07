@@ -165,17 +165,19 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | Controllers and HTTP | 1 | 1 | 0 | 0 |
 | Business workflows | 3 | 3 | 0 | 0 |
 | Accounting | 7 | 7 | 0 | 0 |
-| Inventory | 10 | 10 | 0 | 0 |
-| Manufacturing | 12 | 12 | 0 | 0 |
-| Procurement | 8 | 8 | 0 | 0 |
-| Sales | 14 | 14 | 0 | 0 |
-| Website and portal | 10 | 10 | 0 | 0 |
+| Inventory | 19 | 19 | 0 | 0 |
+| Manufacturing | 31 | 31 | 0 | 0 |
+| Procurement | 15 | 15 | 0 | 0 |
+| Sales | 37 | 37 | 0 | 0 |
+| Website and portal | 17 | 17 | 0 | 0 |
 | Testing | 1 | 1 | 0 | 0 |
 | Performance | 1 | 1 | 0 | 0 |
-| Deployment | 4 | 4 | 0 | 0 |
+| Deployment | 12 | 12 | 0 | 0 |
 | Upgrades | 1 | 1 | 0 | 0 |
+| HR | 50 | 50 | 0 | 0 |
+| Project management | 9 | 9 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **80** | **80** | **0** | **0** |
+| **Total** | **212** | **212** | **0** | **0** |
 
 ---
 
@@ -187,20 +189,22 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 
 ---
 
-## 10. Phase 2 scope boundary
+## 10. Phase 3 scope boundary
 
-Phase 2 is limited to:
+Phase 3 is limited to:
 
-- Odoo 17 Community official documentation for all 16 domains (Domains 1–15 plus Cross-Module Integration).
-- Odoo 17 source-code references for all 11 source-code intelligence sections.
-- OCA module index for the 5 initial domains (accounting, inventory, manufacturing, HR, project).
+- Sub-page RST files for all toctree stubs deferred from Phase 2.
+- HR domain application docs (applications/hr/) — 50 RST files.
+- Project domain application docs (applications/services/project/) — 9 RST files.
+- OCA manifest-sourced descriptions for all 5 OCA domain READMEs.
+- Amazon/eBay edition confirmation and sub-page retrieval.
 
-Phase 2 does NOT include:
-- Odoo 18 or 19 content.
-- Enterprise edition content.
-- Lab verification (Phase 3).
-- OCA module assessments beyond the index (Phase 3).
+Phase 3 does NOT include:
+- Lab verification (Phase 4).
+- SOURCE_VERIFIED epistemic layer promotion (Phase 4).
+- `intelligence/v17/` population (Phase 4).
 - Architecture recommendations (Phase 4 — after SOURCE_VERIFIED content is available).
+- Domain 16 Cross-Module Integration (Phase 4 — requires intelligence layer).
 
 ---
 

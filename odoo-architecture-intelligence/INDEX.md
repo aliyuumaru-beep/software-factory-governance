@@ -6,12 +6,12 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: NONE
-oais:date: 2026-12-04
+oais:date: 2026-12-06
 -->
 
-**Status:** PHASE 2 COMPLETE — 80 RST + 11 source-code refs + OCA index (5/5) RETRIEVED (DEC-023)
+**Status:** PHASE 3 COMPLETE — 212 RST + 11 source-code refs + OCA index (5/5, manifest descriptions) RETRIEVED (DEC-024)
 **Decision:** DEC-013
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-06
 
 Read this file first. Identify the domain and version, then follow the path to the relevant file.
 
@@ -234,6 +234,7 @@ The Status column shows whether content has been acquired:
 | Official documentation (on-premise) | `official-docs/v17/deployment/on_premise.rst` | RETRIEVED | — | — |
 | Official documentation (hosting) | `official-docs/v17/deployment/hosting.rst` | RETRIEVED | — | — |
 | Official documentation (Odoo.sh) | `official-docs/v17/deployment/odoo_sh.rst` | RETRIEVED | — | — |
+| Odoo.sh — getting_started (5), create_module, advanced | `official-docs/v17/deployment/odoo_sh/` | RETRIEVED | — | — |
 | Official documentation (neutralized DB) | `official-docs/v17/deployment/neutralized_database.rst` | RETRIEVED | — | — |
 
 ## Domain 15 — Upgrades
@@ -243,6 +244,44 @@ The Status column shows whether content has been acquired:
 | Official documentation (upgrade guide) | `official-docs/v17/upgrades/upgrade.rst` | RETRIEVED | — | — |
 | v17 → v18 migration | `odoo/cross-version/VERSION_COMPATIBILITY_MATRIX.md` | REGISTERED | — | — |
 | Deprecated APIs and features | `odoo/cross-version/DEPRECATION_TRACKER.md` | REGISTERED | — | — |
+
+
+## Domain — HR / Human Resources
+
+| Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
+|-----------|------|----------|----------|----------|
+| Employees (index) | `official-docs/v17/functional/hr/employees.rst` | RETRIEVED | — | — |
+| Employees — new employee | `official-docs/v17/functional/hr/employees/new_employee.rst` | RETRIEVED | — | — |
+| Employees — departments | `official-docs/v17/functional/hr/employees/departments.rst` | RETRIEVED | — | — |
+| Employees — certifications | `official-docs/v17/functional/hr/employees/certifications.rst` | RETRIEVED | — | — |
+| Employees — offboarding | `official-docs/v17/functional/hr/employees/offboarding.rst` | RETRIEVED | — | — |
+| Employees — retention report | `official-docs/v17/functional/hr/employees/retention_report.rst` | RETRIEVED | — | — |
+| Attendances (index) | `official-docs/v17/functional/hr/attendances.rst` | RETRIEVED | — | — |
+| Attendances — sub-pages (3) | `official-docs/v17/functional/hr/attendances/` | RETRIEVED | — | — |
+| Time Off (index) | `official-docs/v17/functional/hr/time_off.rst` | RETRIEVED | — | — |
+| Time Off — sub-pages (4) | `official-docs/v17/functional/hr/time_off/` | RETRIEVED | — | — |
+| Payroll (index) | `official-docs/v17/functional/hr/payroll.rst` | RETRIEVED | — | — |
+| Payroll — sub-pages (7) | `official-docs/v17/functional/hr/payroll/` | RETRIEVED | — | — |
+| Recruitment (index) | `official-docs/v17/functional/hr/recruitment.rst` | RETRIEVED | — | — |
+| Recruitment — sub-pages (10) | `official-docs/v17/functional/hr/recruitment/` | RETRIEVED | — | — |
+| Appraisals (index) | `official-docs/v17/functional/hr/appraisals.rst` | RETRIEVED | — | — |
+| Appraisals — sub-pages (4) | `official-docs/v17/functional/hr/appraisals/` | RETRIEVED | — | — |
+| Referrals (index) | `official-docs/v17/functional/hr/referrals.rst` | RETRIEVED | — | — |
+| Referrals — sub-pages (5) | `official-docs/v17/functional/hr/referrals/` | RETRIEVED | — | — |
+| Fleet (index) | `official-docs/v17/functional/hr/fleet.rst` | RETRIEVED | — | — |
+| Fleet — sub-pages (4) | `official-docs/v17/functional/hr/fleet/` | RETRIEVED | — | — |
+| OCA HR module index | `oca/v17/hr/README.md` | RETRIEVED | — | — |
+
+## Domain — Project Management
+
+| Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
+|-----------|------|----------|----------|----------|
+| Project (index) | `official-docs/v17/functional/project/project.rst` | RETRIEVED | — | — |
+| Project management | `official-docs/v17/functional/project/project_management.rst` | RETRIEVED | — | — |
+| Project dashboard | `official-docs/v17/functional/project/project_dashboard.rst` | RETRIEVED | — | — |
+| Tasks (index) | `official-docs/v17/functional/project/tasks.rst` | RETRIEVED | — | — |
+| Tasks — sub-pages (5) | `official-docs/v17/functional/project/tasks/` | RETRIEVED | — | — |
+| OCA Project module index | `oca/v17/project/README.md` | RETRIEVED | — | — |
 
 ## Domain 16 — Cross-Module Integration
 

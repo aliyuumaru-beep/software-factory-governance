@@ -9,7 +9,7 @@ oais:source: SRC-002
 oais:date: 2026-12-02
 -->
 
-**Status:** ACQUISITION COMPLETE — 80 RST files, 14 domains; DEC-023; feat/oais-phase-2
+**Status:** PHASE 3 COMPLETE — 212 RST files, 16 domains + sub-pages; DEC-024; feat/oais-phase-3
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)
 **Source:** `https://github.com/odoo/documentation` branch `17.0`
@@ -24,14 +24,16 @@ oais:date: 2026-12-02
 | Controllers | `content/developer/reference/backend/http.rst` | `architecture/http.rst` | RETRIEVED |
 | Security | `content/developer/reference/backend/security.rst` | `architecture/security.rst` | RETRIEVED |
 | Accounting | `content/applications/finance/accounting/` | `functional/accounting/` | RETRIEVED (7 RST files) |
-| Inventory | `content/applications/inventory_and_mrp/inventory/` | `functional/inventory/` | RETRIEVED (10 RST files) |
-| Manufacturing | `content/applications/inventory_and_mrp/manufacturing/` | `functional/manufacturing/` | RETRIEVED (12 RST files) |
-| Purchase | `content/applications/inventory_and_mrp/purchase/` | `functional/procurement/` | RETRIEVED (8 RST files) |
-| Sales | `content/applications/sales/sales/` | `functional/sales/` | RETRIEVED (14 RST files) |
-| Website | `content/applications/websites/website/` | `functional/website/` | RETRIEVED (10 RST files) |
+| Inventory | `content/applications/inventory_and_mrp/inventory/` | `functional/inventory/` | RETRIEVED (19 RST files incl. sub-pages) |
+| Manufacturing | `content/applications/inventory_and_mrp/manufacturing/` | `functional/manufacturing/` | RETRIEVED (31 RST files incl. sub-pages) |
+| Purchase | `content/applications/inventory_and_mrp/purchase/` | `functional/procurement/` | RETRIEVED (15 RST files incl. sub-pages) |
+| Sales | `content/applications/sales/sales/` | `functional/sales/` | RETRIEVED (37 RST files incl. sub-pages + amazon/ebay) |
+| Website | `content/applications/websites/website/` | `functional/website/` | RETRIEVED (17 RST files incl. sub-pages) |
+| HR | `content/applications/hr/` | `functional/hr/` | RETRIEVED (50 RST files; Phase 3) |
+| Project | `content/applications/services/project/` | `functional/project/` | RETRIEVED (9 RST files; Phase 3) |
 | Testing | `content/developer/reference/backend/testing.rst` | `testing/testing.rst` | RETRIEVED |
 | Performance | `content/developer/reference/backend/performance.rst` | `performance/performance.rst` | RETRIEVED |
-| Deployment | `content/administration/` | `deployment/` | RETRIEVED (4 RST files; sub-pages in DOWNLOAD_FAILURES.md) |
+| Deployment | `content/administration/` | `deployment/` | RETRIEVED (12 RST files incl. odoo_sh sub-pages) |
 | Upgrades | `content/administration/upgrade.rst` | `upgrades/upgrade.rst` | RETRIEVED |
 
 ## Licence constraint — repository visibility (DEC-023)
@@ -44,4 +46,4 @@ oais:date: 2026-12-02
 
 ## Download failures log
 
-Acquisition complete for 14 of 14 planned domains (80 RST files, `odoo/documentation@fbf3e3a`). Deeper sub-pages and toctree-only indexes documented in `DOWNLOAD_FAILURES.md`. Domains without RST content (HR, Project, Cross-Module Integration) are Phase 3 candidates.
+Acquisition complete for all planned domains (212 RST files, `odoo/documentation@fbf3e3a`). HR (50 files) and Project (9 files) added in Phase 3. All toctree sub-pages retrieved. Only gap: Domain 16 Cross-Module Integration (no single upstream path — Phase 4 intelligence layer). See `DOWNLOAD_FAILURES.md` for details.
