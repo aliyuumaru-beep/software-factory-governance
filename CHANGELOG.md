@@ -11,6 +11,13 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.3] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 5 nit (G1 C-001 / G2 F-01):** Update MODULE_REGISTRY.md REG-001 description: 212→204 RST files, note Community edition and Enterprise-only exclusion
+
+---
+
 ## [2.3.2] — 2026-12-09
 
 ### Fixed
