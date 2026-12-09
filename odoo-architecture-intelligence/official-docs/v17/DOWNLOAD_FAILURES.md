@@ -96,6 +96,14 @@ The following Phase 2 toctree stubs now have their sub-pages populated in Phase 
 
 ---
 
+## Phase 4 cleanup items
+
+| Item | Description |
+|------|-------------|
+| INDEX.md grouping inconsistency | HR and Project domains list RST files at directory level (e.g., "HR — employees (index + sub-pages)"), while Domains 7–11 list individual file rows. Phase 4 should normalize the HR and Project entries to individual file rows for consistency. |
+
+---
+
 ## Domains with no official-docs content
 
 | Domain | Status |
