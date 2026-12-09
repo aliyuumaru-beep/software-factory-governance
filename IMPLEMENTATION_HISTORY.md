@@ -12,7 +12,7 @@ Entries are listed in reverse chronological order (newest first).
 
 **Date:** 2026-12-07
 **Type:** `KNOWLEDGE_BASE`
-**Status:** PHASE_COMPLETE — RST acquisition COMPLETE (212/212); OCA descriptions MANIFEST_SOURCED (5/5)
+**Status:** PHASE_COMPLETE — RST acquisition COMPLETE (204/204, Community edition); OCA descriptions MANIFEST_SOURCED (5/5)
 **Work Item:** DEC-024
 **PR Reference:** feat/oais-phase-3
 **Delivered By:** Claude Sonnet 4.6
@@ -29,12 +29,12 @@ OCA module descriptions with manifest-sourced text from `__manifest__.py` files.
 | Deliverable | Status | Notes |
 |-------------|--------|-------|
 | Sub-page RST batch (inventory, manufacturing, procurement, sales, website, deployment) | COMPLETE | 65 RST files |
-| HR domain acquisition (`official-docs/v17/functional/hr/`) | COMPLETE | 50 RST files; 8 modules × sub-pages |
+| HR domain acquisition (`official-docs/v17/functional/hr/`) | COMPLETE | 42 RST files (Community; 8 hr_payroll files excluded — Enterprise-only) |
 | Project domain acquisition (`official-docs/v17/functional/project/`) | COMPLETE | 9 RST files |
 | Amazon/eBay edition confirmation + sub-page retrieval | COMPLETE | Community confirmed; 8 RST files |
 | OCA manifest-sourced descriptions (all 5 domains) | COMPLETE | 111 modules; __manifest__.py sourced |
 | SOURCE_REGISTER.md SRC-019/020 + OCA provenance update | COMPLETE | 20 entries total |
-| ACQUISITION_PLAN.md coverage table | COMPLETE | 212 total; Phase 3 scope boundary added |
+| ACQUISITION_PLAN.md coverage table | COMPLETE | 204 total (Community); Phase 3 scope boundary added |
 | INDEX.md HR/Project domain entries | COMPLETE | Status PHASE 3 COMPLETE |
 | DOWNLOAD_FAILURES.md | COMPLETE | Phase 3 resolution summary; Phase 4 gaps documented |
 

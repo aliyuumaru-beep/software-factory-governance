@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-09
 -->
 
-**Status:** ACTIVE — 20 sources registered (SRC-001 through SRC-020); RST acquisition COMPLETE (212 files); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied).
+**Status:** ACTIVE — 20 sources registered (SRC-001 through SRC-020); RST acquisition COMPLETE (204 files, Community edition); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied).
 **Decision:** DEC-013
 **Last updated:** 2026-12-09
 
@@ -108,7 +108,7 @@ per-row URL and Licence as the schema requires.
 | SRC-016 | OCA/manufacture 17.0 — 15 modules; descriptions from __manifest__.py at 6bb798c1 | OCA | 17 | Community | Manufacturing | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/manufacturing/README.md` |
 | SRC-017 | OCA/hr 17.0 — 24 modules; descriptions from __manifest__.py at f4e0c5e1 | OCA | 17 | Community | HR | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/hr/README.md` |
 | SRC-018 | OCA/project 17.0 — 40 modules; descriptions from __manifest__.py at 5dd0fcab | OCA | 17 | Community | Project | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/project/README.md` |
-| SRC-019 | Odoo 17 HR application docs — employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet (50 RST files) | Odoo official docs | 17 | Community | HR | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/hr/` |
+| SRC-019 | Odoo 17 HR application docs — employees, attendances, time_off, recruitment, appraisals, referrals, fleet (42 RST files, Community; hr_payroll 8 files excluded — Enterprise-only) | Odoo official docs | 17 | Community | HR | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/hr/` |
 | SRC-020 | Odoo 17 Project application docs — project management, dashboard, tasks (9 RST files) | Odoo official docs | 17 | Community | Project | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/project/` |
 
 **Repository commit pins:**

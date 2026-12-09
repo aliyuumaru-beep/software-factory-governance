@@ -11,6 +11,17 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.2] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 4 post-review nits (G1 C-001/C-002; G2 F-01/F-02/F-03)**
+  - Corrected SOURCE_REGISTER.md status header 212→204 and SRC-019 description: removed `payroll`, updated count to 42 RST files with Enterprise-only exclusion note (G1 C-001/C-002)
+  - Updated IMPLEMENTATION_HISTORY.md IMP-015: Status `212/212`→`204/204`, HR row `50 RST`→`42 RST`, ACQUISITION_PLAN row `212 total`→`204 total` (G2 F-01)
+  - Updated GOVERNANCE_APPROVAL_REGISTER.md DEC-024 ICT row: `212 RST`→`204 RST`; added 2026-12-09 maintenance log entry (G2 F-02)
+  - Updated ROADMAP.md `Last Updated` to 2026-12-09 (G2 F-03)
+
+---
+
 ## [2.3.1] — 2026-12-09
 
 ### Fixed
