@@ -129,6 +129,15 @@ The Status column shows whether content has been acquired:
 | Official docs — Shipping and receiving overview (toctree) | `official-docs/v17/functional/inventory/shipping_receiving.rst` | RETRIEVED | — | — |
 | Official docs — Shipping setup and configuration | `official-docs/v17/functional/inventory/shipping_receiving/setup_configuration.rst` | RETRIEVED | — | — |
 | Official docs — Picking methods overview (toctree) | `official-docs/v17/functional/inventory/shipping_receiving/picking_methods.rst` | RETRIEVED | — | — |
+| Official docs — Batch picking | `official-docs/v17/functional/inventory/shipping_receiving/picking_methods/batch.rst` | RETRIEVED | — | — |
+| Official docs — Cluster picking | `official-docs/v17/functional/inventory/shipping_receiving/picking_methods/cluster.rst` | RETRIEVED | — | — |
+| Official docs — Wave picking | `official-docs/v17/functional/inventory/shipping_receiving/picking_methods/wave.rst` | RETRIEVED | — | — |
+| Official docs — Daily receiving and shipping operations | `official-docs/v17/functional/inventory/shipping_receiving/daily_operations.rst` | RETRIEVED | — | — |
+| Official docs — Reservation methods | `official-docs/v17/functional/inventory/shipping_receiving/reservation_methods.rst` | RETRIEVED | — | — |
+| Official docs — Removal strategies | `official-docs/v17/functional/inventory/shipping_receiving/removal_strategies.rst` | RETRIEVED | — | — |
+| Official docs — Warehouse reporting | `official-docs/v17/functional/inventory/warehouses_storage/reporting.rst` | RETRIEVED | — | — |
+| Official docs — Using inventory valuation | `official-docs/v17/functional/inventory/product_management/inventory_valuation/using_inventory_valuation.rst` | RETRIEVED | — | — |
+| Official docs — Landed costs | `official-docs/v17/functional/inventory/product_management/inventory_valuation/landed_costs.rst` | RETRIEVED | — | — |
 
 ## Domain 8 — Manufacturing
 
@@ -150,6 +159,25 @@ The Status column shows whether content has been acquired:
 | Official docs — Shop floor operations (toctree) | `official-docs/v17/functional/manufacturing/shop_floor.rst` | RETRIEVED | — | — |
 | Official docs — Manufacturing reporting (toctree) | `official-docs/v17/functional/manufacturing/reporting.rst` | RETRIEVED | — | — |
 | Official docs — Advanced manufacturing configuration (toctree) | `official-docs/v17/functional/manufacturing/advanced_configuration.rst` | RETRIEVED | — | — |
+| Official docs — Shop floor overview | `official-docs/v17/functional/manufacturing/shop_floor/shop_floor_overview.rst` | RETRIEVED | — | — |
+| Official docs — Shop floor tracking | `official-docs/v17/functional/manufacturing/shop_floor/shop_floor_tracking.rst` | RETRIEVED | — | — |
+| Official docs — Manufacturing order costs | `official-docs/v17/functional/manufacturing/basic_setup/mo_costs.rst` | RETRIEVED | — | — |
+| Official docs — Two-step manufacturing | `official-docs/v17/functional/manufacturing/basic_setup/two_step_manufacturing.rst` | RETRIEVED | — | — |
+| Official docs — Three-step manufacturing | `official-docs/v17/functional/manufacturing/basic_setup/three_step_manufacturing.rst` | RETRIEVED | — | — |
+| Official docs — By-products | `official-docs/v17/functional/manufacturing/workflows/byproducts.rst` | RETRIEVED | — | — |
+| Official docs — Dismantle products | `official-docs/v17/functional/manufacturing/workflows/dismantle_products.rst` | RETRIEVED | — | — |
+| Official docs — Scrap during manufacturing | `official-docs/v17/functional/manufacturing/workflows/scrap_manufacturing.rst` | RETRIEVED | — | — |
+| Official docs — Split and merge manufacturing orders | `official-docs/v17/functional/manufacturing/workflows/split_merge.rst` | RETRIEVED | — | — |
+| Official docs — Unbuild orders | `official-docs/v17/functional/manufacturing/workflows/unbuild_orders.rst` | RETRIEVED | — | — |
+| Official docs — Work center time off | `official-docs/v17/functional/manufacturing/workflows/work_center_time_off.rst` | RETRIEVED | — | — |
+| Official docs — Manufacturing allocation report | `official-docs/v17/functional/manufacturing/reporting/allocation.rst` | RETRIEVED | — | — |
+| Official docs — Overall Equipment Effectiveness (OEE) | `official-docs/v17/functional/manufacturing/reporting/oee.rst` | RETRIEVED | — | — |
+| Official docs — Production analysis report | `official-docs/v17/functional/manufacturing/reporting/production_analysis.rst` | RETRIEVED | — | — |
+| Official docs — Kit shipping | `official-docs/v17/functional/manufacturing/advanced_configuration/kit_shipping.rst` | RETRIEVED | — | — |
+| Official docs — Manufacturing with product variants | `official-docs/v17/functional/manufacturing/advanced_configuration/product_variants.rst` | RETRIEVED | — | — |
+| Official docs — Sub-assemblies | `official-docs/v17/functional/manufacturing/advanced_configuration/sub_assemblies.rst` | RETRIEVED | — | — |
+| Official docs — Using work centers | `official-docs/v17/functional/manufacturing/advanced_configuration/using_work_centers.rst` | RETRIEVED | — | — |
+| Official docs — Work order dependencies | `official-docs/v17/functional/manufacturing/advanced_configuration/work_order_dependencies.rst` | RETRIEVED | — | — |
 
 ## Domain 9 — Procurement
 
@@ -167,6 +195,13 @@ The Status column shows whether content has been acquired:
 | Official docs — Reordering rules | `official-docs/v17/functional/procurement/products/reordering.rst` | RETRIEVED | — | — |
 | Official docs — Units of measure | `official-docs/v17/functional/procurement/products/uom.rst` | RETRIEVED | — | — |
 | Official docs — Advanced procurement configuration (toctree) | `official-docs/v17/functional/procurement/advanced.rst` | RETRIEVED | — | — |
+| Official docs — Calls for tenders | `official-docs/v17/functional/procurement/manage_deals/calls_for_tenders.rst` | RETRIEVED | — | — |
+| Official docs — Control purchase bills | `official-docs/v17/functional/procurement/manage_deals/control_bills.rst` | RETRIEVED | — | — |
+| Official docs — Vendor pricelist | `official-docs/v17/functional/procurement/products/pricelist.rst` | RETRIEVED | — | — |
+| Official docs — Temporary reordering rules | `official-docs/v17/functional/procurement/products/temporary_reordering.rst` | RETRIEVED | — | — |
+| Official docs — Analyze procurement activities | `official-docs/v17/functional/procurement/advanced/analyze.rst` | RETRIEVED | — | — |
+| Official docs — Procurement expenses report | `official-docs/v17/functional/procurement/advanced/procurement_expenses_report.rst` | RETRIEVED | — | — |
+| Official docs — Vendor costs report | `official-docs/v17/functional/procurement/advanced/vendor_costs_report.rst` | RETRIEVED | — | — |
 
 ## Domain 10 — Sales
 
@@ -190,6 +225,29 @@ The Status column shows whether content has been acquired:
 | Official docs — Multi-currency in sales | `official-docs/v17/functional/sales/products_prices/prices/currencies.rst` | RETRIEVED | — | — |
 | Official docs — Amazon marketplace connector (toctree) | `official-docs/v17/functional/sales/amazon_connector.rst` | RETRIEVED | — | — |
 | Official docs — eBay marketplace connector (toctree) | `official-docs/v17/functional/sales/ebay_connector.rst` | RETRIEVED | — | — |
+| Official docs — Quotation deadline | `official-docs/v17/functional/sales/send_quotations/deadline.rst` | RETRIEVED | — | — |
+| Official docs — Different invoice and delivery addresses | `official-docs/v17/functional/sales/send_quotations/different_addresses.rst` | RETRIEVED | — | — |
+| Official docs — Online payment to confirm orders | `official-docs/v17/functional/sales/send_quotations/get_paid_to_validate.rst` | RETRIEVED | — | — |
+| Official docs — Online signature to confirm orders | `official-docs/v17/functional/sales/send_quotations/get_signature_to_validate.rst` | RETRIEVED | — | — |
+| Official docs — Optional products | `official-docs/v17/functional/sales/send_quotations/optional_products.rst` | RETRIEVED | — | — |
+| Official docs — PDF quote builder | `official-docs/v17/functional/sales/send_quotations/pdf_quote_builder.rst` | RETRIEVED | — | — |
+| Official docs — Milestone billing | `official-docs/v17/functional/sales/invoicing/milestone.rst` | RETRIEVED | — | — |
+| Official docs — Pro-forma invoices | `official-docs/v17/functional/sales/invoicing/proforma.rst` | RETRIEVED | — | — |
+| Official docs — Invoicing based on time and materials | `official-docs/v17/functional/sales/invoicing/time_materials.rst` | RETRIEVED | — | — |
+| Official docs — eWallets and gift cards | `official-docs/v17/functional/sales/products_prices/ewallets_giftcards.rst` | RETRIEVED | — | — |
+| Official docs — Loyalty programmes and discounts | `official-docs/v17/functional/sales/products_prices/loyalty_discount.rst` | RETRIEVED | — | — |
+| Official docs — Returns and refunds | `official-docs/v17/functional/sales/products_prices/returns.rst` | RETRIEVED | — | — |
+| Official docs — Import products | `official-docs/v17/functional/sales/products_prices/products/import.rst` | RETRIEVED | — | — |
+| Official docs — Product images | `official-docs/v17/functional/sales/products_prices/products/product_images.rst` | RETRIEVED | — | — |
+| Official docs — Product variants (sales) | `official-docs/v17/functional/sales/products_prices/products/variants.rst` | RETRIEVED | — | — |
+| Official docs — Amazon Fulfillment by Amazon (FBA) | `official-docs/v17/functional/sales/amazon_connector/fba.rst` | RETRIEVED | — | — |
+| Official docs — Amazon connector features | `official-docs/v17/functional/sales/amazon_connector/features.rst` | RETRIEVED | — | — |
+| Official docs — Amazon order management | `official-docs/v17/functional/sales/amazon_connector/manage.rst` | RETRIEVED | — | — |
+| Official docs — Amazon connector setup | `official-docs/v17/functional/sales/amazon_connector/setup.rst` | RETRIEVED | — | — |
+| Official docs — eBay listing linking | `official-docs/v17/functional/sales/ebay_connector/linking_listings.rst` | RETRIEVED | — | — |
+| Official docs — eBay order management | `official-docs/v17/functional/sales/ebay_connector/manage.rst` | RETRIEVED | — | — |
+| Official docs — eBay connector setup | `official-docs/v17/functional/sales/ebay_connector/setup.rst` | RETRIEVED | — | — |
+| Official docs — eBay connector troubleshooting | `official-docs/v17/functional/sales/ebay_connector/troubleshooting.rst` | RETRIEVED | — | — |
 
 ## Domain 11 — Website and Portal
 
@@ -208,6 +266,13 @@ The Status column shows whether content has been acquired:
 | Official docs — Multi-website setup | `official-docs/v17/functional/website/configuration/multi_website.rst` | RETRIEVED | — | — |
 | Official docs — Website translation | `official-docs/v17/functional/website/configuration/translate.rst` | RETRIEVED | — | — |
 | Official docs — Website analytics and reporting (toctree) | `official-docs/v17/functional/website/reporting.rst` | RETRIEVED | — | — |
+| Official docs — Website analytics | `official-docs/v17/functional/website/reporting/analytics.rst` | RETRIEVED | — | — |
+| Official docs — Link tracker | `official-docs/v17/functional/website/reporting/link_tracker.rst` | RETRIEVED | — | — |
+| Official docs — Address autocomplete | `official-docs/v17/functional/website/configuration/address_autocomplete.rst` | RETRIEVED | — | — |
+| Official docs — Content Delivery Network (CDN) | `official-docs/v17/functional/website/configuration/cdn.rst` | RETRIEVED | — | — |
+| Official docs — Cookies bar | `official-docs/v17/functional/website/configuration/cookies_bar.rst` | RETRIEVED | — | — |
+| Official docs — Google Search Console | `official-docs/v17/functional/website/configuration/google_search_console.rst` | RETRIEVED | — | — |
+| Official docs — Spam protection (reCAPTCHA) | `official-docs/v17/functional/website/configuration/spam_protection.rst` | RETRIEVED | — | — |
 
 ## Domain 12 — Testing
 

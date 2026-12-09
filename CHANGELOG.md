@@ -11,6 +11,16 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.5] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 8 (G2 F-01/F-02/F-03 blocking + nits)**
+  - Added ~59 missing INDEX.md sub-page entries for Domains 7-11: inventory picking methods/reservation/removal/valuation sub-pages; manufacturing shop_floor/basic_setup/workflows/reporting/advanced_configuration sub-pages; procurement manage_deals/products/advanced sub-pages; sales send_quotations/invoicing/products_prices/amazon/ebay sub-pages; website reporting/configuration sub-pages (G2 F-01 blocking)
+  - ACQUISITION_PLAN.md HR coverage row: moved "8 Enterprise-only" from Lab-verified column to footnote ¹; corrected Files-identified 50→42 (G2 F-03)
+  - CHANGELOG.md [2.3.0] HR and total lines annotated with cross-reference to [2.3.1] correction (G2 F-02)
+
+---
+
 ## [2.3.4] — 2026-12-09
 
 ### Fixed
@@ -58,13 +68,13 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 - **OAIS Phase 3 — documentation acquisition completion (DEC-024)**
   - 65 RST sub-page files for all toctree stubs deferred from Phase 2: inventory (14), manufacturing (22), procurement (8), sales (17), website (9), deployment (8) — `official-docs/v17/functional/` and `official-docs/v17/deployment/odoo_sh/`
-  - 50 RST files for HR domain (`official-docs/v17/functional/hr/`): employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet — with all sub-pages
+  - 50 RST files for HR domain (`official-docs/v17/functional/hr/`): employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet — with all sub-pages *(count corrected to 42 Community files in [2.3.1] — 8 Enterprise-only hr_payroll files excluded)*
   - 9 RST files for Project domain (`official-docs/v17/functional/project/`): project index, project_management, project_dashboard, tasks, tasks/ sub-pages
   - 8 RST files for amazon/ebay connectors (`functional/sales/amazon_connector/`, `functional/sales/ebay_connector/`) — edition confirmed Community
   - Total official-docs/v17/ RST files: 212 (Phase 2: 80 + Phase 3: 132)
   - OCA manifest-sourced descriptions applied to all 5 OCA domain READMEs (`oca/v17/`): accounting (16), inventory (16), manufacturing (15), hr (24), project (40) — replacing AI-inferred directory-name descriptions
   - `SOURCE_REGISTER.md` — SRC-019 (HR official docs) and SRC-020 (Project official docs) added; SRC-014–018 OCA descriptions updated with manifest provenance
-  - `ACQUISITION_PLAN.md` — coverage table updated to 212 RST; Phase 3 scope boundary added
+  - `ACQUISITION_PLAN.md` — coverage table updated to 212 RST; Phase 3 scope boundary added *(total corrected to 204 in [2.3.1])*
   - `INDEX.md` — HR and Project domain sections added; status PHASE 3 COMPLETE
   - `DOWNLOAD_FAILURES.md` — replaced with Phase 3 resolution summary; remaining gaps (views.rst sub-pages, Domain 16) documented as Phase 4
 

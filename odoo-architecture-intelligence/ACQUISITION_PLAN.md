@@ -174,10 +174,12 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | Performance | 1 | 1 | 0 | 0 |
 | Deployment | 12 | 12 | 0 | 0 |
 | Upgrades | 1 | 1 | 0 | 0 |
-| HR | 50 | 42 | 0 | 8 (Enterprise-only: payroll) |
+| HR | 42 ¹ | 42 | 0 | 0 |
 | Project management | 9 | 9 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **212** | **204** | **0** | **8** |
+| **Total** | **204** | **204** | **0** | **0** |
+
+¹ HR: 50 files identified upstream; 8 Enterprise-only `hr_payroll` files excluded from Community collection (see DOWNLOAD_FAILURES.md §"Enterprise-only content"); 42 Community files retrieved.
 
 ---
 
