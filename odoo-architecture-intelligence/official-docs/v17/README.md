@@ -9,7 +9,7 @@ oais:source: SRC-002
 oais:date: 2026-12-02
 -->
 
-**Status:** PHASE 3 COMPLETE — 212 RST files, 16 domains + sub-pages; DEC-024; feat/oais-phase-3
+**Status:** PHASE 3 COMPLETE — 204 RST files (Community), 16 domains + sub-pages; DEC-024; feat/oais-phase-3
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)
 **Source:** `https://github.com/odoo/documentation` branch `17.0`
@@ -29,7 +29,7 @@ oais:date: 2026-12-02
 | Purchase | `content/applications/inventory_and_mrp/purchase/` | `functional/procurement/` | RETRIEVED (15 RST files incl. sub-pages) |
 | Sales | `content/applications/sales/sales/` | `functional/sales/` | RETRIEVED (37 RST files incl. sub-pages + amazon/ebay) |
 | Website | `content/applications/websites/website/` | `functional/website/` | RETRIEVED (17 RST files incl. sub-pages) |
-| HR | `content/applications/hr/` | `functional/hr/` | RETRIEVED (50 RST files; Phase 3) |
+| HR | `content/applications/hr/` | `functional/hr/` | RETRIEVED (42 RST files; Phase 3; 8 Enterprise-only payroll files excluded) |
 | Project | `content/applications/services/project/` | `functional/project/` | RETRIEVED (9 RST files; Phase 3) |
 | Testing | `content/developer/reference/backend/testing.rst` | `testing/testing.rst` | RETRIEVED |
 | Performance | `content/developer/reference/backend/performance.rst` | `performance/performance.rst` | RETRIEVED |
@@ -46,4 +46,4 @@ oais:date: 2026-12-02
 
 ## Download failures log
 
-Acquisition complete for all planned domains (212 RST files, `odoo/documentation@fbf3e3a`). HR (50 files) and Project (9 files) added in Phase 3. All toctree sub-pages retrieved. Only gap: Domain 16 Cross-Module Integration (no single upstream path — Phase 4 intelligence layer). See `DOWNLOAD_FAILURES.md` for details.
+Acquisition complete for all planned domains (204 RST files, Community edition). HR (42 files; 8 Enterprise-only payroll files excluded) and Project (9 files) added in Phase 3. All toctree sub-pages retrieved. Only gap: Domain 16 Cross-Module Integration (no single upstream path — Phase 4 intelligence layer). See `DOWNLOAD_FAILURES.md` for details.

@@ -1,6 +1,6 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** PHASE 3 COMPLETE — DEC-024 (2026-12-07); 212 RST files acquired on feat/oais-phase-3
+**Status:** PHASE 3 COMPLETE — DEC-024 (2026-12-07); 204 RST files in Community collection (212 acquired − 8 Enterprise-only payroll files excluded 2026-12-09)
 **Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval)
 **Last updated:** 2026-12-07
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
@@ -174,10 +174,10 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | Performance | 1 | 1 | 0 | 0 |
 | Deployment | 12 | 12 | 0 | 0 |
 | Upgrades | 1 | 1 | 0 | 0 |
-| HR | 50 | 50 | 0 | 0 |
+| HR | 50 | 42 | 0 | 8 (Enterprise-only: payroll) |
 | Project management | 9 | 9 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **212** | **212** | **0** | **0** |
+| **Total** | **212** | **204** | **0** | **8** |
 
 ---
 
@@ -194,7 +194,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 Phase 3 is limited to:
 
 - Sub-page RST files for all toctree stubs deferred from Phase 2.
-- HR domain application docs (applications/hr/) — 50 RST files.
+- HR domain application docs (applications/hr/) — 42 RST files (50 acquired; 8 Enterprise-only payroll files excluded post-review).
 - Project domain application docs (applications/services/project/) — 9 RST files.
 - OCA manifest-sourced descriptions for all 5 OCA domain READMEs.
 - Amazon/eBay edition confirmation and sub-page retrieval.

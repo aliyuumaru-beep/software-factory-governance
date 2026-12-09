@@ -64,7 +64,7 @@ Module directories at commit `5dd0fcab`:
 | `sale_project_reimbursement_cost` | Display and reimburse task material costs via sale order lines |
 | `sale_project_task_recurrency` | Configure task recurrence from the product form in sales |
 
-**Source:** `gh api repos/OCA/project/contents?ref=5dd0fcabe8b544ffa88423a72a4c8f20f387d552 --jq '.[] | select(.type=="dir") | .name'`
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/project@5dd0fcabe8b544ffa88423a72a4c8f20f387d552`
 
 ---
 

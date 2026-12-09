@@ -39,3 +39,5 @@ oais:date: 2026-12-04
 
 ---
 
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/stock-logistics-warehouse@63baf7bbe32623ca450a112f35d46bb6103cf1c9`
+

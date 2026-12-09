@@ -39,3 +39,5 @@ oais:date: 2026-12-04
 
 ---
 
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/account-financial-tools@8a83b97d6180b72dd41249e016d3e171aed47e3a`
+

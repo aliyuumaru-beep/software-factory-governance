@@ -38,3 +38,5 @@ oais:date: 2026-12-04
 
 ---
 
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/manufacture@6bb798c12b0a9cf863914f1d8d1a249275e99523`
+

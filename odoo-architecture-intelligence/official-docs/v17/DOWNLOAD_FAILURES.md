@@ -9,8 +9,8 @@ oais:source: SRC-002
 oais:date: 2026-12-06
 -->
 
-**Status:** Phase 3 acquisition COMPLETE — all Phase 2 deferred items retrieved.
-**Last updated:** 2026-12-06
+**Status:** Phase 3 acquisition COMPLETE — all Phase 2 deferred items retrieved; Enterprise-only exclusion applied post-review (2026-12-09).
+**Last updated:** 2026-12-09
 **Decision:** DEC-023 (Phase 2 deferrals), DEC-024 (Phase 3 resolution)
 
 ---
@@ -32,13 +32,40 @@ All four categories were resolved in Phase 3 (DEC-024, 2026-12-06).
 | Category | Status | Files added |
 |----------|--------|------------|
 | Sub-page RST batch (inventory, manufacturing, procurement, sales, website, deployment) | **COMPLETE** | 65 RST files |
-| HR domain (applications/hr/) | **COMPLETE** | 50 RST files |
+| HR domain (applications/hr/) | **COMPLETE** | 42 RST files (8 Enterprise-only payroll files excluded — see below) |
 | Project domain (applications/services/project/) | **COMPLETE** | 9 RST files |
 | OCA manifest-sourced descriptions (all 5 domains) | **COMPLETE** | 5 README files updated |
 | Amazon/eBay edition confirmation | **COMMUNITY CONFIRMED** | 8 RST files |
 
-Total files added in Phase 3: 132 RST files.
-Total official-docs/v17/ RST files: 212 (Phase 2: 80 + Phase 3: 132).
+Total files added in Phase 3: 124 RST files (132 acquired − 8 Enterprise-only payroll files removed post-review).
+Total official-docs/v17/ RST files: 204 (Phase 2: 80 + Phase 3: 124).
+
+---
+
+## Enterprise-only content — excluded from Community collection
+
+The following files were acquired in Phase 3 but removed post-review (G1 C-001, 2026-12-09) because the modules they document are Enterprise-only in Odoo 17 and must not be recommended for Community-only pods (see platform profile `23_PLATFORM_PROFILE_ODOO17_COMMUNITY.md`).
+
+| File | Upstream path | Module | Reason |
+|------|--------------|--------|--------|
+| `hr/payroll.rst` | `content/applications/hr/payroll.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/contracts.rst` | `content/applications/hr/payroll/contracts.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/payslips.rst` | `content/applications/hr/payroll/payslips.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/reporting.rst` | `content/applications/hr/payroll/reporting.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/salary_attachment.rst` | `content/applications/hr/payroll/salary_attachment.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/salary_attachments.rst` | `content/applications/hr/payroll/salary_attachments.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/work_entries.rst` | `content/applications/hr/payroll/work_entries.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/work_entry_analysis.rst` | `content/applications/hr/payroll/work_entry_analysis.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+
+**Note:** A parallel OAIS Enterprise version is planned as a future workstream to cover Enterprise-only modules.
+
+---
+
+## Amazon/eBay edition confirmation evidence
+
+Amazon (`amazon_connector`) and eBay (`ebay_connector`) connectors confirmed as Community edition:
+both modules appear in `odoo/odoo` branch `17.0` addons directory (not in `odoo/enterprise`).
+Confirmation method: upstream path `content/applications/sales/` in `odoo/documentation@fbf3e3a6` served both RST files; `amazon_connector` and `ebay_connector` are present in `odoo/odoo 17.0 addons/` repository at the pinned commit.
 
 ---
 
@@ -77,5 +104,5 @@ The following Phase 2 toctree stubs now have their sub-pages populated in Phase 
 
 ---
 
-*Updated for Phase 3 completion (DEC-024, 2026-12-06).*
-*Phase 2 original content archived in git history.*
+*Updated 2026-12-09: 8 Enterprise-only payroll files removed (G1 C-001); amazon/ebay edition confirmation documented (G1 C-002).*
+*Phase 3 completion (DEC-024, 2026-12-06) and Phase 2 original content archived in git history.*

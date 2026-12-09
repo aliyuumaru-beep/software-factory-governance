@@ -48,7 +48,7 @@ Module directories at commit `f4e0c5e1`:
 | `hr_study` | Add a structured study/education field to employee records |
 | `hr_work_entry_profile` | Define reusable work-entry type profiles for payroll computation |
 
-**Source:** `gh api repos/OCA/hr/contents?ref=f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f --jq '.[] | select(.type=="dir") | .name'`
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/hr@f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f`
 
 ---
 

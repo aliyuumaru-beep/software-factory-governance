@@ -6,12 +6,12 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: NONE
-oais:date: 2026-12-04
+oais:date: 2026-12-09
 -->
 
 **Status:** ACTIVE — 20 sources registered (SRC-001 through SRC-020); RST acquisition COMPLETE (212 files); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied).
 **Decision:** DEC-013
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-09
 
 This register is the single authoritative record of every source used or identified within the OAIS. Every document in this knowledge base that cites a source must reference an entry here by its SRC-xxx identifier.
 

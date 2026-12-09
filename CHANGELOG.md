@@ -11,6 +11,18 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.1] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 post-review corrections (G1 C-001, C-002; G2 F-01, F-02; G3 F-01)**
+  - Removed 8 Enterprise-only `hr_payroll` RST files from Community collection (`hr/payroll.rst` + 7 sub-pages in `hr/payroll/`) per G1 blocking condition C-001; documented in DOWNLOAD_FAILURES.md under new "Enterprise-only" section
+  - Added amazon/ebay Community edition confirmation evidence to DOWNLOAD_FAILURES.md (G1 C-002)
+  - Updated `**Source:**` lines in all 5 OCA README files to cite `__manifest__.py` retrieval (G2 F-01)
+  - Updated `SOURCE_REGISTER.md` `oais:date` and `**Last updated:**` to 2026-12-09 (G2 F-02 / G3 F-01)
+  - Updated HR RST count 50→42 and total 212→204 across INDEX.md, ACQUISITION_PLAN.md, official-docs/v17/README.md, DOWNLOAD_FAILURES.md
+
+---
+
 ## [2.3.0] — 2026-12-07
 
 ### Added

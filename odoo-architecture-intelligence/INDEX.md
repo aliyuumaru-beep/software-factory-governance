@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-06
 -->
 
-**Status:** PHASE 3 COMPLETE — 212 RST + 11 source-code refs + OCA index (5/5, manifest descriptions) RETRIEVED (DEC-024)
+**Status:** PHASE 3 COMPLETE — 204 RST + 11 source-code refs + OCA index (5/5, manifest descriptions) RETRIEVED (DEC-024; 8 Enterprise-only payroll files excluded)
 **Decision:** DEC-013
 **Last updated:** 2026-12-06
 
@@ -260,8 +260,7 @@ The Status column shows whether content has been acquired:
 | Attendances — sub-pages (3) | `official-docs/v17/functional/hr/attendances/` | RETRIEVED | — | — |
 | Time Off (index) | `official-docs/v17/functional/hr/time_off.rst` | RETRIEVED | — | — |
 | Time Off — sub-pages (4) | `official-docs/v17/functional/hr/time_off/` | RETRIEVED | — | — |
-| Payroll (index) | `official-docs/v17/functional/hr/payroll.rst` | RETRIEVED | — | — |
-| Payroll — sub-pages (7) | `official-docs/v17/functional/hr/payroll/` | RETRIEVED | — | — |
+| Payroll (index + 7 sub-pages) | — | EXCLUDED — Enterprise-only (`hr_payroll`); see DOWNLOAD_FAILURES.md | — | — |
 | Recruitment (index) | `official-docs/v17/functional/hr/recruitment.rst` | RETRIEVED | — | — |
 | Recruitment — sub-pages (10) | `official-docs/v17/functional/hr/recruitment/` | RETRIEVED | — | — |
 | Appraisals (index) | `official-docs/v17/functional/hr/appraisals.rst` | RETRIEVED | — | — |
