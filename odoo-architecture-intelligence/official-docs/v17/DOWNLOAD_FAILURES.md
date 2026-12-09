@@ -91,7 +91,7 @@ The following Phase 2 toctree stubs now have their sub-pages populated in Phase 
 - `functional/procurement/manage_deals.rst`, `products.rst`, `advanced.rst` — all sub-pages retrieved
 - `functional/sales/send_quotations.rst`, `invoicing.rst`, `products_prices.rst` — all sub-pages retrieved
 - `functional/sales/amazon_connector.rst`, `ebay_connector.rst` — sub-pages retrieved (Community confirmed)
-- `functional/website/reporting.rst`, `web_design.rst`, `configuration.rst` — all sub-pages retrieved
+- `functional/website/reporting.rst`, `web_design.rst`, `configuration.rst` — sub-pages retrieved (web_design: only `building_blocks.rst` and `themes.rst` existed at pinned commit; `elements.rst` and `visibility.rst` returned 404 upstream — not retrieved)
 - `deployment/odoo_sh.rst` — sub-pages retrieved; getting_started/ further sub-pages also retrieved
 
 ---

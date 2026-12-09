@@ -19,7 +19,7 @@ Entries are listed in reverse chronological order (newest first).
 
 ### Summary
 
-OAIS Phase 3 (DEC-024) documentation acquisition completion. Added 132 RST files to
+OAIS Phase 3 (DEC-024) documentation acquisition completion. Added 124 RST files net (132 acquired − 8 Enterprise-only hr_payroll files excluded post-review) to
 `official-docs/v17/`: sub-page content for all toctree stubs deferred from Phase 2, plus
 the HR and Project domains which had no developer-reference RST path. Replaced AI-inferred
 OCA module descriptions with manifest-sourced text from `__manifest__.py` files.

@@ -11,6 +11,17 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.4] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 6 nits (G1 C-001; G2 F-01/F-02/F-03/F-04)**
+  - ACQUISITION_PLAN.md: `Last updated` 2026-12-07→2026-12-09 (G1 C-001 / G2 F-02)
+  - INDEX.md: `oais:date` and `Last updated` 2026-12-06→2026-12-09 (G2 F-03)
+  - IMPLEMENTATION_HISTORY.md IMP-015: "132 RST files"→"124 RST files net" (132 acquired − 8 excluded) (G2 F-01)
+  - DOWNLOAD_FAILURES.md: document that `web_design/elements.rst` and `web_design/visibility.rst` returned 404 upstream (G2 F-04)
+
+---
+
 ## [2.3.3] — 2026-12-09
 
 ### Fixed

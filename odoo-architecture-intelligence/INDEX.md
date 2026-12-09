@@ -6,12 +6,12 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: NONE
-oais:date: 2026-12-06
+oais:date: 2026-12-09
 -->
 
 **Status:** PHASE 3 COMPLETE — 204 RST + 11 source-code refs + OCA index (5/5, manifest descriptions) RETRIEVED (DEC-024; 8 Enterprise-only payroll files excluded)
 **Decision:** DEC-013
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-09
 
 Read this file first. Identify the domain and version, then follow the path to the relevant file.
 
