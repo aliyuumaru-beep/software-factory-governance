@@ -32,7 +32,7 @@ OCA module descriptions with manifest-sourced text from `__manifest__.py` files.
 | HR domain acquisition (`official-docs/v17/functional/hr/`) | COMPLETE | 42 RST files (Community; 8 hr_payroll files excluded — Enterprise-only) |
 | Project domain acquisition (`official-docs/v17/functional/project/`) | COMPLETE | 9 RST files |
 | Amazon/eBay edition confirmation + sub-page retrieval | COMPLETE | Community confirmed; 8 RST files |
-| OCA manifest-sourced descriptions (all 5 domains) | COMPLETE | 111 modules; __manifest__.py sourced |
+| OCA manifest-sourced descriptions (all 5 domains) | COMPLETE | 111 modules; `__manifest__.py` sourced |
 | SOURCE_REGISTER.md SRC-019/020 + OCA provenance update | COMPLETE | 20 entries total |
 | ACQUISITION_PLAN.md coverage table | COMPLETE | 204 total (Community); Phase 3 scope boundary added |
 | INDEX.md HR/Project domain entries | COMPLETE | Status PHASE 3 COMPLETE |
@@ -40,7 +40,7 @@ OCA module descriptions with manifest-sourced text from `__manifest__.py` files.
 
 ### Source references
 - `official-docs/v17/`: odoo/documentation@fbf3e3a (CC BY-NC-SA 4.0, private repo only)
-- OCA descriptions: __manifest__.py from pinned commits per SRC-014–SRC-018
+- OCA descriptions: `__manifest__.py` from pinned commits per SRC-014–SRC-018
 
 ---
 
