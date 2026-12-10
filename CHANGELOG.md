@@ -11,6 +11,15 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.7] — 2026-12-10
+
+### Fixed
+
+- `DOWNLOAD_FAILURES.md` frontmatter `oais:date` corrected from `2026-12-06` to `2026-12-09` (G2 Round 11 nit #1)
+- `CHANGELOG.md` [2.3.0] parenthetical domain sub-counts restated as Phase-3-only additions: inventory (9), manufacturing (19), procurement (7), sales (15), website (7), deployment (8) = 65 (G2 Round 11 nit #2)
+
+---
+
 ## [2.3.6] — 2026-12-09
 
 ### Fixed
@@ -76,7 +85,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 ### Added
 
 - **OAIS Phase 3 — documentation acquisition completion (DEC-024)**
-  - 65 RST sub-page files for all toctree stubs deferred from Phase 2: inventory (14), manufacturing (22), procurement (8), sales (17), website (9), deployment (8) — `official-docs/v17/functional/` and `official-docs/v17/deployment/odoo_sh/`
+  - 65 RST sub-page files for all toctree stubs deferred from Phase 2: inventory (9), manufacturing (19), procurement (7), sales (15), website (7), deployment (8) — Phase 3 additions per domain — `official-docs/v17/functional/` and `official-docs/v17/deployment/odoo_sh/`
   - 50 RST files for HR domain (`official-docs/v17/functional/hr/`): employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet — with all sub-pages *(count corrected to 42 Community files in [2.3.1] — 8 Enterprise-only hr_payroll files excluded)*
   - 9 RST files for Project domain (`official-docs/v17/functional/project/`): project index, project_management, project_dashboard, tasks, tasks/ sub-pages
   - 8 RST files for amazon/ebay connectors (`functional/sales/amazon_connector/`, `functional/sales/ebay_connector/`) — edition confirmed Community
