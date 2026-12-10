@@ -17,6 +17,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 - `DOWNLOAD_FAILURES.md` frontmatter `oais:date` corrected from `2026-12-06` to `2026-12-09` (G2 Round 11 nit #1)
 - `CHANGELOG.md` [2.3.0] parenthetical domain sub-counts restated as Phase-3-only additions: inventory (9), manufacturing (19), procurement (7), sales (15), website (7), deployment (8) = 65 (G2 Round 11 nit #2)
+- `INDEX.md` HR/Project domain headings: label corrected from "outside original 15-domain scheme" to "outside Domains 1-15 (Domain 16 Cross-Module preserved)" (G1 Round 12 nit)
 
 ---
 
