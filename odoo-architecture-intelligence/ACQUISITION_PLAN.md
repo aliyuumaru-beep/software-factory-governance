@@ -1,6 +1,6 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** PHASE 4 COMPLETE — DEC-025 (2026-12-12); 208 RST files (204 Phase 3 + 4 user_interface sub-pages); 17 intelligence files AI_GENERATED; SOURCE_VERIFIED SRC-002/013/019/020; Domains 12/15 intelligence deferred to Phase 5
+**Status:** PHASE 4 COMPLETE — DEC-025 (2026-12-12); 208 RST files (204 Phase 3 + 4 user_interface sub-pages); 20 intelligence files AI_GENERATED (SA-002); SOURCE_VERIFIED SRC-002/013/019/020
 **Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval)
 **Last updated:** 2026-12-12
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)

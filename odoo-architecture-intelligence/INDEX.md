@@ -9,7 +9,7 @@ oais:source: NONE
 oais:date: 2026-12-09
 -->
 
-**Status:** PHASE 4 COMPLETE — 208 RST + 11 source-code refs + OCA index (5/5) RETRIEVED; 17 intelligence files AI_GENERATED (DEC-025; Domains 12/15 deferred to Phase 5)
+**Status:** PHASE 4 COMPLETE — 208 RST + 11 source-code refs + OCA index (5/5) RETRIEVED; 20 intelligence files AI_GENERATED (DEC-025 SA-002; Domains 12/13/15 populated)
 **Decision:** DEC-013
 **Last updated:** 2026-12-12
 

@@ -25,8 +25,8 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 24 |
-| Active | 24 |
+| **Total Decisions** | 25 |
+| Active | 25 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
 | Closed | 0 |
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 7 |
+| ICT | 8 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **24** |
+| **Total** | **25** |
 
 ---
 
@@ -217,6 +217,7 @@
 | DEC-015 to DEC-022 | `DECISION_LOG.md` | feat/agent-framework-migration | AOP-013/014/015 + hook |
 | DEC-023 | `DECISION_LOG.md` | feat/oais-phase-2 | OAIS Phase 2 — official documentation acquisition |
 | DEC-024 | `DECISION_LOG.md` | feat/oais-phase-3 | OAIS Phase 3 — acquisition completion (sub-pages, HR, Project, OCA manifests) |
+| DEC-025 | `DECISION_LOG.md` | feat/oais-phase-4 | OAIS Phase 4 — intelligence layer (20 files), SOURCE_VERIFIED, INDEX normalisation |
 
 ---
 
@@ -229,6 +230,7 @@
 | 2026-12-06 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Correct DEC-023 date 2026-12-04→2026-12-02 (decision date, not execution date); RST count 79→80 | G1/G2/G3 fix commits (v2.2.1) |
 | 2026-12-07 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Add DEC-024 (OAIS Phase 3); ICT count 6→7; Total 23→24 | feat/oais-phase-3 WP exit gate |
 | 2026-12-09 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Correct DEC-024 ICT row: 212→204 RST files (Community; 8 hr_payroll Enterprise-only files excluded per G1 C-001) | feat/oais-phase-3 post-review corrections (G2 F-02) |
+| 2026-12-12 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.3 | Add DEC-025 (OAIS Phase 4); ICT count 7→8; Total 24→25 | feat/oais-phase-4 WP exit gate |
 
 ---
 
