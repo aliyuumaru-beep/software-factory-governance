@@ -1,8 +1,8 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** PHASE 3 COMPLETE — DEC-024 (2026-12-07); 204 RST files in Community collection (212 acquired − 8 Enterprise-only payroll files excluded 2026-12-09)
-**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval)
-**Last updated:** 2026-12-09
+**Status:** PHASE 4 COMPLETE — DEC-025 (2026-12-12); 208 RST files (204 Phase 3 + 4 user_interface sub-pages); 20 intelligence files AI_GENERATED (SA-002); SOURCE_VERIFIED SRC-002/013/019/020
+**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval)
+**Last updated:** 2026-12-12
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
 
 This plan defines how official Odoo documentation and source-code references will be acquired, stored, indexed, and verified. No bulk acquisition is to commence until this plan is approved and a Phase 2 work item is created.
@@ -161,7 +161,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 |--------|-----------------|----------------|-----------------|--------------|
 | ORM and model architecture | 4 | 4 | 0 | 0 |
 | Security and access rights | 1 | 1 | 0 | 0 |
-| Views and web client | 3 | 3 | 0 | 0 |
+| Views and web client | 7 | 7 | 0 | 0 |
 | Controllers and HTTP | 1 | 1 | 0 | 0 |
 | Business workflows | 3 | 3 | 0 | 0 |
 | Accounting | 7 | 7 | 0 | 0 |
@@ -177,7 +177,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | HR | 42 ¹ | 42 | 0 | 0 |
 | Project management | 9 | 9 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **204** | **204** | **0** | **0** |
+| **Total** | **208** | **208** | **0** | **0** |
 
 ¹ HR: 50 files identified upstream; 8 Enterprise-only `hr_payroll` files excluded from Community collection (see DOWNLOAD_FAILURES.md §"Enterprise-only content"); 42 Community files retrieved.
 

@@ -6,6 +6,88 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-025
+
+**Date:** 2026-12-12
+**Type:** `ARCHITECTURE`
+**Status:** COMPLETE — 2026-12-12
+**Made By:** Human Sponsor (Aliyu Umaru) — approved 2026-12-12; executed by Claude Sonnet 4.6
+**PR Reference:** feat/oais-phase-4
+
+### Title
+OAIS Phase 4 — intelligence layer population: AI-generated summaries, source verification promotion, INDEX.md normalisation, architecture views sub-pages.
+
+### Context
+OAIS Phase 3 (DEC-024, merged 2026-12-12) completed the raw RST acquisition layer: 204 Community RST files across 17 domains, 5 OCA domain indexes with manifest-sourced descriptions, 20 SOURCE_REGISTER entries (SRC-001–SRC-020). The acquisition layer is now complete for Odoo 17 Community.
+
+Three categories of work are deferred from Phase 3 and define Phase 4 scope:
+
+1. **Intelligence layer (`intelligence/v17/`):** The `intelligence/` epistemic layer is empty. It is designed to hold AI-generated interpretations, summaries, and architecture notes derived from the retrieved RST content. No content has been populated here yet.
+
+2. **Source verification promotion:** All 20 SOURCE_REGISTER entries remain at `RETRIEVED` status. Phase 4 is the first opportunity to promote key entries to `SOURCE_VERIFIED` by tracing specific technical claims against the retrieved RST files.
+
+3. **Structural cleanup items (from DOWNLOAD_FAILURES.md §"Phase 4 cleanup items"):**
+   - INDEX.md: HR and Project domain entries list RST files at directory level (e.g., "HR — employees (index + sub-pages)"). Domains 7–11 list individual file rows. Phase 4 normalises HR and Project to individual file rows for consistency.
+   - `architecture/views.rst` sub-pages: 7 sub-pages (fields, list, form, search, kanban, qweb, other_views) remain unacquired. Phase 3 scope explicitly excluded architecture/ sub-pages.
+   - DEC-023 status field: still marked `ACTIVE` (carry-forward noted by G1 Round 13); should be corrected to `COMPLETE`.
+
+4. **Domain 16 — Cross-Module Integration:** No upstream RST path exists. This domain must be populated from `intelligence/` (AI-generated synthesis), not from `official-docs/`.
+
+### Decision
+Proceed with Phase 4 as defined below. All four scope categories are authorised.
+
+**Scope boundary (Phase 4 only):**
+- Populate `intelligence/v17/` with AI-generated summaries and architecture notes for all 17 domains plus Domain 16, derived exclusively from already-retrieved `official-docs/v17/` RST content.
+- Promote selected SOURCE_REGISTER entries to `SOURCE_VERIFIED` where a specific claim is traceable to a retrieved RST file.
+- Normalise INDEX.md HR and Project entries to individual file rows.
+- Acquire `architecture/views.rst` sub-pages (7 files) from upstream at pinned commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872`.
+- Correct DEC-023 status field to `COMPLETE`.
+
+**Out of scope for Phase 4:**
+- Odoo 18 or v19 content.
+- Enterprise-only content (separate workstream — no spec exists yet).
+- Lab verification (`LAB_VERIFIED` promotion) — deferred to Phase 5.
+- Independent review (`INDEPENDENTLY_REVIEWED` promotion) — deferred to Phase 5.
+- New upstream RST acquisition beyond the 7 `architecture/views.rst` sub-pages.
+
+### Alternatives Considered
+- **A — Intelligence layer only (no structural cleanup):** Faster, but INDEX.md inconsistency grows harder to fix as intelligence files are added that reference directory-level entries.
+- **B — Structural cleanup only (no intelligence layer):** Leaves the OAIS as a raw document store; defers the primary value of Phase 4.
+- **C (selected) — Full Phase 4:** Both intelligence layer and structural cleanup in one phase.
+
+### Deliverables Expected
+1. `intelligence/v17/` populated: one summary file per domain (17 domains + Domain 16 = 18 files minimum), each with domain overview, key concepts, architecture notes, and SRC-xxx citations.
+2. SOURCE_REGISTER: selected entries promoted to `SOURCE_VERIFIED` (minimum: SRC-002, SRC-013, SRC-019, SRC-020).
+3. INDEX.md: HR and Project domain entries normalised to individual file rows.
+4. `official-docs/v17/architecture/views/` sub-pages: 7 RST files acquired from upstream at `fbf3e3a6`.
+5. DEC-023 status corrected to `COMPLETE`.
+6. Governance docs updated: CHANGELOG, IMPLEMENTATION_HISTORY (IMP-016), ACQUISITION_PLAN, SOURCE_REGISTER, INDEX.md.
+
+### Consequences
+- `intelligence/` content must be labelled AI-generated; must not be cited as official Odoo documentation.
+- Each `intelligence/` file must include frontmatter with `oais:status: AI_GENERATED` and cite at least one SRC-xxx entry.
+- `SOURCE_VERIFIED` promotion requires a traceable claim — the specific RST file and line range must be cited.
+- CC BY-NC-SA 4.0 constraint (DEC-023 §Consequences) remains in force; the 7 new views sub-pages are subject to the same constraint.
+- Repository must remain private.
+
+### Scope Amendments
+
+**SA-001 — views sub-pages path change (2026-12-12)**
+Specification (Deliverable #4): acquire 7 RST files at `architecture/views/` sub-paths.
+Delivery: 4 RST files acquired from `architecture/user_interface/` (`view_records.rst`, `view_architectures.rst`, `scss_inheritance.rst`, `icons.rst`). All 7 originally specified paths returned HTTP 404 at pinned commit `fbf3e3a6`. Investigation confirmed the views reference is consolidated in `user_interface/view_architectures.rst` (3,717 lines covering all view types). Documented in `official-docs/v17/DOWNLOAD_FAILURES.md §Phase 4 resolution`. **Gap: CLOSED.**
+
+**SA-002 — intelligence file count resolved (2026-12-12)**
+Specification (Deliverable #1): 18 files minimum.
+Delivery: 20 files. Domains 12 (Testing), 13 (Performance), and 15 (Upgrades) added in Phase 4 Round 2 to satisfy G1 C-004. Files: `intelligence/v17/architecture/TESTING.md`, `intelligence/v17/architecture/PERFORMANCE.md`, `intelligence/v17/architecture/UPGRADES.md`. **Gap: CLOSED — 20 files delivered, exceeds 18-file minimum.**
+
+**SA-003 — SOURCE_VERIFIED promotions executed (2026-12-12)**
+SRC-002, SRC-013, SRC-019, SRC-020 promoted to `SOURCE_VERIFIED` with specific RST file and line range citations. See SOURCE_REGISTER.md.
+
+### Related Entries
+DEC-024 (OAIS Phase 3), DEC-023 (OAIS Phase 2), DEC-013 (OAIS established)
+
+---
+
 ## DEC-024
 
 **Date:** 2026-12-06
@@ -82,7 +164,7 @@ DEC-023 (OAIS Phase 2), DEC-013 (OAIS established), IMP-014 (Phase 2 delivery)
 
 **Date:** 2026-12-02
 **Type:** `ARCHITECTURE`
-**Status:** ACTIVE
+**Status:** COMPLETE — 2026-12-04
 **Made By:** Human Sponsor (Aliyu Umaru) — A1 Architecture Governor
 **PR Reference:** feat/oais-phase-2
 
@@ -754,7 +836,7 @@ with `git filter-branch` or `git-filter-repo` is destructive and disruptive.
 
 | Alternative | Reason Rejected |
 |-------------|----------------|
-| Use `custom_addons/` as the git root, not `/Users/mac/odoo17` | Would require a second directory for governance root files and docs; splits the project across two repos or forces a sub-directory structure that complicates AI agent orientation |
+| Use `custom_addons/` as the git root, not `/Users/mac/odoo17` | Would require a second directory for governance root files and docs; splits the project across two dirs or forces a sub-directory structure that complicates AI agent orientation |
 | Commit the Odoo core source alongside custom code | Bloats the repo to GB scale; obscures project code in noise; makes `git diff` and `git log` unusable for project-level review; Odoo source is an upstream dependency, not project code |
 | Track `odoo.conf` with secrets redacted | Partial redaction is error-prone and frequently incomplete; env var injection is the correct pattern and requires no version-controlled config file |
 

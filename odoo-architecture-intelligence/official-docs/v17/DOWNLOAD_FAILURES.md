@@ -6,11 +6,11 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: SRC-002
-oais:date: 2026-12-09
+oais:date: 2026-12-12
 -->
 
-**Status:** Phase 3 acquisition COMPLETE — all Phase 2 deferred items retrieved; Enterprise-only exclusion applied post-review (2026-12-09).
-**Last updated:** 2026-12-09
+**Status:** Phase 4 cleanup items CLOSED — 2026-12-12. Phase 3 acquisition COMPLETE; Enterprise-only exclusion applied post-review (2026-12-09); views sub-pages resolved to user_interface/ (SRC-021).
+**Last updated:** 2026-12-12
 **Decision:** DEC-023 (Phase 2 deferrals), DEC-024 (Phase 3 resolution)
 
 ---
@@ -69,15 +69,22 @@ Confirmation method: upstream path `content/applications/sales/` in `odoo/docume
 
 ---
 
-## Remaining gaps (Phase 4 candidates)
+## Phase 4 resolution — views sub-pages
 
-### Toctree-only stubs with no sub-page content
+**Investigation (2026-12-12):** DEC-025 scoped acquisition of `architecture/views.rst` sub-pages (7 paths: fields, list, form, search, kanban, qweb, other_views). All 7 paths returned HTTP 404 at pinned commit `fbf3e3a6`. Investigation of upstream tree revealed that in Odoo 17 documentation at `fbf3e3a6`, the views reference is **not** organised as separate per-view-type files under `views/`; it is consolidated into two files under `content/developer/reference/user_interface/`:
 
-One toctree stub remains without sub-page content in the repository:
+- `view_records.rst` — how views work as records (types, structure, fields)
+- `view_architectures.rst` — view architectures for list, form, kanban, search, qweb, graph, pivot, cohort, gantt, activity, map (3,717 lines)
+- `scss_inheritance.rst` — SCSS inheritance
+- `icons.rst` — icon reference
 
-| File | Upstream path | Notes |
-|------|--------------|-------|
-| `architecture/views.rst` | content/developer/reference/backend/views.rst | Toctree index only (7 sub-pages: fields, list, form, search, kanban, qweb, other_views). Substantive content is accessible via `architecture/frontend.rst` and `architecture/user_interface.rst`. Phase 3 scope did not include architecture/ sub-pages. |
+All 4 files retrieved (HTTP 200) and stored under `architecture/user_interface/` (SRC-021).
+
+The `views.rst` toctree stub referencing `views/fields`, `views/list`, etc. appears to reflect a documentation structure that was reorganised before or at the pinned commit. No `views/` sub-directory exists in the upstream tree. **Resolution: views sub-page gap is CLOSED** — the content exists in `user_interface/view_architectures.rst`.
+
+---
+
+## Remaining gaps (Phase 4 onwards)
 
 ### Structural stubs (toctree index files — now all have sub-page content)
 
@@ -96,11 +103,12 @@ The following Phase 2 toctree stubs now have their sub-pages populated in Phase 
 
 ---
 
-## Phase 4 cleanup items
+## Phase 4 cleanup items — RESOLVED
 
-| Item | Description |
-|------|-------------|
-| INDEX.md grouping inconsistency | HR and Project domains list RST files at directory level (e.g., "HR — employees (index + sub-pages)"), while Domains 7–11 list individual file rows. Phase 4 should normalize the HR and Project entries to individual file rows for consistency. |
+| Item | Status | Resolution |
+|------|--------|-----------|
+| INDEX.md grouping inconsistency (HR/Project directory-level entries) | **RESOLVED** | HR and Project entries normalised to individual file rows in Phase 4 (DEC-025, 2026-12-12) |
+| architecture/views.rst sub-pages | **RESOLVED** | Content exists in `user_interface/view_architectures.rst` (SRC-021); 4 sub-pages acquired 2026-12-12 |
 
 ---
 
@@ -108,9 +116,10 @@ The following Phase 2 toctree stubs now have their sub-pages populated in Phase 
 
 | Domain | Status |
 |--------|--------|
-| Domain 16 — Cross-Module Integration | No single upstream path; spans multiple modules. Phase 4 — intelligence layer. |
+| Domain 16 — Cross-Module Integration | No single upstream path; spans multiple modules. Phase 4 — intelligence layer (`intelligence/v17/`). |
 
 ---
 
+*Updated 2026-12-12: views sub-page resolution documented; INDEX.md normalisation complete; 4 user_interface sub-pages acquired (SRC-021). DEC-025.*
 *Updated 2026-12-09: 8 Enterprise-only payroll files removed (G1 C-001); amazon/ebay edition confirmation documented (G1 C-002).*
 *Phase 3 completion (DEC-024, 2026-12-06) and Phase 2 original content archived in git history.*
