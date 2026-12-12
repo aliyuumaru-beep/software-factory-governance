@@ -11,6 +11,94 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.3.7] — 2026-12-10
+
+### Fixed
+
+- `DOWNLOAD_FAILURES.md` frontmatter `oais:date` corrected from `2026-12-06` to `2026-12-09` (G2 Round 11 nit #1)
+- `CHANGELOG.md` [2.3.0] parenthetical domain sub-counts restated as Phase-3-only additions: inventory (9), manufacturing (19), procurement (7), sales (15), website (7), deployment (8) = 65 (G2 Round 11 nit #2)
+- `INDEX.md` HR/Project domain headings: label corrected from "outside original 15-domain scheme" to "outside Domains 1-15 (Domain 16 Cross-Module preserved)" (G1 Round 12 nit)
+
+---
+
+## [2.3.6] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 9 (G2 nits)**
+  - CHANGELOG.md [2.3.0] total-212 line annotated with cross-reference to [2.3.1] correction (matches HR and ACQUISITION_PLAN annotation pattern)
+  - DOWNLOAD_FAILURES.md: added "Phase 4 cleanup items" section documenting INDEX.md sub-page grouping inconsistency between HR/Project (directory-level) and Domains 7-11 (file-level)
+
+---
+
+## [2.3.5] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 8 (G2 F-01/F-02/F-03 blocking + nits)**
+  - Added ~59 missing INDEX.md sub-page entries for Domains 7-11: inventory picking methods/reservation/removal/valuation sub-pages; manufacturing shop_floor/basic_setup/workflows/reporting/advanced_configuration sub-pages; procurement manage_deals/products/advanced sub-pages; sales send_quotations/invoicing/products_prices/amazon/ebay sub-pages; website reporting/configuration sub-pages (G2 F-01 blocking)
+  - ACQUISITION_PLAN.md HR coverage row: moved "8 Enterprise-only" from Lab-verified column to footnote ¹; corrected Files-identified 50→42 (G2 F-03)
+  - CHANGELOG.md [2.3.0] HR and total lines annotated with cross-reference to [2.3.1] correction (G2 F-02)
+
+---
+
+## [2.3.4] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 6 nits (G1 C-001; G2 F-01/F-02/F-03/F-04)**
+  - ACQUISITION_PLAN.md: `Last updated` 2026-12-07→2026-12-09 (G1 C-001 / G2 F-02)
+  - INDEX.md: `oais:date` and `Last updated` 2026-12-06→2026-12-09 (G2 F-03)
+  - IMPLEMENTATION_HISTORY.md IMP-015: "132 RST files"→"124 RST files net" (132 acquired − 8 excluded) (G2 F-01)
+  - DOWNLOAD_FAILURES.md: document that `web_design/elements.rst` and `web_design/visibility.rst` returned 404 upstream (G2 F-04)
+
+---
+
+## [2.3.3] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 5 nit (G1 C-001 / G2 F-01):** Update MODULE_REGISTRY.md REG-001 description: 212→204 RST files, note Community edition and Enterprise-only exclusion
+
+---
+
+## [2.3.2] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 Round 4 post-review nits (G1 C-001/C-002; G2 F-01/F-02/F-03)**
+  - Corrected SOURCE_REGISTER.md status header 212→204 and SRC-019 description: removed `payroll`, updated count to 42 RST files with Enterprise-only exclusion note (G1 C-001/C-002)
+  - Updated IMPLEMENTATION_HISTORY.md IMP-015: Status `212/212`→`204/204`, HR row `50 RST`→`42 RST`, ACQUISITION_PLAN row `212 total`→`204 total` (G2 F-01)
+  - Updated GOVERNANCE_APPROVAL_REGISTER.md DEC-024 ICT row: `212 RST`→`204 RST`; added 2026-12-09 maintenance log entry (G2 F-02)
+  - Updated ROADMAP.md `Last Updated` to 2026-12-09 (G2 F-03)
+
+---
+
+## [2.3.1] — 2026-12-09
+
+### Fixed
+- **OAIS Phase 3 post-review corrections (G1 C-001, C-002; G2 F-01, F-02; G3 F-01)**
+  - Removed 8 Enterprise-only `hr_payroll` RST files from Community collection (`hr/payroll.rst` + 7 sub-pages in `hr/payroll/`) per G1 blocking condition C-001; documented in DOWNLOAD_FAILURES.md under new "Enterprise-only" section
+  - Added amazon/ebay Community edition confirmation evidence to DOWNLOAD_FAILURES.md (G1 C-002)
+  - Updated `**Source:**` lines in all 5 OCA README files to cite `__manifest__.py` retrieval (G2 F-01)
+  - Updated `SOURCE_REGISTER.md` `oais:date` and `**Last updated:**` to 2026-12-09 (G2 F-02 / G3 F-01)
+  - Updated HR RST count 50→42 and total 212→204 across INDEX.md, ACQUISITION_PLAN.md, official-docs/v17/README.md, DOWNLOAD_FAILURES.md
+
+---
+
+## [2.3.0] — 2026-12-07
+
+### Added
+
+- **OAIS Phase 3 — documentation acquisition completion (DEC-024)**
+  - 65 RST sub-page files for all toctree stubs deferred from Phase 2: inventory (9), manufacturing (19), procurement (7), sales (15), website (7), deployment (8) — Phase 3 additions per domain — `official-docs/v17/functional/` and `official-docs/v17/deployment/odoo_sh/`
+  - 50 RST files for HR domain (`official-docs/v17/functional/hr/`): employees, attendances, time_off, payroll, recruitment, appraisals, referrals, fleet — with all sub-pages *(count corrected to 42 Community files in [2.3.1] — 8 Enterprise-only hr_payroll files excluded)*
+  - 9 RST files for Project domain (`official-docs/v17/functional/project/`): project index, project_management, project_dashboard, tasks, tasks/ sub-pages
+  - 8 RST files for amazon/ebay connectors (`functional/sales/amazon_connector/`, `functional/sales/ebay_connector/`) — edition confirmed Community
+  - Total official-docs/v17/ RST files: 212 (Phase 2: 80 + Phase 3: 132) *(corrected to 204 in [2.3.1] — 8 Enterprise-only hr_payroll files excluded)*
+  - OCA manifest-sourced descriptions applied to all 5 OCA domain READMEs (`oca/v17/`): accounting (16), inventory (16), manufacturing (15), hr (24), project (40) — replacing AI-inferred directory-name descriptions
+  - `SOURCE_REGISTER.md` — SRC-019 (HR official docs) and SRC-020 (Project official docs) added; SRC-014–018 OCA descriptions updated with manifest provenance
+  - `ACQUISITION_PLAN.md` — coverage table updated to 212 RST; Phase 3 scope boundary added *(total corrected to 204 in [2.3.1])*
+  - `INDEX.md` — HR and Project domain sections added; status PHASE 3 COMPLETE
+  - `DOWNLOAD_FAILURES.md` — replaced with Phase 3 resolution summary; remaining gaps (views.rst sub-pages, Domain 16) documented as Phase 4
+
+---
+
 ## [2.2.1] — 2026-12-06
 
 ### Fixed

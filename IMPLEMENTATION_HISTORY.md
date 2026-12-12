@@ -8,6 +8,42 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-015
+
+**Date:** 2026-12-07
+**Type:** `KNOWLEDGE_BASE`
+**Status:** PHASE_COMPLETE — RST acquisition COMPLETE (204/204, Community edition); OCA descriptions MANIFEST_SOURCED (5/5)
+**Work Item:** DEC-024
+**PR Reference:** feat/oais-phase-3
+**Delivered By:** Claude Sonnet 4.6
+
+### Summary
+
+OAIS Phase 3 (DEC-024) documentation acquisition completion. Added 124 RST files net (132 acquired − 8 Enterprise-only hr_payroll files excluded post-review) to
+`official-docs/v17/`: sub-page content for all toctree stubs deferred from Phase 2, plus
+the HR and Project domains which had no developer-reference RST path. Replaced AI-inferred
+OCA module descriptions with manifest-sourced text from `__manifest__.py` files.
+
+### Deliverables
+
+| Deliverable | Status | Notes |
+|-------------|--------|-------|
+| Sub-page RST batch (inventory, manufacturing, procurement, sales, website, deployment) | COMPLETE | 65 RST files |
+| HR domain acquisition (`official-docs/v17/functional/hr/`) | COMPLETE | 42 RST files (Community; 8 hr_payroll files excluded — Enterprise-only) |
+| Project domain acquisition (`official-docs/v17/functional/project/`) | COMPLETE | 9 RST files |
+| Amazon/eBay edition confirmation + sub-page retrieval | COMPLETE | Community confirmed; 8 RST files |
+| OCA manifest-sourced descriptions (all 5 domains) | COMPLETE | 111 modules; `__manifest__.py` sourced |
+| SOURCE_REGISTER.md SRC-019/020 + OCA provenance update | COMPLETE | 20 entries total |
+| ACQUISITION_PLAN.md coverage table | COMPLETE | 204 total (Community); Phase 3 scope boundary added |
+| INDEX.md HR/Project domain entries | COMPLETE | Status PHASE 3 COMPLETE |
+| DOWNLOAD_FAILURES.md | COMPLETE | Phase 3 resolution summary; Phase 4 gaps documented |
+
+### Source references
+- `official-docs/v17/`: odoo/documentation@fbf3e3a (CC BY-NC-SA 4.0, private repo only)
+- OCA descriptions: `__manifest__.py` from pinned commits per SRC-014–SRC-018
+
+---
+
 ## IMP-014
 
 **Date:** 2026-12-04

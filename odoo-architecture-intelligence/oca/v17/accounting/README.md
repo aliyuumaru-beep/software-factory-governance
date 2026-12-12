@@ -20,28 +20,24 @@ oais:date: 2026-12-04
 
 | Module | Description |
 |--------|-------------|
-| `account_account_tag_code` | Short code on account tags |
-| `account_asset_management` | Fixed asset management (depreciation) |
-| `account_bank_statement_chatter` | Chatter on bank statement lines |
-| `account_chart_update` | Update chart of accounts from template |
-| `account_check_deposit` | Manage check deposits |
-| `account_fiscal_year` | Fiscal year management |
-| `account_journal_lock_date` | Lock journal entries by date per journal |
-| `account_journal_restrict_mode` | Restrict journal entries to specific users |
-| `account_loan` | Loan management with amortization tables |
-| `account_lock_date_update` | Extend lock date without admin role |
-| `account_move_budget` | Budget lines on journal entries |
-| `account_move_line_purchase_info` | Purchase order info on journal entry lines |
-| `account_move_line_sale_info` | Sale order info on journal entry lines |
-| `account_move_line_tax_editable` | Allow editing taxes on posted move lines |
-| `account_move_name_sequence` | Per-journal sequence for move names |
-| `account_fiscal_month` | Month-based fiscal period management |
+| `account_account_tag_code` | Add a code field to account tags |
+| `account_asset_management` | Manage fixed assets with depreciation schedules |
+| `account_bank_statement_chatter` | Add chatter/log messages to bank statements |
+| `account_chart_update` | Update a company's chart of accounts from a template |
+| `account_check_deposit` | Manage deposit of checks to the bank |
+| `account_fiscal_year` | Create and manage account fiscal years |
+| `account_journal_lock_date` | Lock each journal independently by date |
+| `account_journal_restrict_mode` | Lock all posted entries of journals |
+| `account_loan` | Account loan management with amortisation schedules |
+| `account_lock_date_update` | Allow users to update the account lock date |
+| `account_move_budget` | Create and track accounting budgets on journal entries |
+| `account_move_line_purchase_info` | Link purchase order lines to journal entry items |
+| `account_move_line_sale_info` | Link sale order lines to journal entry items |
+| `account_move_line_tax_editable` | Allow editing taxes on non-posted journal entry lines |
+| `account_move_name_sequence` | Generate journal entry numbers from a configurable sequence |
+| `account_fiscal_month` | Provide a fiscal month date range type for financial periods |
 
 ---
 
-## Notes
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/account-financial-tools@8a83b97d6180b72dd41249e016d3e171aed47e3a`
 
-Modules listed are directory names from `OCA/account-financial-tools@8a83b97d6180b72dd41249e016d3e171aed47e3a`.
-Module descriptions are inferred from directory names; not sourced from individual module
-`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
-assessment. See `solution-assessment/by-domain/accounting/` for project-specific assessments.

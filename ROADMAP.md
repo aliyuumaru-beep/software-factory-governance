@@ -2,7 +2,7 @@
 
 **Layer:** Software Factory
 **Current Phase:** Phase 1 — Governance Foundation (IN PROGRESS)
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-09
 
 ---
 
@@ -36,6 +36,7 @@
 
 **Active parallel stream:**
 - [x] **OAIS Phase 2** (DEC-023) — official docs acquisition, source-code refs, OCA index — COMPLETE 2026-12-04
+- [x] **OAIS Phase 3** (DEC-024) — sub-page acquisition, HR/Project domains, OCA manifest descriptions, amazon/ebay gate — COMPLETE 2026-12-07
 
 **Remaining:**
 - [ ] FamOil Wave 1: `CLAUDE.md`, `.github/PULL_REQUEST_TEMPLATE.md`

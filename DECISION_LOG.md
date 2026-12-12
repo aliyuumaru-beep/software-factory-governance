@@ -6,6 +6,78 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-024
+
+**Date:** 2026-12-06
+**Type:** `ARCHITECTURE`
+**Status:** COMPLETE — 2026-12-07
+**Made By:** Human Sponsor (Aliyu Umaru) — approved 2026-12-06; executed by Claude Sonnet 4.6
+**PR Reference:** feat/oais-phase-3
+
+### Title
+OAIS Phase 3 — documentation acquisition completion: sub-page retrieval, HR/Project domain acquisition, OCA manifest-sourced descriptions.
+
+### Context
+OAIS Phase 2 (DEC-023, 2026-12-04) delivered 80 RST files across 14 domains, 11 source-code reference files, and 5 OCA domain indexes. Three categories of work were explicitly deferred to Phase 3:
+
+1. **Sub-pages not retrieved:** `DOWNLOAD_FAILURES.md` lists 25 toctree-only index files and ~30 deeper sub-page entries not retrieved in Phase 2. These are leaf-content RST files (domain-level feature pages) accessible via direct `curl` from `raw.githubusercontent.com/{upstream-commit}/{path}` using the pinned commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872`.
+
+2. **HR and Project domains:** No discrete developer-reference RST path exists for HR or Project management in `odoo/documentation 17.0 content/developer/`. These domains are documented under `content/applications/hr/` and `content/applications/project/` (application-level docs). They require a separate acquisition path using the same upstream commit pin.
+
+3. **OCA manifest-sourced descriptions:** DEC-023 Deliverable #3 originally required descriptions from individual module `README.md` and `__manifest__.py`. Phase 2 used directory-name inferences due to GitHub API rate limiting. All five OCA domain READMEs carry a `## Notes` disclosure deferring full descriptions to Phase 3.
+
+Additionally, two Sales domain toctree stubs (`amazon_connector.rst`, `ebay_connector.rst`) require edition confirmation before their sub-pages can be retrieved.
+
+### Decision
+Approve execution of OAIS Phase 3 — acquisition completion — on branch `feat/oais-phase-3`, bounded by the following scope:
+
+**In scope:**
+1. Retrieve all sub-pages listed in `DOWNLOAD_FAILURES.md` §Sub-pages not retrieved (skipping amazon/ebay until edition confirmed).
+2. Retrieve HR domain application docs from `odoo/documentation 17.0 content/applications/hr/` into `official-docs/v17/functional/hr/`.
+3. Retrieve Project domain application docs from `odoo/documentation 17.0 content/applications/project/` into `official-docs/v17/functional/project/`.
+4. For all 5 OCA domains, fetch actual module descriptions from individual `README.rst`/`README.md` and `__manifest__.py` files from the pinned OCA repo commits (SRC-014–SRC-018).
+5. Confirm edition status of `amazon_connector` and `ebay_connector` sub-pages; either retrieve them (if Community content confirmed) or write a formal exclusion amendment.
+6. Update `DOWNLOAD_FAILURES.md`, `INDEX.md`, `SOURCE_REGISTER.md`, `ACQUISITION_PLAN.md` §8, and all governance docs.
+
+**Explicit out of scope (Phase 3):**
+- Lab verification and SOURCE_VERIFIED layer promotion (Phase 4).
+- Populating `intelligence/v17/` files (Phase 4).
+- Architecture recommendations (Phase 4).
+- Domain 16 Cross-Module Integration (Phase 4 — requires intelligence layer).
+- Odoo 18/v19 content.
+- Enterprise edition content.
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| Include lab verification in Phase 3 | Significantly increases scope; lab environment setup is a separate concern; source retrieval is independently valuable and deliverable |
+| Defer HR/Project to Phase 4 | HR and Project are two of the five most common functional modules in SF projects; absence creates a gap in architecture guidance |
+| Keep AI-inferred OCA descriptions | Descriptions are already disclosed as inferred; Phase 3 is the right time to close this gap before they are used in architecture decisions |
+
+### Deliverables Expected
+1. Sub-page RST files in `official-docs/v17/{domain}/` for all entries in `DOWNLOAD_FAILURES.md` §Sub-pages not retrieved (amazon/ebay gated).
+2. HR domain RST files in `official-docs/v17/functional/hr/`.
+3. Project domain RST files in `official-docs/v17/functional/project/`.
+4. `oca/v17/{accounting,inventory,manufacturing,hr,project}/README.md` updated with manifest-sourced descriptions.
+5. Amazon/eBay edition gate: either retrieved sub-pages or formal exclusion amendment in `DOWNLOAD_FAILURES.md`.
+6. `SOURCE_REGISTER.md` updated: HR, Project SRC entries added; OCA entries updated with provenance correction.
+7. `ACQUISITION_PLAN.md` §8 coverage table updated.
+8. `INDEX.md` updated: all newly retrieved files promoted to `RETRIEVED`.
+9. `DOWNLOAD_FAILURES.md` updated: resolved entries removed or annotated.
+
+### Consequences
+- All retrieved files must carry the OAIS frontmatter schema (Markdown files) or be stored as-retrieved (RST files), per `ACQUISITION_PLAN.md` §3.
+- Each new source must be registered in `SOURCE_REGISTER.md` before or in the same commit as the document that cites it.
+- `INDEX.md` must be updated in the same commit as any new document.
+- If the repository is ever made public, all `official-docs/v17/` RST/HTML must be replaced with summaries first (CC BY-NC-SA 4.0 — DEC-023 §Consequences, unchanged).
+- OCA descriptions sourced from `__manifest__.py` are subject to each module's own licence (typically LGPL-3 or AGPL-3); only summary text, not code, is reproduced.
+
+### Related Entries
+DEC-023 (OAIS Phase 2), DEC-013 (OAIS established), IMP-014 (Phase 2 delivery)
+
+---
+
 ## DEC-023
 
 **Date:** 2026-12-02

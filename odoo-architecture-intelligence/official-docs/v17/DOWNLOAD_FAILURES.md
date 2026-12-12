@@ -1,4 +1,4 @@
-# DOWNLOAD_FAILURES.md — OAIS Phase 2 Acquisition
+# DOWNLOAD_FAILURES.md — OAIS Acquisition Gaps
 
 <!--
 oais:version: 17
@@ -6,96 +6,111 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: SRC-002
-oais:date: 2026-12-02
+oais:date: 2026-12-09
 -->
 
-**Status:** Partial — toctree index files and deep sub-pages not retrieved
-**Branch:** feat/oais-phase-2
-**Last updated:** 2026-12-04
-**Decision:** DEC-023
+**Status:** Phase 3 acquisition COMPLETE — all Phase 2 deferred items retrieved; Enterprise-only exclusion applied post-review (2026-12-09).
+**Last updated:** 2026-12-09
+**Decision:** DEC-023 (Phase 2 deferrals), DEC-024 (Phase 3 resolution)
 
 ---
 
 ## Context
 
-Odoo application documentation is organised 3–4 directory levels deep. Each parent RST file is a
-`.. toctree::` index pointing to subdirectories. The OAIS Phase 2 acquisition retrieved:
-- Developer reference files (single-file RSTs): complete
-- Functional application docs: toctree index files + 1–2 levels of leaf content
+OAIS Phase 2 (DEC-023, 2026-12-04) deferred three categories of items to Phase 3:
+1. Sub-pages of toctree-only index files.
+2. HR and Project domains (no developer-reference RST path).
+3. OCA manifest-sourced descriptions.
+4. Amazon/eBay edition confirmation.
 
-Files listed below are either toctree-only index files (no substantive content) or deeper
-sub-pages that were not retrieved in this batch.
-
----
-
-## Toctree-only files (no substantive content — index only)
-
-| File | Upstream path | Reason not populated |
-|------|--------------|----------------------|
-| `functional/inventory/product_management.rst` | inventory/product_management.rst | Toctree index only (3 sub-pages) |
-| `functional/inventory/warehouses_storage.rst` | inventory/warehouses_storage.rst | Toctree index only (3 sub-pages) |
-| `functional/inventory/shipping_receiving.rst` | inventory/shipping_receiving.rst | Toctree index only (5 sub-pages) |
-| `functional/inventory/shipping_receiving/picking_methods.rst` | .../picking_methods.rst | Toctree index only — batch/cluster/wave sub-pages not retrieved |
-| `functional/inventory/product_management/inventory_valuation.rst` | .../inventory_valuation.rst | Toctree index only (sub-pages at 4th level) |
-| `functional/manufacturing/basic_setup.rst` | manufacturing/basic_setup.rst | Toctree index only (6 sub-pages) |
-| `functional/manufacturing/workflows.rst` | manufacturing/workflows.rst | Toctree index only (9 sub-pages) |
-| `functional/manufacturing/reporting.rst` | manufacturing/reporting.rst | Toctree index only |
-| `functional/manufacturing/shop_floor.rst` | manufacturing/shop_floor.rst | Toctree index only |
-| `functional/manufacturing/advanced_configuration.rst` | manufacturing/advanced_configuration.rst | Toctree index only |
-| `functional/procurement/manage_deals.rst` | purchase/manage_deals.rst | Toctree index only (5 sub-pages) |
-| `functional/procurement/products.rst` | purchase/products.rst | Toctree index only (4 sub-pages) |
-| `functional/procurement/advanced.rst` | purchase/advanced.rst | Toctree index only (3 sub-pages) |
-| `functional/sales/send_quotations.rst` | sales/send_quotations.rst | Toctree index only (8 sub-pages) |
-| `functional/sales/invoicing.rst` | sales/invoicing.rst | Toctree index only (5 sub-pages) |
-| `functional/sales/products_prices.rst` | sales/products_prices.rst | Toctree index only (3 sub-pages) |
-| `functional/sales/products_prices/prices.rst` | .../prices.rst | Toctree index → prices/pricing.rst + currencies.rst (both retrieved) |
-| `functional/sales/products_prices/products.rst` | .../products.rst | Toctree index only |
-| `architecture/views.rst` | content/developer/reference/backend/views.rst | Toctree index only (7 sub-pages: fields, list, form, search, kanban, qweb, other_views) — substantive content accessible via `architecture/frontend.rst` and `architecture/user_interface.rst` |
-| `functional/sales/amazon_connector.rst` | sales/amazon_connector.rst | Toctree index only — sub-pages may reference Odoo Enterprise features (Amazon Seller integration); edition status must be confirmed and DEC-023 scope amended before Phase 3 retrieval |
-| `functional/sales/ebay_connector.rst` | sales/ebay_connector.rst | Toctree index only — sub-pages may reference Odoo Enterprise features (eBay integration); edition status must be confirmed and DEC-023 scope amended before Phase 3 retrieval |
-| `functional/website/reporting.rst` | website/reporting.rst | Toctree index only |
-| `functional/website/web_design.rst` | website/web_design.rst | Toctree index only (4 sub-pages — themes/elements/building_blocks/visibility) |
-| `functional/website/configuration.rst` | website/configuration.rst | Toctree index only (8 sub-pages) |
-| `deployment/odoo_sh.rst` | administration/odoo_sh.rst | Toctree with intro text — sub-pages (getting_started, create_module, advanced) not retrieved |
+All four categories were resolved in Phase 3 (DEC-024, 2026-12-06).
 
 ---
 
-## Sub-pages not retrieved (deeper levels — Phase 3 candidate)
+## Phase 3 resolution summary
 
-The following content areas exist in the upstream documentation but were not retrieved in Phase 2.
-They can be added in a future acquisition batch by following the same pattern (direct curl from
-`raw.githubusercontent.com/{upstream-commit}/{path}`).
+| Category | Status | Files added |
+|----------|--------|------------|
+| Sub-page RST batch (inventory, manufacturing, procurement, sales, website, deployment) | **COMPLETE** | 65 RST files |
+| HR domain (applications/hr/) | **COMPLETE** | 42 RST files (8 Enterprise-only payroll files excluded — see below) |
+| Project domain (applications/services/project/) | **COMPLETE** | 9 RST files |
+| OCA manifest-sourced descriptions (all 5 domains) | **COMPLETE** | 5 README files updated |
+| Amazon/eBay edition confirmation | **COMMUNITY CONFIRMED** | 8 RST files |
 
-| Domain | Upstream path prefix | Sub-page count |
-|--------|---------------------|---------------|
-| Inventory — picking methods | inventory/shipping_receiving/picking_methods/ | 3 (batch, cluster, wave) |
-| Inventory — inventory valuation | inventory/product_management/inventory_valuation/ | multiple |
-| Manufacturing — shop floor | manufacturing/shop_floor/ | multiple |
-| Manufacturing — advanced config | manufacturing/advanced_configuration/ | multiple |
-| Procurement — advanced | purchase/advanced/ | 3 (analyze, procurement_expenses, vendor_costs) |
-| Sales — optional products | sales/send_quotations/optional_products.rst | 1 |
-| Sales — delivery addresses | sales/send_quotations/different_addresses.rst | 1 |
-| Sales — time & materials | sales/invoicing/time_materials.rst | 1 |
-| Sales — milestone invoicing | sales/invoicing/milestone.rst | 1 |
-| Sales — products overview | sales/products_prices/products.rst sub-pages | multiple |
-| Sales — e-wallets & gift cards | sales/products_prices/ewallets_giftcards.rst | 1 |
-| Website — SEO | website/pages/seo.rst | 1 |
-| Website — spam protection | website/configuration/spam_protection.rst | 1 |
-| Website — CDN | website/configuration/cdn.rst | 1 |
-| Website — cookies bar | website/configuration/cookies_bar.rst | 1 |
-| Deployment — Odoo.sh sections | administration/odoo_sh/ | 3+ sub-pages |
+Total files added in Phase 3: 124 RST files (132 acquired − 8 Enterprise-only payroll files removed post-review).
+Total official-docs/v17/ RST files: 204 (Phase 2: 80 + Phase 3: 124).
 
 ---
 
-## Domains with no official-docs content (Phase 3 or separate acquisition)
+## Enterprise-only content — excluded from Community collection
 
-| Domain | Notes |
-|--------|-------|
-| Domain 16 — Cross-Module Integration | No single upstream path; spans multiple modules |
-| HR / Employees | Not retrieved in Phase 2 — separate acquisition batch needed |
-| Project management | Not retrieved in Phase 2 — separate acquisition batch needed |
+The following files were acquired in Phase 3 but removed post-review (G1 C-001, 2026-12-09) because the modules they document are Enterprise-only in Odoo 17 and must not be recommended for Community-only pods (see platform profile `23_PLATFORM_PROFILE_ODOO17_COMMUNITY.md`).
+
+| File | Upstream path | Module | Reason |
+|------|--------------|--------|--------|
+| `hr/payroll.rst` | `content/applications/hr/payroll.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/contracts.rst` | `content/applications/hr/payroll/contracts.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/payslips.rst` | `content/applications/hr/payroll/payslips.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/reporting.rst` | `content/applications/hr/payroll/reporting.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/salary_attachment.rst` | `content/applications/hr/payroll/salary_attachment.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/salary_attachments.rst` | `content/applications/hr/payroll/salary_attachments.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/work_entries.rst` | `content/applications/hr/payroll/work_entries.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+| `hr/payroll/work_entry_analysis.rst` | `content/applications/hr/payroll/work_entry_analysis.rst` | `hr_payroll` | Enterprise-only in Odoo 17 |
+
+**Note:** A parallel OAIS Enterprise version is planned as a future workstream to cover Enterprise-only modules.
 
 ---
 
-*This file was created as part of OAIS Phase 2 (DEC-023) to document acquisition scope boundaries.*
-*Update when additional pages are retrieved.*
+## Amazon/eBay edition confirmation evidence
+
+Amazon (`amazon_connector`) and eBay (`ebay_connector`) connectors confirmed as Community edition:
+both modules appear in `odoo/odoo` branch `17.0` addons directory (not in `odoo/enterprise`).
+Confirmation method: upstream path `content/applications/sales/` in `odoo/documentation@fbf3e3a6` served both RST files; `amazon_connector` and `ebay_connector` are present in `odoo/odoo 17.0 addons/` repository at the pinned commit.
+
+---
+
+## Remaining gaps (Phase 4 candidates)
+
+### Toctree-only stubs with no sub-page content
+
+One toctree stub remains without sub-page content in the repository:
+
+| File | Upstream path | Notes |
+|------|--------------|-------|
+| `architecture/views.rst` | content/developer/reference/backend/views.rst | Toctree index only (7 sub-pages: fields, list, form, search, kanban, qweb, other_views). Substantive content is accessible via `architecture/frontend.rst` and `architecture/user_interface.rst`. Phase 3 scope did not include architecture/ sub-pages. |
+
+### Structural stubs (toctree index files — now all have sub-page content)
+
+The following Phase 2 toctree stubs now have their sub-pages populated in Phase 3:
+- `functional/inventory/product_management.rst` — sub-pages: configure, product_tracking, inventory_valuation/
+- `functional/inventory/warehouses_storage.rst` — sub-pages: inventory_management, replenishment, reporting
+- `functional/inventory/shipping_receiving.rst` — sub-pages: daily_operations, setup_configuration, reservation_methods, picking_methods/, removal_strategies
+- `functional/inventory/shipping_receiving/picking_methods.rst` — sub-pages: batch, cluster, wave
+- `functional/inventory/product_management/inventory_valuation.rst` — sub-pages: using_inventory_valuation, landed_costs (note: `inventory_valuation.rst` itself does not exist as a sub-page at the pinned commit — 404)
+- `functional/manufacturing/basic_setup.rst`, `workflows.rst`, `reporting.rst`, `shop_floor.rst`, `advanced_configuration.rst` — all sub-pages retrieved
+- `functional/procurement/manage_deals.rst`, `products.rst`, `advanced.rst` — all sub-pages retrieved
+- `functional/sales/send_quotations.rst`, `invoicing.rst`, `products_prices.rst` — all sub-pages retrieved
+- `functional/sales/amazon_connector.rst`, `ebay_connector.rst` — sub-pages retrieved (Community confirmed)
+- `functional/website/reporting.rst`, `web_design.rst`, `configuration.rst` — sub-pages retrieved (web_design: only `building_blocks.rst` and `themes.rst` existed at pinned commit; `elements.rst` and `visibility.rst` returned 404 upstream — not retrieved)
+- `deployment/odoo_sh.rst` — sub-pages retrieved; getting_started/ further sub-pages also retrieved
+
+---
+
+## Phase 4 cleanup items
+
+| Item | Description |
+|------|-------------|
+| INDEX.md grouping inconsistency | HR and Project domains list RST files at directory level (e.g., "HR — employees (index + sub-pages)"), while Domains 7–11 list individual file rows. Phase 4 should normalize the HR and Project entries to individual file rows for consistency. |
+
+---
+
+## Domains with no official-docs content
+
+| Domain | Status |
+|--------|--------|
+| Domain 16 — Cross-Module Integration | No single upstream path; spans multiple modules. Phase 4 — intelligence layer. |
+
+---
+
+*Updated 2026-12-09: 8 Enterprise-only payroll files removed (G1 C-001); amazon/ebay edition confirmation documented (G1 C-002).*
+*Phase 3 completion (DEC-024, 2026-12-06) and Phase 2 original content archived in git history.*

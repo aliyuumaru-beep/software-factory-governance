@@ -23,32 +23,32 @@ Module directories at commit `f4e0c5e1`:
 
 | Module | Description |
 |--------|-------------|
-| `hr_accident` | Track and manage workplace accident records per employee |
+| `hr_accident` | Register and track employee accidents |
 | `hr_announcement` | Post internal HR announcements visible to employees |
-| `hr_contract_bonus` | Add bonus and commission lines to employee contracts |
-| `hr_course` | Track employee training courses and certification history |
-| `hr_department_code` | Add a short code/reference field to HR departments |
-| `hr_employee_age` | Display employee age computed automatically from birth date |
-| `hr_employee_calendar_planning` | Plan and assign individual work schedules per employee |
-| `hr_employee_document` | Store and manage documents attached to employee records |
-| `hr_employee_document_from_applicant` | Copy applicant attachments to the employee record on hire |
-| `hr_employee_firstname` | Split employee name into separate first-name and last-name fields |
-| `hr_employee_id` | Add a unique identification number field to employees |
-| `hr_employee_language` | Record employee language skills and proficiency levels |
-| `hr_employee_medical_examination` | Track periodic medical examination dates and results |
-| `hr_employee_partner_external` | Link an employee to an external (non-portal) res.partner |
-| `hr_employee_ppe` | Manage personal protective equipment (PPE) assignments per employee |
-| `hr_employee_relative` | Record family members and dependants for each employee |
-| `hr_employee_second_lastname` | Add a second surname field to employee records |
-| `hr_employee_ssn` | Store national ID / social security number on the employee record |
-| `hr_job_category` | Classify job positions into named professional categories |
-| `hr_personal_equipment_request` | Request personal equipment through a structured HR workflow |
-| `hr_personal_equipment_request_tier_validation` | Add multi-tier approval to personal equipment requests |
-| `hr_professional_category` | Define and assign professional classification categories to employees |
-| `hr_study` | Record employee educational background and study qualifications |
+| `hr_contract_bonus` | Manage bonuses in employee contracts |
+| `hr_course` | Track employee training courses and certifications |
+| `hr_department_code` | Add a unique code field to HR departments |
+| `hr_employee_age` | Display employee age computed from date of birth |
+| `hr_employee_calendar_planning` | Plan and assign work calendars per employee |
+| `hr_employee_document` | Store and manage documents attached to employee profiles |
+| `hr_employee_document_from_applicant` | Copy recruitment documents to the employee profile on hiring |
+| `hr_employee_firstname` | Split employee name into separate first and last name fields |
+| `hr_employee_id` | Add a unique ID number field to employee records |
+| `hr_employee_language` | Record spoken languages on employee profiles |
+| `hr_employee_medical_examination` | Track employee medical examination records and expiry dates |
+| `hr_employee_partner_external` | Associate an external res.partner contact with an employee |
+| `hr_employee_ppe` | Manage personal protective equipment assignments per employee |
+| `hr_employee_relative` | Store family and dependent information on employee profiles |
+| `hr_employee_second_lastname` | Split employee name into first name, paternal and maternal last names |
+| `hr_employee_ssn` | Add and manage employee social security / SIN number field |
+| `hr_job_category` | Tag employees via contract and job position categories |
+| `hr_personal_equipment_request` | Allow employees to request personal equipment assignments |
+| `hr_personal_equipment_request_tier_validation` | Add multi-level tier validation to personal equipment requests |
+| `hr_professional_category` | Define and assign professional category classifications to employees |
+| `hr_study` | Add a structured study/education field to employee records |
 | `hr_work_entry_profile` | Define reusable work-entry type profiles for payroll computation |
 
-**Source:** `gh api repos/OCA/hr/contents?ref=f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f --jq '.[] | select(.type=="dir") | .name'`
+**Source:** Module descriptions sourced from each module's `__manifest__.py` `'summary'` key at `OCA/hr@f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f`
 
 ---
 
@@ -56,9 +56,3 @@ Module directories at commit `f4e0c5e1`:
 
 SRC-017, DEC-023
 
-## Notes
-
-Modules listed are directory names from `OCA/hr@f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f`.
-Module descriptions are inferred from directory names; not sourced from individual module
-`README.md` or `__manifest__.py` files. Suitability for specific projects requires individual
-assessment. See `solution-assessment/by-domain/hr/` for project-specific assessments.
