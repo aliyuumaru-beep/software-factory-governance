@@ -16,7 +16,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 ### Added
 
 - **OAIS Phase 4 — intelligence layer population (DEC-025)**
-  - `intelligence/v17/` populated: 17 AI-generated domain summary files (7 architecture + 10 functional/deployment/cross-module)
+  - `intelligence/v17/` populated: 20 AI-generated domain summary files (10 architecture + 10 functional/deployment/cross-module)
   - `official-docs/v17/architecture/user_interface/` sub-pages: 4 RST files acquired (view_records, view_architectures, scss_inheritance, icons) — views reference consolidated here at pinned commit `fbf3e3a6`, not in `views/` sub-directory
   - `INDEX.md` normalised: HR and Project domain entries expanded from directory-level to individual file rows (consistent with Domains 7–11)
   - `SOURCE_REGISTER.md` — SRC-021 added (user_interface sub-pages); selected entries promoted to `SOURCE_VERIFIED`

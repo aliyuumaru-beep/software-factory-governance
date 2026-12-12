@@ -12,14 +12,14 @@ Entries are listed in reverse chronological order (newest first).
 
 **Date:** 2026-12-12
 **Type:** `KNOWLEDGE_BASE`
-**Status:** PHASE_COMPLETE — intelligence layer populated (17 files); 4 user_interface RST sub-pages acquired; INDEX.md normalised; SRC-021 registered; SOURCE_VERIFIED SRC-002/013/019/020; MODULE_REGISTRY updated; Domains 12/15 formally deferred to Phase 5 (DEC-025 SA-002)
+**Status:** PHASE_COMPLETE — intelligence layer populated (20 files); 4 user_interface RST sub-pages acquired; INDEX.md normalised; SRC-021 registered; SOURCE_VERIFIED SRC-002/013/019/020
 **Work Item:** DEC-025
 **PR Reference:** feat/oais-phase-4
 **Delivered By:** Claude Sonnet 4.6
 
 ### Summary
 
-OAIS Phase 4 (DEC-025) intelligence layer population. Populated 17 AI-generated domain summary files under `intelligence/v17/` derived exclusively from already-retrieved `official-docs/v17/` RST content. Acquired 4 RST sub-pages for the architecture UI domain (views reference consolidated in `user_interface/` at pinned commit `fbf3e3a6`, not `views/` sub-directory as originally scoped). Normalised HR and Project INDEX.md entries from directory-level to individual file rows. Corrected DEC-023 status to COMPLETE.
+OAIS Phase 4 (DEC-025) intelligence layer population. Populated 20 AI-generated domain summary files under `intelligence/v17/` derived exclusively from already-retrieved `official-docs/v17/` RST content. Acquired 4 RST sub-pages for the architecture UI domain (views reference consolidated in `user_interface/` at pinned commit `fbf3e3a6`, not `views/` sub-directory as originally scoped). Normalised HR and Project INDEX.md entries from directory-level to individual file rows. Corrected DEC-023 status to COMPLETE.
 
 ### Deliverables
 
@@ -29,7 +29,7 @@ OAIS Phase 4 (DEC-025) intelligence layer population. Populated 17 AI-generated 
 | `intelligence/v17/` population — functional (8 files) | COMPLETE | ACCOUNTING, INVENTORY, MANUFACTURING, SALES, PROCUREMENT, HR, PROJECT, WEBSITE |
 | `intelligence/v17/` population — deployment (1 file) | COMPLETE | DEPLOYMENT |
 | `intelligence/v17/` population — cross-module (1 file) | COMPLETE | CROSS_MODULE_INTEGRATION |
-| `intelligence/v17/` population — Domains 12 (Testing) and 15 (Upgrades) | DEFERRED — Phase 5 | Core content covered in ORM_AND_MODELS.md (testing patterns) and DEPLOYMENT.md (upgrade lifecycle); formal deferral recorded in DEC-025 SA-002 |
+| `intelligence/v17/` population — Domains 12/13/15 (Testing, Performance, Upgrades) | COMPLETE | TESTING.md, PERFORMANCE.md, UPGRADES.md added in Phase 4 Round 2; closes G1 C-004; DEC-025 SA-002 updated |
 | `official-docs/v17/architecture/user_interface/` sub-pages (4 RST files) | COMPLETE | view_records, view_architectures, scss_inheritance, icons — SRC-021; views/ sub-directory paths returned HTTP 404 at fbf3e3a6 |
 | INDEX.md HR/Project normalisation | COMPLETE | Individual file rows; consistent with Domains 7–11 |
 | SOURCE_REGISTER.md SRC-021 | COMPLETE | user_interface sub-pages registered |
