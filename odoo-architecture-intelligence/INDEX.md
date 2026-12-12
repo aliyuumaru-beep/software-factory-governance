@@ -68,8 +68,12 @@ The Status column shows whether content has been acquired:
 | OWL components (v17+) | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
 | Web client source reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation (views toctree index) | `official-docs/v17/architecture/views.rst` | RETRIEVED (toctree-only) | — | — |
+| Official documentation — view records | `official-docs/v17/architecture/user_interface/view_records.rst` | RETRIEVED | — | — |
+| Official documentation — view architectures | `official-docs/v17/architecture/user_interface/view_architectures.rst` | RETRIEVED | — | — |
+| Official documentation — SCSS inheritance | `official-docs/v17/architecture/user_interface/scss_inheritance.rst` | RETRIEVED | — | — |
+| Official documentation — icons | `official-docs/v17/architecture/user_interface/icons.rst` | RETRIEVED | — | — |
 | Official documentation (OWL/frontend) | `official-docs/v17/architecture/frontend.rst` | RETRIEVED | — | — |
-| Official documentation (UI reference) | `official-docs/v17/architecture/user_interface.rst` | RETRIEVED | — | — |
+| Official documentation (UI reference toctree) | `official-docs/v17/architecture/user_interface.rst` | RETRIEVED (toctree-only) | — | — |
 
 ## Domain 4 — Controllers and HTTP
 
@@ -322,18 +326,42 @@ The Status column shows whether content has been acquired:
 | Employees — offboarding | `official-docs/v17/functional/hr/employees/offboarding.rst` | RETRIEVED | — | — |
 | Employees — retention report | `official-docs/v17/functional/hr/employees/retention_report.rst` | RETRIEVED | — | — |
 | Attendances (index) | `official-docs/v17/functional/hr/attendances.rst` | RETRIEVED | — | — |
-| Attendances — sub-pages (3) | `official-docs/v17/functional/hr/attendances/` | RETRIEVED | — | — |
+| Attendances — check in/out | `official-docs/v17/functional/hr/attendances/check_in_check_out.rst` | RETRIEVED | — | — |
+| Attendances — hardware | `official-docs/v17/functional/hr/attendances/hardware.rst` | RETRIEVED | — | — |
+| Attendances — kiosks | `official-docs/v17/functional/hr/attendances/kiosks.rst` | RETRIEVED | — | — |
 | Time Off (index) | `official-docs/v17/functional/hr/time_off.rst` | RETRIEVED | — | — |
-| Time Off — sub-pages (4) | `official-docs/v17/functional/hr/time_off/` | RETRIEVED | — | — |
+| Time Off — allocations | `official-docs/v17/functional/hr/time_off/allocations.rst` | RETRIEVED | — | — |
+| Time Off — management | `official-docs/v17/functional/hr/time_off/management.rst` | RETRIEVED | — | — |
+| Time Off — my time | `official-docs/v17/functional/hr/time_off/my_time.rst` | RETRIEVED | — | — |
+| Time Off — request time off | `official-docs/v17/functional/hr/time_off/request_time_off.rst` | RETRIEVED | — | — |
 | Payroll (index + 7 sub-pages) | — | EXCLUDED — Enterprise-only (`hr_payroll`); see DOWNLOAD_FAILURES.md | — | — |
 | Recruitment (index) | `official-docs/v17/functional/hr/recruitment.rst` | RETRIEVED | — | — |
-| Recruitment — sub-pages (10) | `official-docs/v17/functional/hr/recruitment/` | RETRIEVED | — | — |
+| Recruitment — add new applicants | `official-docs/v17/functional/hr/recruitment/add-new-applicants.rst` | RETRIEVED | — | — |
+| Recruitment — new job | `official-docs/v17/functional/hr/recruitment/new_job.rst` | RETRIEVED | — | — |
+| Recruitment — offer job positions | `official-docs/v17/functional/hr/recruitment/offer_job_positions.rst` | RETRIEVED | — | — |
+| Recruitment — recruitment flow | `official-docs/v17/functional/hr/recruitment/recruitment-flow.rst` | RETRIEVED | — | — |
+| Recruitment — recruitment analysis | `official-docs/v17/functional/hr/recruitment/recruitment_analysis.rst` | RETRIEVED | — | — |
+| Recruitment — refuse applicant | `official-docs/v17/functional/hr/recruitment/refuse_applicant.rst` | RETRIEVED | — | — |
+| Recruitment — schedule interviews | `official-docs/v17/functional/hr/recruitment/schedule_interviews.rst` | RETRIEVED | — | — |
+| Recruitment — source analysis | `official-docs/v17/functional/hr/recruitment/source_analysis.rst` | RETRIEVED | — | — |
+| Recruitment — team performance | `official-docs/v17/functional/hr/recruitment/team_performance.rst` | RETRIEVED | — | — |
+| Recruitment — time in stage | `official-docs/v17/functional/hr/recruitment/time_in_stage.rst` | RETRIEVED | — | — |
 | Appraisals (index) | `official-docs/v17/functional/hr/appraisals.rst` | RETRIEVED | — | — |
-| Appraisals — sub-pages (4) | `official-docs/v17/functional/hr/appraisals/` | RETRIEVED | — | — |
+| Appraisals — appraisal analysis | `official-docs/v17/functional/hr/appraisals/appraisal_analysis.rst` | RETRIEVED | — | — |
+| Appraisals — goals | `official-docs/v17/functional/hr/appraisals/goals.rst` | RETRIEVED | — | — |
+| Appraisals — new appraisals | `official-docs/v17/functional/hr/appraisals/new_appraisals.rst` | RETRIEVED | — | — |
+| Appraisals — skills evolution | `official-docs/v17/functional/hr/appraisals/skills_evolution.rst` | RETRIEVED | — | — |
 | Referrals (index) | `official-docs/v17/functional/hr/referrals.rst` | RETRIEVED | — | — |
-| Referrals — sub-pages (5) | `official-docs/v17/functional/hr/referrals/` | RETRIEVED | — | — |
+| Referrals — alerts | `official-docs/v17/functional/hr/referrals/alerts.rst` | RETRIEVED | — | — |
+| Referrals — points | `official-docs/v17/functional/hr/referrals/points.rst` | RETRIEVED | — | — |
+| Referrals — reporting | `official-docs/v17/functional/hr/referrals/reporting.rst` | RETRIEVED | — | — |
+| Referrals — rewards | `official-docs/v17/functional/hr/referrals/rewards.rst` | RETRIEVED | — | — |
+| Referrals — share jobs | `official-docs/v17/functional/hr/referrals/share_jobs.rst` | RETRIEVED | — | — |
 | Fleet (index) | `official-docs/v17/functional/hr/fleet.rst` | RETRIEVED | — | — |
-| Fleet — sub-pages (4) | `official-docs/v17/functional/hr/fleet/` | RETRIEVED | — | — |
+| Fleet — accidents | `official-docs/v17/functional/hr/fleet/accidents.rst` | RETRIEVED | — | — |
+| Fleet — models | `official-docs/v17/functional/hr/fleet/models.rst` | RETRIEVED | — | — |
+| Fleet — new vehicle | `official-docs/v17/functional/hr/fleet/new_vehicle.rst` | RETRIEVED | — | — |
+| Fleet — service | `official-docs/v17/functional/hr/fleet/service.rst` | RETRIEVED | — | — |
 | OCA HR module index | `oca/v17/hr/README.md` | RETRIEVED | — | — |
 
 ## Domain — Project Management (unnumbered — added Phase 3; outside Domains 1-15; Domain 16 Cross-Module preserved)
@@ -344,7 +372,11 @@ The Status column shows whether content has been acquired:
 | Project management | `official-docs/v17/functional/project/project_management.rst` | RETRIEVED | — | — |
 | Project dashboard | `official-docs/v17/functional/project/project_dashboard.rst` | RETRIEVED | — | — |
 | Tasks (index) | `official-docs/v17/functional/project/tasks.rst` | RETRIEVED | — | — |
-| Tasks — sub-pages (5) | `official-docs/v17/functional/project/tasks/` | RETRIEVED | — | — |
+| Tasks — task creation | `official-docs/v17/functional/project/tasks/task_creation.rst` | RETRIEVED | — | — |
+| Tasks — task stages/statuses | `official-docs/v17/functional/project/tasks/task_stages_statuses.rst` | RETRIEVED | — | — |
+| Tasks — task dependencies | `official-docs/v17/functional/project/tasks/task_dependencies.rst` | RETRIEVED | — | — |
+| Tasks — recurring tasks | `official-docs/v17/functional/project/tasks/recurring_tasks.rst` | RETRIEVED | — | — |
+| Tasks — sub-tasks | `official-docs/v17/functional/project/tasks/sub-tasks.rst` | RETRIEVED | — | — |
 | OCA Project module index | `oca/v17/project/README.md` | RETRIEVED | — | — |
 
 ## Domain 16 — Cross-Module Integration
