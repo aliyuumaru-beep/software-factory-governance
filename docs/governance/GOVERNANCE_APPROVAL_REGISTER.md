@@ -6,7 +6,7 @@
 **Document Type:** Mandatory Governance Artifact — Software Factory Governance Standard (AOP-015)
 **Project Pod:** SF-GOV
 **Product / Programme:** Software Factory Governance Repository
-**Version:** 1.2
+**Version:** 1.3
 **Date Initialised:** 2026-12-02
 **Maintained by:** A1 Master Orchestrator — SF-GOV
 **Classification:** Executive — Governance
@@ -25,16 +25,16 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 24 |
-| Active | 24 |
+| **Total Decisions** | 25 |
+| Active | 23 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
-| Closed | 0 |
+| Closed | 2 |
 | Revoked | 0 |
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 7 |
+| ICT | 8 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **24** |
+| **Total** | **25** |
 
 ---
 
@@ -111,8 +111,9 @@
 | ICT | DEC-013 | PR #6 | Architecture Decision | Establish OAIS (Odoo Architecture Intelligence System) as permanent shared architecture knowledge base — 101 files, 16 domains, 6 epistemic layers | Provide version-isolated Odoo architecture intelligence accessible to all Software Factory projects | Sponsor / Claude Sonnet 4.6 | Pre-AOP-013 | Active | 2026-11-25 | DECISION_LOG.md#DEC-013 |
 | ICT | DEC-018 | feat/agent-framework-migration | Architecture Decision | Design AOP-014 Development Environment Trust Profile — three-level command classification for Claude Code sessions (Level A/B/C) | Reduce approval friction for routine read-only commands while maintaining human control over write operations | A1 Master Orchestrator | Pre-AOP-013 | Active | 2026-06-25 | DECISION_LOG.md#DEC-018 |
 | ICT | DEC-019 | feat/agent-framework-migration | Sponsor Decision | ADOPT AOP-014 Level A whitelist — NADF ONLY. Deploy to `/nadf_erp/.claude/settings.json` | Validate trust profile in production use before broader rollout | Human Sponsor | Pre-AOP-013 | Active | 2026-06-26 | DECISION_LOG.md#DEC-019 |
-| ICT | DEC-023 | feat/oais-phase-2 | Architecture Decision | OAIS Phase 2 — approve ACQUISITION_PLAN.md for execution: 80 RST files (14 domains), 11 source-code refs, 5 OCA domain indexes (SRC-001–SRC-018) | Provide sourced Odoo 17 architecture intelligence to replace AI-only knowledge in all G1/project-agent decisions | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-02 | DECISION_LOG.md#DEC-023 |
+| ICT | DEC-023 | feat/oais-phase-2 | Architecture Decision | OAIS Phase 2 — approve ACQUISITION_PLAN.md for execution: 80 RST files (14 domains), 11 source-code refs, 5 OCA domain indexes (SRC-001–SRC-018) | Provide sourced Odoo 17 architecture intelligence to replace AI-only knowledge in all G1/project-agent decisions | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-02 | DECISION_LOG.md#DEC-023 |
 | ICT | DEC-024 | feat/oais-phase-3 | Architecture Decision | OAIS Phase 3 — documentation acquisition completion: 132 RST sub-pages/HR/Project, OCA manifest descriptions, amazon/ebay gate resolution (total 204 RST files, Community edition; 8 hr_payroll Enterprise-only files excluded post-review) | Complete OAIS coverage for all practical functional domains before Phase 4 lab verification | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-06 | DECISION_LOG.md#DEC-024 |
+| ICT | DEC-025 | feat/oais-phase-4 | Architecture Decision | OAIS Phase 4 — intelligence layer population: 20 AI-generated domain summary files, 4 user_interface RST sub-pages, INDEX.md normalisation, SOURCE_VERIFIED promotions (SRC-002/013/019/020), DEC-023 status correction | Provide AI-generated summaries derived from official-docs/v17/ for all 16 domains; eliminate AI-training-data-only content in OAIS intelligence layer | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-12 | DECISION_LOG.md#DEC-025 |
 
 ---
 
@@ -216,6 +217,7 @@
 | DEC-015 to DEC-022 | `DECISION_LOG.md` | feat/agent-framework-migration | AOP-013/014/015 + hook |
 | DEC-023 | `DECISION_LOG.md` | feat/oais-phase-2 | OAIS Phase 2 — official documentation acquisition |
 | DEC-024 | `DECISION_LOG.md` | feat/oais-phase-3 | OAIS Phase 3 — acquisition completion (sub-pages, HR, Project, OCA manifests) |
+| DEC-025 | `DECISION_LOG.md` | feat/oais-phase-4 | OAIS Phase 4 — intelligence layer (20 files), SOURCE_VERIFIED, INDEX normalisation |
 
 ---
 
@@ -228,6 +230,7 @@
 | 2026-12-06 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.1 | Correct DEC-023 date 2026-12-04→2026-12-02 (decision date, not execution date); RST count 79→80 | G1/G2/G3 fix commits (v2.2.1) |
 | 2026-12-07 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Add DEC-024 (OAIS Phase 3); ICT count 6→7; Total 23→24 | feat/oais-phase-3 WP exit gate |
 | 2026-12-09 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Correct DEC-024 ICT row: 212→204 RST files (Community; 8 hr_payroll Enterprise-only files excluded per G1 C-001) | feat/oais-phase-3 post-review corrections (G2 F-02) |
+| 2026-12-12 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.3 | Add DEC-025 (OAIS Phase 4); ICT count 7→8; Total 24→25 | feat/oais-phase-4 WP exit gate |
 
 ---
 

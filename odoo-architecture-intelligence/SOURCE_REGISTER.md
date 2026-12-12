@@ -6,12 +6,12 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: NONE
-oais:date: 2026-12-09
+oais:date: 2026-12-12
 -->
 
-**Status:** ACTIVE — 20 sources registered (SRC-001 through SRC-020); RST acquisition COMPLETE (204 files, Community edition); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied).
+**Status:** ACTIVE — 21 sources registered (SRC-001 through SRC-021); RST acquisition COMPLETE (208 files, Community edition); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied); SOURCE_VERIFIED: SRC-002, SRC-013, SRC-019, SRC-020 (DEC-025 SA-003, 2026-12-12).
 **Decision:** DEC-013
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 
 This register is the single authoritative record of every source used or identified within the OAIS. Every document in this knowledge base that cites a source must reference an entry here by its SRC-xxx identifier.
 
@@ -91,7 +91,7 @@ per-row URL and Licence as the schema requires.
 | SRC-ID | Title | Publisher | Odoo Version | Edition | Topic | Doc Type | Date Accessed | Status | OAIS File |
 |--------|-------|-----------|--------------|---------|-------|----------|---------------|--------|-----------|
 | SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py, http.py) and `addons` (account, stock, mrp, sale, purchase, base_automation, base) | Odoo S.A. | 17 | Community | ORM / Framework / All domains | `SOURCE_CODE` | 2026-12-04 | `RETRIEVED` | `source-code-refs/v17/community/` (all 11 reference files) |
-| SRC-002 | Odoo 17.0 Official Documentation — developer/reference/backend (orm, http, security, testing, performance, actions, module, mixins, reports, data) | Odoo S.A. | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/` |
+| SRC-002 | Odoo 17.0 Official Documentation — developer/reference/backend (orm, http, security, testing, performance, actions, module, mixins, reports, data) | Odoo S.A. | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-02 | `SOURCE_VERIFIED` — `orm.rst:239–258` (`@api.depends` computed field declaration pattern verified in `ORM_AND_MODELS.md`); `security.rst:84–91` (record rules default-allow behaviour verified in `SECURITY_MODEL.md`) | `official-docs/v17/architecture/` |
 | SRC-003 | Odoo 17.0 Official Documentation — developer/reference (frontend, user_interface, backend, upgrades) | Odoo S.A. | 17 | Community | Views / Upgrades | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/frontend.rst`, `official-docs/v17/upgrades/upgrade.rst` |
 | SRC-004 | Odoo 17.0 Official Documentation — applications/finance/accounting (bank, customer_invoices, get_started, payments, reporting, taxes, vendor_bills) | Odoo S.A. | 17 | Community | Accounting | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/functional/accounting/` |
 | SRC-005 | Odoo 17.0 Official Documentation — developer/reference/backend/testing.rst | Odoo S.A. | 17 | Community | Testing | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/testing/testing.rst` |
@@ -102,14 +102,15 @@ per-row URL and Licence as the schema requires.
 | SRC-010 | Odoo 17.0 Official Documentation — applications/inventory_and_mrp/purchase (manage_deals, products) | Odoo S.A. | 17 | Community | Procurement | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/procurement/` |
 | SRC-011 | Odoo 17.0 Official Documentation — applications/sales/sales (send_quotations, invoicing, products_prices) | Odoo S.A. | 17 | Community | Sales | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/sales/` |
 | SRC-012 | Odoo 17.0 Official Documentation — applications/websites/website (pages, configuration, web_design, mail_groups) | Odoo S.A. | 17 | Community | Website / Portal | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/functional/website/` |
-| SRC-013 | Odoo 17.0 Official Documentation — administration (on_premise, hosting, odoo_sh, neutralized_database) | Odoo S.A. | 17 | Community | Deployment | `OFFICIAL_DOCS` | 2026-12-04 | `RETRIEVED` | `official-docs/v17/deployment/` |
+| SRC-013 | Odoo 17.0 Official Documentation — administration (on_premise, hosting, odoo_sh, neutralized_database) | Odoo S.A. | 17 | Community | Deployment | `OFFICIAL_DOCS` | 2026-12-04 | `SOURCE_VERIFIED` — `on_premise.rst:22–25` (neutralized database — executes `neutralize.sql` per module — verified in `DEPLOYMENT.md`) | `official-docs/v17/deployment/` |
 | SRC-014 | OCA/account-financial-tools 17.0 — 16 modules; descriptions from `__manifest__.py` at 8a83b97d | OCA | 17 | Community | Accounting | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/accounting/README.md` |
 | SRC-015 | OCA/stock-logistics-warehouse 17.0 — 16 modules; descriptions from `__manifest__.py` at 63baf7bb | OCA | 17 | Community | Inventory | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/inventory/README.md` |
 | SRC-016 | OCA/manufacture 17.0 — 15 modules; descriptions from `__manifest__.py` at 6bb798c1 | OCA | 17 | Community | Manufacturing | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/manufacturing/README.md` |
 | SRC-017 | OCA/hr 17.0 — 24 modules; descriptions from `__manifest__.py` at f4e0c5e1 | OCA | 17 | Community | HR | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/hr/README.md` |
 | SRC-018 | OCA/project 17.0 — 40 modules; descriptions from `__manifest__.py` at 5dd0fcab | OCA | 17 | Community | Project | `OCA_README` | 2026-12-04 | `RETRIEVED` | `oca/v17/project/README.md` |
-| SRC-019 | Odoo 17 HR application docs — employees, attendances, time_off, recruitment, appraisals, referrals, fleet (42 RST files, Community; hr_payroll 8 files excluded — Enterprise-only) | Odoo official docs | 17 | Community | HR | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/hr/` |
-| SRC-020 | Odoo 17 Project application docs — project management, dashboard, tasks (9 RST files) | Odoo official docs | 17 | Community | Project | `OFFICIAL_DOCS` | 2026-12-06 | `RETRIEVED` | `official-docs/v17/functional/project/` |
+| SRC-019 | Odoo 17 HR application docs — employees, attendances, time_off, recruitment, appraisals, referrals, fleet (42 RST files, Community; hr_payroll 8 files excluded — Enterprise-only) | Odoo official docs | 17 | Community | HR | `OFFICIAL_DOCS` | 2026-12-06 | `SOURCE_VERIFIED` — `attendances.rst:18–37` (Attendances access roles: blank=no access, Administrator=full access — verified in `HR.md`) | `official-docs/v17/functional/hr/` |
+| SRC-020 | Odoo 17 Project application docs — project management, dashboard, tasks (9 RST files) | Odoo official docs | 17 | Community | Project | `OFFICIAL_DOCS` | 2026-12-06 | `SOURCE_VERIFIED` — `project_management.rst:1–5` ("Odoo Project uses the Kanban project management system" — verified in `PROJECT.md`) | `official-docs/v17/functional/project/` |
+| SRC-021 | Odoo 17 user interface reference — view_records, view_architectures, scss_inheritance, icons (4 RST files); views sub-pages at `fbf3e3a6` are consolidated here, not in `views/` sub-directory | Odoo official docs | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-12 | `RETRIEVED` | `official-docs/v17/architecture/user_interface/` |
 
 **Repository commit pins:**
 - `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (accessed 2026-12-02; SRC-002–SRC-013)
@@ -119,7 +120,7 @@ per-row URL and Licence as the schema requires.
 - `OCA/manufacture 17.0` — commit `6bb798c12b0a9cf863914f1d8d1a249275e99523` (accessed 2026-12-04; SRC-016)
 - `OCA/hr 17.0` — commit `f4e0c5e141ddfaca9ba909aa39f90bbaf3f1145f` (accessed 2026-12-04; SRC-017)
 - `OCA/project 17.0` — commit `5dd0fcabe8b544ffa88423a72a4c8f20f387d552` (accessed 2026-12-04; SRC-018)
-- `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (Phase 3 acquisition 2026-12-06; SRC-019 HR, SRC-020 Project — same pin as SRC-002–SRC-013)
+- `odoo/documentation 17.0` — commit `fbf3e3a6ef0bda7c30b28f213848deca17c2a872` (Phase 3 acquisition 2026-12-06; SRC-019 HR, SRC-020 Project — same pin as SRC-002–SRC-013; Phase 4 acquisition 2026-12-12; SRC-021 user_interface sub-pages)
 
 **Licence notes (all OFFICIAL_DOCS entries):** CC BY-NC-SA 4.0. Stored internally in a private repository. Do not publish externally without replacing RST/HTML with summaries. See `official-docs/v17/README.md` for the repo-public constraint.
 
