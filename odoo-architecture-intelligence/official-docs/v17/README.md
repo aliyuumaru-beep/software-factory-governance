@@ -6,10 +6,10 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: SRC-002
-oais:date: 2026-12-02
+oais:date: 2026-12-12
 -->
 
-**Status:** PHASE 3 COMPLETE — 204 RST files (Community), 16 domains + sub-pages; DEC-024; feat/oais-phase-3
+**Status:** PHASE 4 COMPLETE — 208 RST files (204 Phase 3 + 4 user_interface sub-pages); 16 domains; DEC-025; feat/oais-phase-4
 **Odoo Version:** 17
 **Edition:** Community (Enterprise differences noted inline where applicable)
 **Source:** `https://github.com/odoo/documentation` branch `17.0`
