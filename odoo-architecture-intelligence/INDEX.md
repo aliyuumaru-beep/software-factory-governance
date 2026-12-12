@@ -9,9 +9,9 @@ oais:source: NONE
 oais:date: 2026-12-09
 -->
 
-**Status:** PHASE 3 COMPLETE — 204 RST + 11 source-code refs + OCA index (5/5, manifest descriptions) RETRIEVED (DEC-024; 8 Enterprise-only payroll files excluded)
+**Status:** PHASE 4 COMPLETE — 208 RST + 11 source-code refs + OCA index (5/5) RETRIEVED; 17 intelligence files AI_GENERATED (DEC-025; Domains 12/15 deferred to Phase 5)
 **Decision:** DEC-013
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 
 Read this file first. Identify the domain and version, then follow the path to the relevant file.
 
@@ -36,13 +36,14 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| ORM overview and query API | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
-| Model inheritance (classical, delegation, prototype) | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
-| Computed and related fields | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
-| Onchange and constraints | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
+| ORM overview and query API | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
+| Model inheritance (classical, delegation, prototype) | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
+| Computed and related fields | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
+| Onchange and constraints | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
 | Source-code reference | `source-code-refs/v17/community/framework/ORM_REFERENCES.md` | RETRIEVED | — | — |
 | Source-code reference (inheritance) | `source-code-refs/v17/community/framework/MODEL_INHERITANCE_REFERENCES.md` | RETRIEVED | — | — |
 | Source-code reference (module loading) | `source-code-refs/v17/community/framework/MODULE_LOADING_REFERENCES.md` | RETRIEVED | — | — |
+| Module system overview | `intelligence/v17/architecture/MODULE_SYSTEM.md` | AI_GENERATED | — | — |
 | Official documentation (ORM) | `official-docs/v17/architecture/orm.rst` | RETRIEVED | — | — |
 | Official documentation (module structure) | `official-docs/v17/architecture/module.rst` | RETRIEVED | — | — |
 | Official documentation (mixins) | `official-docs/v17/architecture/mixins.rst` | RETRIEVED | — | — |
@@ -52,20 +53,20 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Access rights model (groups, ACL) | `security/ACCESS_RIGHTS_MODEL.md` | REGISTERED | — | — |
-| Record rules | `security/RECORD_RULES.md` | REGISTERED | — | — |
-| Portal and API security | `security/PORTAL_AND_API_SECURITY.md` | REGISTERED | — | — |
+| Access rights model (groups, ACL) | `intelligence/v17/architecture/SECURITY_MODEL.md` | AI_GENERATED | — | — |
+| Record rules | `intelligence/v17/architecture/SECURITY_MODEL.md` | AI_GENERATED | — | — |
+| Portal and API security | `intelligence/v17/architecture/SECURITY_MODEL.md` | AI_GENERATED | — | — |
 | Security enforcement in source | `source-code-refs/v17/community/framework/SECURITY_ENFORCEMENT_REFERENCES.md` | RETRIEVED | — | — |
-| Security checklist | `security/SECURITY_CHECKLIST.md` | REGISTERED | — | — |
+| Security checklist | `intelligence/v17/architecture/SECURITY_MODEL.md` | AI_GENERATED | — | — |
 | Official documentation | `official-docs/v17/architecture/security.rst` | RETRIEVED | — | — |
 
 ## Domain 3 — Views and Web Client
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| View types and structure | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
-| QWeb templates | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
-| OWL components (v17+) | `intelligence/v17/architecture/VIEWS_AND_UI.md` | REGISTERED | — | — |
+| View types and structure | `intelligence/v17/architecture/VIEWS_AND_UI.md` | AI_GENERATED | — | — |
+| QWeb templates | `intelligence/v17/architecture/VIEWS_AND_UI.md` | AI_GENERATED | — | — |
+| OWL components (v17+) | `intelligence/v17/architecture/VIEWS_AND_UI.md` | AI_GENERATED | — | — |
 | Web client source reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation (views toctree index) | `official-docs/v17/architecture/views.rst` | RETRIEVED (toctree-only) | — | — |
 | Official documentation — view records | `official-docs/v17/architecture/user_interface/view_records.rst` | RETRIEVED | — | — |
@@ -79,8 +80,8 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| HTTP controllers and routes | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | REGISTERED | — | — |
-| JSON-RPC and REST patterns | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | REGISTERED | — | — |
+| HTTP controllers and routes | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | AI_GENERATED | — | — |
+| JSON-RPC and REST patterns | `intelligence/v17/architecture/CONTROLLERS_AND_HTTP.md` | AI_GENERATED | — | — |
 | Source-code reference | `source-code-refs/v17/community/business-logic/WEB_CLIENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation | `official-docs/v17/architecture/http.rst` | RETRIEVED | — | — |
 
@@ -88,9 +89,9 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Automated actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
-| Scheduled actions (cron) | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
-| Server actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | REGISTERED | — | — |
+| Automated actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | AI_GENERATED | — | — |
+| Scheduled actions (cron) | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | AI_GENERATED | — | — |
+| Server actions | `intelligence/v17/architecture/WORKFLOW_AND_AUTOMATION.md` | AI_GENERATED | — | — |
 | Source-code reference | `source-code-refs/v17/community/business-logic/AUTOMATION_SCHEDULED_JOBS_REFERENCES.md` | RETRIEVED | — | — |
 | Official documentation (actions/server actions) | `official-docs/v17/architecture/actions.rst` | RETRIEVED | — | — |
 | Official documentation (data/XML records) | `official-docs/v17/architecture/data.rst` | RETRIEVED | — | — |
@@ -100,11 +101,11 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Chart of accounts and journal entries | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
-| Tax engine | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
-| Reconciliation | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
-| Multi-currency | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
-| Community vs Enterprise differences | `intelligence/v17/functional/ACCOUNTING.md` | REGISTERED | — | — |
+| Chart of accounts and journal entries | `intelligence/v17/functional/ACCOUNTING.md` | AI_GENERATED | — | — |
+| Tax engine | `intelligence/v17/functional/ACCOUNTING.md` | AI_GENERATED | — | — |
+| Reconciliation | `intelligence/v17/functional/ACCOUNTING.md` | AI_GENERATED | — | — |
+| Multi-currency | `intelligence/v17/functional/ACCOUNTING.md` | AI_GENERATED | — | — |
+| Community vs Enterprise differences | `intelligence/v17/functional/ACCOUNTING.md` | AI_GENERATED | — | — |
 | Accounting engine source reference | `source-code-refs/v17/community/business-logic/ACCOUNTING_ENGINE_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Accounting setup / chart of accounts | `official-docs/v17/functional/accounting/get_started.rst` | RETRIEVED | — | — |
 | Official docs — Customer invoices and credit notes | `official-docs/v17/functional/accounting/customer_invoices.rst` | RETRIEVED | — | — |
@@ -118,10 +119,10 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Stock movements and quants | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
-| Valuation methods (FIFO, AVCO, standard) | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
-| Lot and serial number tracking | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
-| Multi-warehouse and routes | `intelligence/v17/functional/INVENTORY.md` | REGISTERED | — | — |
+| Stock movements and quants | `intelligence/v17/functional/INVENTORY.md` | AI_GENERATED | — | — |
+| Valuation methods (FIFO, AVCO, standard) | `intelligence/v17/functional/INVENTORY.md` | AI_GENERATED | — | — |
+| Lot and serial number tracking | `intelligence/v17/functional/INVENTORY.md` | AI_GENERATED | — | — |
+| Multi-warehouse and routes | `intelligence/v17/functional/INVENTORY.md` | AI_GENERATED | — | — |
 | Stock source reference | `source-code-refs/v17/community/business-logic/STOCK_MOVEMENTS_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Product management overview (toctree) | `official-docs/v17/functional/inventory/product_management.rst` | RETRIEVED | — | — |
 | Official docs — Product configuration | `official-docs/v17/functional/inventory/product_management/configure.rst` | RETRIEVED | — | — |
@@ -147,9 +148,9 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Bill of materials and routing | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
-| Work orders and workcenter | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
-| By-products and scrap | `intelligence/v17/functional/MANUFACTURING.md` | REGISTERED | — | — |
+| Bill of materials and routing | `intelligence/v17/functional/MANUFACTURING.md` | AI_GENERATED | — | — |
+| Work orders and workcenter | `intelligence/v17/functional/MANUFACTURING.md` | AI_GENERATED | — | — |
+| By-products and scrap | `intelligence/v17/functional/MANUFACTURING.md` | AI_GENERATED | — | — |
 | Manufacturing engine source reference | `source-code-refs/v17/community/business-logic/MANUFACTURING_ENGINE_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Manufacturing basic setup overview (toctree) | `official-docs/v17/functional/manufacturing/basic_setup.rst` | RETRIEVED | — | — |
 | Official docs — Bill of Materials configuration | `official-docs/v17/functional/manufacturing/basic_setup/bill_configuration.rst` | RETRIEVED | — | — |
@@ -187,9 +188,9 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Purchase orders and approval | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
-| Replenishment rules (make-to-order, reorder) | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
-| Vendor management | `intelligence/v17/functional/PROCUREMENT.md` | REGISTERED | — | — |
+| Purchase orders and approval | `intelligence/v17/functional/PROCUREMENT.md` | AI_GENERATED | — | — |
+| Replenishment rules (make-to-order, reorder) | `intelligence/v17/functional/PROCUREMENT.md` | AI_GENERATED | — | — |
+| Vendor management | `intelligence/v17/functional/PROCUREMENT.md` | AI_GENERATED | — | — |
 | Procurement source reference | `source-code-refs/v17/community/business-logic/PROCUREMENT_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Manage deals overview (toctree) | `official-docs/v17/functional/procurement/manage_deals.rst` | RETRIEVED | — | — |
 | Official docs — Request for quotation and purchase orders | `official-docs/v17/functional/procurement/manage_deals/rfq.rst` | RETRIEVED | — | — |
@@ -211,9 +212,9 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Sales order lifecycle | `intelligence/v17/functional/SALES.md` | REGISTERED | — | — |
-| Pricelist and discount | `intelligence/v17/functional/SALES.md` | REGISTERED | — | — |
-| Sales–purchase–inventory integration | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
+| Sales order lifecycle | `intelligence/v17/functional/SALES.md` | AI_GENERATED | — | — |
+| Pricelist and discount | `intelligence/v17/functional/SALES.md` | AI_GENERATED | — | — |
+| Sales–purchase–inventory integration | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | AI_GENERATED | — | — |
 | Sales and purchase source reference | `source-code-refs/v17/community/business-logic/SALES_PURCHASE_REFERENCES.md` | RETRIEVED | — | — |
 | Official docs — Quotation management overview (toctree) | `official-docs/v17/functional/sales/send_quotations.rst` | RETRIEVED | — | — |
 | Official docs — Create quotations and sales orders | `official-docs/v17/functional/sales/send_quotations/create_quotations.rst` | RETRIEVED | — | — |
@@ -257,9 +258,10 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Portal access and visibility | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
-| Website builder | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
-| eCommerce (Enterprise) | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | REGISTERED | — | — |
+| Portal access and visibility | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | AI_GENERATED | — | — |
+| Website builder | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | AI_GENERATED | — | — |
+| eCommerce (Enterprise) | `intelligence/v17/architecture/WEBSITE_AND_PORTAL.md` | AI_GENERATED | — | — |
+| Website functional summary (pages, builder, SEO, multi-website, portal) | `intelligence/v17/functional/WEBSITE.md` | AI_GENERATED | — | — |
 | Official docs — Website page management | `official-docs/v17/functional/website/pages.rst` | RETRIEVED | — | — |
 | Official docs — Website mail groups | `official-docs/v17/functional/website/mail_groups.rst` | RETRIEVED | — | — |
 | Official docs — Web design overview (toctree) | `official-docs/v17/functional/website/web_design.rst` | RETRIEVED | — | — |
@@ -285,21 +287,24 @@ The Status column shows whether content has been acquired:
 | Unit testing framework | `testing-and-qa/UNIT_TESTING.md` | REGISTERED | — | — |
 | Tour testing | `testing-and-qa/TOUR_TESTING.md` | REGISTERED | — | — |
 | Performance testing | `testing-and-qa/PERFORMANCE_TESTING.md` | REGISTERED | — | — |
+| **Testing overview (AI_GENERATED)** | `intelligence/v17/architecture/TESTING.md` | AI_GENERATED | — | — |
 | Official documentation | `official-docs/v17/testing/testing.rst` | RETRIEVED | — | — |
 
 ## Domain 13 — Performance
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| ORM performance patterns | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
-| Caching and prefetch | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
-| Database indexing guidance | `intelligence/v17/architecture/ORM_AND_MODELS.md` | REGISTERED | — | — |
+| ORM performance patterns | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
+| Caching and prefetch | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
+| Database indexing guidance | `intelligence/v17/architecture/ORM_AND_MODELS.md` | AI_GENERATED | — | — |
+| **Performance profiling overview (AI_GENERATED)** | `intelligence/v17/architecture/PERFORMANCE.md` | AI_GENERATED | — | — |
 | Official documentation | `official-docs/v17/performance/performance.rst` | RETRIEVED | — | — |
 
 ## Domain 14 — Deployment
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
+| Deployment intelligence summary (on-premise, Odoo.sh, upgrade process) | `intelligence/v17/deployment/DEPLOYMENT.md` | AI_GENERATED | — | — |
 | Official documentation (on-premise) | `official-docs/v17/deployment/on_premise.rst` | RETRIEVED | — | — |
 | Official documentation (hosting) | `official-docs/v17/deployment/hosting.rst` | RETRIEVED | — | — |
 | Official documentation (Odoo.sh) | `official-docs/v17/deployment/odoo_sh.rst` | RETRIEVED | — | — |
@@ -310,6 +315,7 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
+| **Upgrades overview (AI_GENERATED)** | `intelligence/v17/architecture/UPGRADES.md` | AI_GENERATED | — | — |
 | Official documentation (upgrade guide) | `official-docs/v17/upgrades/upgrade.rst` | RETRIEVED | — | — |
 | v17 → v18 migration | `odoo/cross-version/VERSION_COMPATIBILITY_MATRIX.md` | REGISTERED | — | — |
 | Deprecated APIs and features | `odoo/cross-version/DEPRECATION_TRACKER.md` | REGISTERED | — | — |
@@ -319,6 +325,7 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
+| HR intelligence summary (employees, attendance, time off, recruitment, appraisals, fleet) | `intelligence/v17/functional/HR.md` | AI_GENERATED | — | — |
 | Employees (index) | `official-docs/v17/functional/hr/employees.rst` | RETRIEVED | — | — |
 | Employees — new employee | `official-docs/v17/functional/hr/employees/new_employee.rst` | RETRIEVED | — | — |
 | Employees — departments | `official-docs/v17/functional/hr/employees/departments.rst` | RETRIEVED | — | — |
@@ -368,6 +375,7 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
+| Project intelligence summary (Kanban, tasks, stages, timesheets) | `intelligence/v17/functional/PROJECT.md` | AI_GENERATED | — | — |
 | Project (index) | `official-docs/v17/functional/project/project.rst` | RETRIEVED | — | — |
 | Project management | `official-docs/v17/functional/project/project_management.rst` | RETRIEVED | — | — |
 | Project dashboard | `official-docs/v17/functional/project/project_dashboard.rst` | RETRIEVED | — | — |
@@ -383,9 +391,9 @@ The Status column shows whether content has been acquired:
 
 | Sub-topic | File | Odoo v17 | Odoo v18 | Odoo v19 |
 |-----------|------|----------|----------|----------|
-| Sales–inventory–manufacturing flow | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
-| Accounting integration points | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
-| Intercompany transactions | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | REGISTERED | — | — |
+| Sales–inventory–manufacturing flow | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | AI_GENERATED | — | — |
+| Accounting integration points | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | AI_GENERATED | — | — |
+| Intercompany transactions | `intelligence/v17/functional/CROSS_MODULE_INTEGRATION.md` | AI_GENERATED | — | — |
 
 ---
 
