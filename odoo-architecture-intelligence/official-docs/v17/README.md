@@ -20,7 +20,11 @@ oais:date: 2026-12-02
 | Domain | Upstream path | Local path | Status |
 |--------|--------------|------------|--------|
 | ORM and models | `content/developer/reference/backend/orm.rst` | `architecture/orm.rst` | RETRIEVED |
-| Views | `content/developer/reference/backend/views.rst` | `architecture/views.rst` | RETRIEVED (toctree-only index; sub-pages in `architecture/frontend.rst`, `architecture/user_interface.rst`) |
+| Views | `content/developer/reference/backend/views.rst` | `architecture/views.rst` | RETRIEVED (toctree-only index; view architectures consolidated in user_interface/ — see SA-001) |
+| View records | `content/developer/reference/user_interface/view_records.rst` | `architecture/user_interface/view_records.rst` | RETRIEVED — SRC-021 (Phase 4, 2026-12-12) |
+| View architectures | `content/developer/reference/user_interface/view_architectures.rst` | `architecture/user_interface/view_architectures.rst` | RETRIEVED — SRC-021 (Phase 4, 2026-12-12; 3,717 lines; covers list/form/kanban/search/qweb/graph/pivot/cohort/gantt/activity/map) |
+| SCSS inheritance | `content/developer/reference/user_interface/scss_inheritance.rst` | `architecture/user_interface/scss_inheritance.rst` | RETRIEVED — SRC-021 (Phase 4, 2026-12-12) |
+| Icons | `content/developer/reference/user_interface/icons.rst` | `architecture/user_interface/icons.rst` | RETRIEVED — SRC-021 (Phase 4, 2026-12-12) |
 | Controllers | `content/developer/reference/backend/http.rst` | `architecture/http.rst` | RETRIEVED |
 | Security | `content/developer/reference/backend/security.rst` | `architecture/security.rst` | RETRIEVED |
 | Accounting | `content/applications/finance/accounting/` | `functional/accounting/` | RETRIEVED (7 RST files) |

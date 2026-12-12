@@ -6,11 +6,11 @@ oais:edition: Community
 oais:domain: ALL
 oais:status: RETRIEVED
 oais:source: SRC-002
-oais:date: 2026-12-09
+oais:date: 2026-12-12
 -->
 
-**Status:** Phase 3 acquisition COMPLETE — all Phase 2 deferred items retrieved; Enterprise-only exclusion applied post-review (2026-12-09).
-**Last updated:** 2026-12-09
+**Status:** Phase 4 cleanup items CLOSED — 2026-12-12. Phase 3 acquisition COMPLETE; Enterprise-only exclusion applied post-review (2026-12-09); views sub-pages resolved to user_interface/ (SRC-021).
+**Last updated:** 2026-12-12
 **Decision:** DEC-023 (Phase 2 deferrals), DEC-024 (Phase 3 resolution)
 
 ---
