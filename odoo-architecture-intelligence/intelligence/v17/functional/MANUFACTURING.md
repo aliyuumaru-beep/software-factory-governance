@@ -4,6 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-009,SRC-016
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 oais:date: 2026-12-12
 -->
 
@@ -124,6 +126,10 @@ OCA `manufacture 17.0` adds 15 modules including: `mrp_workcenter_capacity`, `mr
 - For multi-level BoMs: Odoo handles recursive explosion automatically on MO confirmation.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `mrp` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

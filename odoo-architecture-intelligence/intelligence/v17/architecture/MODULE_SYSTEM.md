@@ -5,6 +5,8 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002
 oais:date: 2026-12-12
+oais:lab_verified: true
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Module System
@@ -71,6 +73,16 @@ OCA modules follow the `{odoo_version}.{major}.{minor}.{patch}.{fix}` pattern (e
 - Keep `data` list in load order: `security/ir.model.access.csv` before view XMLs.
 
 ---
+
+## Lab Evidence
+
+LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+
+- **LAB-MOD-001**: `base` manifest confirmed to contain required keys `name`, `version`, `depends`; full key list includes `application`, `assets`, `author`, `description`, `summary`, and many more
+- **LAB-013**: Required keys `name`, `version`, `depends` all present — OK
+- **LAB-015**: Fresh Odoo 17 base install (with `base_automation` and dependencies) = 25 installed modules
+
+See `verified-findings/lab-verified/LAB-MOD-001.md`.
 
 ## Sources
 

@@ -9,9 +9,9 @@ oais:source: NONE
 oais:date: 2026-12-12
 -->
 
-**Status:** PHASE 4 COMPLETE — 208 RST + 11 source-code refs + OCA index (5/5) RETRIEVED; 20 intelligence files AI_GENERATED (DEC-025 SA-002; Domains 12/13/15 populated)
-**Decision:** DEC-013
-**Last updated:** 2026-12-12
+**Status:** PHASE 5 COMPLETE — 208 RST + 11 source-code refs + OCA index (5/5) RETRIEVED; 20 intelligence files AI_GENERATED (DEC-025); 5 lab-verified findings (DEC-026, 2026-12-13): ORM, Security, Actions, HTTP, ModuleSystem; SRC-001/SRC-002 LAB_VERIFIED
+**Decision:** DEC-013 / DEC-026
+**Last updated:** 2026-12-13
 
 Read this file first. Identify the domain and version, then follow the path to the relevant file.
 
@@ -419,6 +419,20 @@ The Status column shows whether content has been acquired:
 | Inventory | `solution-assessment/by-domain/inventory/README.md` | REGISTERED |
 | Manufacturing | `solution-assessment/by-domain/manufacturing/README.md` | REGISTERED |
 | HR | `solution-assessment/by-domain/hr/README.md` | REGISTERED |
+
+---
+
+## Lab-Verified Findings (Phase 5, DEC-026)
+
+Reproduced in isolated Odoo 17.0 Community instance (`oais_lab`, 2026-12-13). These are the highest-confidence entries in the OAIS.
+
+| Finding | Domain | File | Status |
+|---------|--------|------|--------|
+| LAB-ORM-001 — Computed fields (@api.depends, store=True) | ORM | `verified-findings/lab-verified/LAB-ORM-001.md` | LAB_VERIFIED |
+| LAB-SEC-001 — ir.rule + ir.model.access security stacking | Security | `verified-findings/lab-verified/LAB-SEC-001.md` | LAB_VERIFIED |
+| LAB-ACT-001 — ir.actions.server states + base.automation triggers | Workflow | `verified-findings/lab-verified/LAB-ACT-001.md` | LAB_VERIFIED |
+| LAB-HTTP-001 — @http.route + Controller + request LocalProxy | HTTP | `verified-findings/lab-verified/LAB-HTTP-001.md` | LAB_VERIFIED |
+| LAB-MOD-001 — Module manifest required keys + fresh install count | Modules | `verified-findings/lab-verified/LAB-MOD-001.md` | LAB_VERIFIED |
 
 ---
 

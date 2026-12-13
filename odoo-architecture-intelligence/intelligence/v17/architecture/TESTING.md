@@ -5,6 +5,8 @@ oais:domain: Testing
 oais:status: AI_GENERATED
 oais:source: SRC-002
 oais:date: 2026-12-12
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Testing
@@ -62,6 +64,10 @@ Tours are JavaScript sequences that simulate user actions (clicks, form fills, n
 - Tour tests are required for any custom Odoo workflow presented to end users (role-based access, approval flows).
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — test framework classes exist in source but running test suites requires a fully-configured addon module. LAB-ORM-001 indirectly confirms the ORM foundation that tests rely on. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

@@ -5,6 +5,8 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-003
 oais:date: 2026-12-12
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Website and Portal (Web Framework)
@@ -100,6 +102,10 @@ The `website` module adds:
 - Portal pages should use `auth='user'` and validate `record.partner_id == request.env.user.partner_id` before exposing data.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `website` module installation and a live web server context. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

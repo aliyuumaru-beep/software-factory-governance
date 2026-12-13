@@ -9,9 +9,9 @@ oais:source: NONE
 oais:date: 2026-12-12
 -->
 
-**Status:** ACTIVE — 21 sources registered (SRC-001 through SRC-021); RST acquisition COMPLETE (208 files, Community edition); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied); SOURCE_VERIFIED: SRC-002, SRC-013, SRC-019, SRC-020 (DEC-025 SA-003, 2026-12-12).
-**Decision:** DEC-013
-**Last updated:** 2026-12-12
+**Status:** ACTIVE — 21 sources registered (SRC-001 through SRC-021); RST acquisition COMPLETE (208 files, Community edition); source-code refs COMPLETE; OCA index COMPLETE (5/5, manifest-sourced descriptions applied); SOURCE_VERIFIED: SRC-002, SRC-013, SRC-019, SRC-020 (DEC-025 SA-003, 2026-12-12); LAB_VERIFIED: SRC-001, SRC-002 (DEC-026, 2026-12-13).
+**Decision:** DEC-013 / DEC-026
+**Last updated:** 2026-12-13
 
 This register is the single authoritative record of every source used or identified within the OAIS. Every document in this knowledge base that cites a source must reference an entry here by its SRC-xxx identifier.
 
@@ -90,8 +90,8 @@ per-row URL and Licence as the schema requires.
 
 | SRC-ID | Title | Publisher | Odoo Version | Edition | Topic | Doc Type | Date Accessed | Status | OAIS File |
 |--------|-------|-----------|--------------|---------|-------|----------|---------------|--------|-----------|
-| SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py, http.py) and `addons` (account, stock, mrp, sale, purchase, base_automation, base) | Odoo S.A. | 17 | Community | ORM / Framework / All domains | `SOURCE_CODE` | 2026-12-04 | `RETRIEVED` | `source-code-refs/v17/community/` (all 11 reference files) |
-| SRC-002 | Odoo 17.0 Official Documentation — developer/reference/backend (orm, http, security, testing, performance, actions, module, mixins, reports, data) | Odoo S.A. | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-02 | `SOURCE_VERIFIED` — `orm.rst:239–258` (`@api.depends` computed field declaration pattern verified in `ORM_AND_MODELS.md`); `security.rst:84–91` (record rules default-allow behaviour verified in `SECURITY_MODEL.md`) | `official-docs/v17/architecture/` |
+| SRC-001 | Odoo 17.0 Source Code — `odoo` package (models.py, api.py, fields.py, http.py) and `addons` (account, stock, mrp, sale, purchase, base_automation, base) | Odoo S.A. | 17 | Community | ORM / Framework / All domains | `SOURCE_CODE` | 2026-12-04 | `LAB_VERIFIED` — LAB-ORM-001 (computed fields, 2026-12-13); LAB-SEC-001 (security, 2026-12-13); LAB-ACT-001 (automation, 2026-12-13); LAB-HTTP-001 (controllers, 2026-12-13); LAB-MOD-001 (module system, 2026-12-13); oais_lab 2026-12-13 | `source-code-refs/v17/community/` (all 11 reference files) |
+| SRC-002 | Odoo 17.0 Official Documentation — developer/reference/backend (orm, http, security, testing, performance, actions, module, mixins, reports, data) | Odoo S.A. | 17 | Community | Architecture | `OFFICIAL_DOCS` | 2026-12-02 | `LAB_VERIFIED` — `orm.rst:239–258` (SOURCE_VERIFIED); lab confirmed LAB-ORM-001 2026-12-13; `security.rst:84–91` (SOURCE_VERIFIED); lab confirmed LAB-SEC-001 2026-12-13; `actions.rst` LAB-ACT-001; `http.rst` LAB-HTTP-001; `module.rst` LAB-MOD-001; oais_lab 2026-12-13 | `official-docs/v17/architecture/` |
 | SRC-003 | Odoo 17.0 Official Documentation — developer/reference (frontend, user_interface, backend, upgrades) | Odoo S.A. | 17 | Community | Views / Upgrades | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/architecture/frontend.rst`, `official-docs/v17/upgrades/upgrade.rst` |
 | SRC-004 | Odoo 17.0 Official Documentation — applications/finance/accounting (bank, customer_invoices, get_started, payments, reporting, taxes, vendor_bills) | Odoo S.A. | 17 | Community | Accounting | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/functional/accounting/` |
 | SRC-005 | Odoo 17.0 Official Documentation — developer/reference/backend/testing.rst | Odoo S.A. | 17 | Community | Testing | `OFFICIAL_DOCS` | 2026-12-02 | `RETRIEVED` | `official-docs/v17/testing/testing.rst` |

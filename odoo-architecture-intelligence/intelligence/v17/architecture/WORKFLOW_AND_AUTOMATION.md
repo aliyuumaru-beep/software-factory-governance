@@ -5,6 +5,8 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002
 oais:date: 2026-12-12
+oais:lab_verified: true
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Workflow and Automation (Actions)
@@ -156,6 +158,15 @@ The `base_automation` module (included in Odoo Community) provides **Automated A
 - Use `base_automation` for record-triggered workflows instead of `@api.constrains` / override of `write` where possible — they're configurable without code deployment.
 
 ---
+
+## Lab Evidence
+
+LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+
+- **LAB-ACT-001**: `ir.actions.server` state selection confirmed: `[object_write, object_create, code, webhook, multi]`
+- **LAB-012**: `base.automation` trigger types confirmed — 18 triggers including `on_create`, `on_write`, `on_time`, `on_webhook`, `on_message_received`, `on_message_sent`
+
+See `verified-findings/lab-verified/LAB-ACT-001.md`.
 
 ## Sources
 

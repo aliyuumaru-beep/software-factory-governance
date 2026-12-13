@@ -4,6 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-020,SRC-018
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 oais:date: 2026-12-12
 -->
 
@@ -123,6 +125,10 @@ OCA `project 17.0` adds 40 modules including: `project_stage_closed`, `project_t
 - Recurring tasks work well for scheduled governance reviews (weekly `gov status` checks, monthly OAIS maintenance).
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `project` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

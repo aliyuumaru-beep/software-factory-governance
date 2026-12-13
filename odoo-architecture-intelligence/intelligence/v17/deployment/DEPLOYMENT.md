@@ -5,6 +5,8 @@ oais:domain: Deployment
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-013,SRC-012
 oais:date: 2026-12-12
+oais:lab_verified: true
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Deployment
@@ -151,6 +153,15 @@ See `official-docs/v17/upgrades/upgrade.rst` (SRC-007) for the full upgrade refe
 - For Odoo.sh projects: treat staging builds as drill copies; never promote to production without governance gate passing.
 
 ---
+
+## Lab Evidence
+
+LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+
+- **LAB-MOD-001 / LAB-015**: Fresh Odoo 17 Community base install initialises 25 modules; confirms the standard module loading and dependency resolution pipeline works as documented
+- **LAB-013**: Module manifest `name`, `version`, `depends` keys all present — confirms manifest-driven module dependency resolution
+
+See `verified-findings/lab-verified/LAB-MOD-001.md`.
 
 ## Sources
 

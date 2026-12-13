@@ -4,6 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-011
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 oais:date: 2026-12-12
 -->
 
@@ -143,6 +145,10 @@ Templates (`sale.order.template`) pre-populate quotation lines with standard pro
 - Lock Confirmed Sales to prevent accidental post-confirmation edits.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `sale` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

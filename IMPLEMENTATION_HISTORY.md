@@ -8,6 +8,29 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-017
+
+**Date:** 2026-12-13
+**Type:** `KNOWLEDGE_BASE`
+**Status:** PHASE_COMPLETE — lab verification complete (5 findings); SRC-001/SRC-002 LAB_VERIFIED; 20 intelligence files updated
+
+**Work item:** DEC-026
+**Branch:** feat/oais-phase-5
+**Version:** 2.5.0
+
+**Summary:**
+OAIS Phase 5 lab verification complete. An isolated Odoo 17 Community instance (`oais_lab`, port 8073, throwaway DB) was used to reproduce 15 technical claims across 5 architecture domains.
+
+**Deliverables:**
+- `lab/SETUP.md` — isolated lab instance documentation
+- 5 verified findings in `verified-findings/lab-verified/`: LAB-ORM-001, LAB-SEC-001, LAB-ACT-001, LAB-HTTP-001, LAB-MOD-001
+- 20 intelligence files updated with `oais:lab_verified` frontmatter and `## Lab Evidence` sections
+- SRC-001 and SRC-002 promoted from RETRIEVED/SOURCE_VERIFIED to LAB_VERIFIED in SOURCE_REGISTER
+
+**Governance docs updated:** CHANGELOG v2.5.0, DECISION_LOG DEC-026 COMPLETE, MODULE_REGISTRY REG-001, ACQUISITION_PLAN, ROADMAP.
+
+---
+
 ## IMP-016
 
 **Date:** 2026-12-12

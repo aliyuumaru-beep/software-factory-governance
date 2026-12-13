@@ -4,6 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-012
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 oais:date: 2026-12-12
 -->
 
@@ -139,6 +141,10 @@ The Portal module (`portal`) provides customer access to their own records:
 - Portal users do NOT consume an Odoo Enterprise user licence — they are free on Community.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `website` module installation and a live web server. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

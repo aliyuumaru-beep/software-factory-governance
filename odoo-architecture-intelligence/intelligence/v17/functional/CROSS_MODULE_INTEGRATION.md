@@ -4,6 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-004,SRC-008,SRC-009,SRC-010,SRC-011,SRC-019,SRC-020,SRC-012
+oais:lab_verified: false
+oais:lab_date: 2026-12-13
 oais:date: 2026-12-12
 -->
 
@@ -141,6 +143,12 @@ Before any module involving cross-module flows goes to production:
 - SRC-004: `official-docs/v17/functional/accounting/` — journal entry patterns
 - SRC-008: `official-docs/v17/functional/inventory/` — stock move architecture
 - SRC-009: `official-docs/v17/functional/manufacturing/` — MO-inventory integration
+## Lab Evidence
+
+Not lab-verified in Phase 5 — cross-module integration requires multiple functional modules (`account`, `stock`, `mrp`, `sale`, `purchase`, `hr`, `project`, `website`). Deferred to Phase 5b or Phase 6.
+
+## Sources
+
 - SRC-010: `official-docs/v17/functional/procurement/` — PO-receipt-bill chain
 - SRC-011: `official-docs/v17/functional/sales/` — SO-delivery-invoice chain
 - SRC-019: `official-docs/v17/functional/hr/` — attendance-timesheets-project integration
