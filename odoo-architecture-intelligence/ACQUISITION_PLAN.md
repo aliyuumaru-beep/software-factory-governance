@@ -172,7 +172,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | Website and portal | 17 | 17 | 0 | 0 |
 | Testing | 1 | 1 | 0 | 0 |
 | Performance | 1 | 1 | 0 | 0 |
-| Deployment | 12 | 12 | 0 | 1 |
+| Deployment | 12 | 12 | 0 | 0 ² |
 | Upgrades | 1 | 1 | 0 | 0 |
 | HR | 42 ¹ | 42 | 0 | 0 |
 | Project management | 9 | 9 | 0 | 0 |
@@ -181,6 +181,7 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | **Total** | **208** | **208** | **2** | **5** |
 
 ¹ HR: 50 files identified upstream; 8 Enterprise-only `hr_payroll` files excluded from Community collection (see DOWNLOAD_FAILURES.md §"Enterprise-only content"); 42 Community files retrieved.
+² Deployment: LAB-MOD-001 covers the Module System domain (25 modules in a fresh `base` install). The finding incidentally confirms that `--stop-after-init -i base` runs cleanly, but it verifies no deployment-pipeline claim (odoo.sh, Docker, on-premise multi-instance). Lab-verified count for Deployment is 0; Module System is 1.
 
 ---
 

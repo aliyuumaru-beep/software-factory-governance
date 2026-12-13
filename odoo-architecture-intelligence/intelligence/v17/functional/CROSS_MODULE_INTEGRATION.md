@@ -137,18 +137,16 @@ Before any module involving cross-module flows goes to production:
 
 ---
 
-## Sources
-
-- SRC-002: `official-docs/v17/architecture/` — ORM, security, actions (framework mechanics)
-- SRC-004: `official-docs/v17/functional/accounting/` — journal entry patterns
-- SRC-008: `official-docs/v17/functional/inventory/` — stock move architecture
-- SRC-009: `official-docs/v17/functional/manufacturing/` — MO-inventory integration
 ## Lab Evidence
 
 Not lab-verified in Phase 5 — cross-module integration requires multiple functional modules (`account`, `stock`, `mrp`, `sale`, `purchase`, `hr`, `project`, `website`). Deferred to Phase 5b or Phase 6.
 
 ## Sources
 
+- SRC-002: `official-docs/v17/architecture/` — ORM, security, actions (framework mechanics)
+- SRC-004: `official-docs/v17/functional/accounting/` — journal entry patterns
+- SRC-008: `official-docs/v17/functional/inventory/` — stock move architecture
+- SRC-009: `official-docs/v17/functional/manufacturing/` — MO-inventory integration
 - SRC-010: `official-docs/v17/functional/procurement/` — PO-receipt-bill chain
 - SRC-011: `official-docs/v17/functional/sales/` — SO-delivery-invoice chain
 - SRC-019: `official-docs/v17/functional/hr/` — attendance-timesheets-project integration

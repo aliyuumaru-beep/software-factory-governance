@@ -67,6 +67,28 @@ Completed: 2026-12-13.
 
 ---
 
+## Evidence Capture Protocol
+
+**Applies from Phase 5b onwards. Phase 5 findings are grandfathered.**
+
+Each lab session that produces a `LAB_VERIFIED` finding must:
+
+1. **Capture a session log** — tee the shell heredoc output to a named log file:
+   ```bash
+   python /path/to/odoo-bin shell -d oais_lab ... --no-http 2>&1 <<'PYEOF' | tee /tmp/oais_lab_$(date +%Y%m%d_%H%M%S).log
+   # ... verification code ...
+   PYEOF
+   ```
+2. **Record provenance in the finding file** — each `verified-findings/lab-verified/LAB-*.md` must include in its `## Lab Details` section:
+   - `Log file:` — the filename of the tee log
+   - `SHA-256:` — the SHA-256 checksum of that log file (`shasum -a 256 <logfile>`)
+   - `SETUP.md commit:` — the git commit of this SETUP.md at the time the session ran (`git rev-parse HEAD:odoo-architecture-intelligence/lab/SETUP.md`)
+3. **Commit the log** only if it contains no personal data or credentials. If the log is too large or contains sensitive paths, omit it and note `log: not committed — size/sensitivity` in the finding file.
+
+This protocol closes the provenance gap identified in G1 Review Round 1 (DEC-026, 2026-12-13).
+
+---
+
 ## Safety Rules
 
 - Do not import any file from a client project (FamOil, WamaCare, NADF, CBN, Ferma) into this database.

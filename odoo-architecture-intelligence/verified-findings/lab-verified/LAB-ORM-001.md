@@ -29,9 +29,9 @@ len(stored)   = 10
 ```
 
 `res.partner` has 29 fields declared with a `compute=` attribute; 10 of those have `store=True`.  
-`ValidationError` and `AccessError` are importable from `odoo.exceptions` (LAB-003, LAB-009 — OK).  
-`search()` returns a recordset of the model's own class (LAB-004: type=res.partner, len=2).  
-`browse(1)` returns the record with correct data (LAB-005: name='My Company').
+`ValidationError` and `AccessError` are importable from `odoo.exceptions`.  
+`search()` returns a recordset of the model's own class (type=`res.partner`, len=2 in oais_lab).  
+`browse(1)` returns the record with correct data (name='My Company' — the default company created on base install).
 
 ## Lab Details
 

@@ -28,7 +28,7 @@ len(rules)    = 2
 len(acls)     = 4
 global_field  = True
 check()       = present on ir.model.access
-AccessError   importable from odoo.exceptions: OK (LAB-009)
+AccessError   importable from odoo.exceptions: OK
 ```
 
 `ir.rule` has 2 rules scoped to `res.partner`; `ir.model.access` has 4 ACL entries for `res.partner`; the `global_` field confirms global-rule support; `check()` method is present on `ir.model.access`.

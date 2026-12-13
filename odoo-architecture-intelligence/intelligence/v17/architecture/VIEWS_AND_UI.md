@@ -180,8 +180,6 @@ The `user_interface/scss_inheritance.rst` (SRC-021) documents Odoo's asset bundl
 
 ---
 
-## Sources
-
 ## Lab Evidence
 
 Not lab-verified in Phase 5 — requires web UI rendering; view XML is loaded by the web client, not by `odoo-bin shell`. Deferred to Phase 5b or Phase 6.
