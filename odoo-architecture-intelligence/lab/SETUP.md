@@ -17,21 +17,23 @@
 | Addons path | `odoo/addons` only (no custom addons) |
 | Data dir | `/tmp/oais_lab_data` |
 | Client data | NONE — throwaway DB, do not import any client data |
-| venv | `/Users/aliyuumaru/OdooFolder/odoo17/odoo/venv/` |
-| odoo-bin | `/Users/aliyuumaru/OdooFolder/odoo17/odoo/odoo-bin` |
+| venv | `$ODOO17_ROOT/venv/` |
+| odoo-bin | `$ODOO17_ROOT/odoo-bin` |
+
+Set `ODOO17_ROOT` to the path of your Odoo 17 source checkout (the directory containing `odoo-bin`).
 
 ---
 
 ## Start Command
 
 ```bash
-source /Users/aliyuumaru/OdooFolder/odoo17/odoo/venv/bin/activate
-python /Users/aliyuumaru/OdooFolder/odoo17/odoo/odoo-bin \
+source $ODOO17_ROOT/venv/bin/activate
+python $ODOO17_ROOT/odoo-bin \
   -d oais_lab \
   --db_user=odoo \
   --port=8073 \
   --without-demo=all \
-  --addons-path=/Users/aliyuumaru/OdooFolder/odoo17/odoo/addons \
+  --addons-path=$ODOO17_ROOT/addons \
   --data-dir=/tmp/oais_lab_data
 ```
 
@@ -48,11 +50,11 @@ If you see a label like `LAB-003`, `LAB-007`, or `LAB-015` in an intelligence fi
 ## Shell (non-interactive verification)
 
 ```bash
-source /Users/aliyuumaru/OdooFolder/odoo17/odoo/venv/bin/activate
-python /Users/aliyuumaru/OdooFolder/odoo17/odoo/odoo-bin shell \
+source $ODOO17_ROOT/venv/bin/activate
+python $ODOO17_ROOT/odoo-bin shell \
   -d oais_lab \
   --db_user=odoo \
-  --addons-path=/Users/aliyuumaru/OdooFolder/odoo17/odoo/addons \
+  --addons-path=$ODOO17_ROOT/addons \
   --no-http
 ```
 
@@ -62,14 +64,14 @@ python /Users/aliyuumaru/OdooFolder/odoo17/odoo/odoo-bin shell \
 
 ```bash
 # One-time: install base module to bootstrap the ORM
-source /Users/aliyuumaru/OdooFolder/odoo17/odoo/venv/bin/activate
-python /Users/aliyuumaru/OdooFolder/odoo17/odoo/odoo-bin \
+source $ODOO17_ROOT/venv/bin/activate
+python $ODOO17_ROOT/odoo-bin \
   -d oais_lab \
   --db_user=odoo \
   --stop-after-init \
   -i base \
   --without-demo=all \
-  --addons-path=/Users/aliyuumaru/OdooFolder/odoo17/odoo/addons \
+  --addons-path=$ODOO17_ROOT/addons \
   --data-dir=/tmp/oais_lab_data
 ```
 

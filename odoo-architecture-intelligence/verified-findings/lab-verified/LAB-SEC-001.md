@@ -2,7 +2,7 @@
 oais:version: 17
 oais:edition: Community
 oais:status: LAB_VERIFIED
-oais:source: SRC-002,SRC-013
+oais:source: SRC-002
 oais:lab_instance: oais_lab
 oais:lab_date: 2026-12-13
 -->
@@ -44,4 +44,3 @@ AccessError   importable from odoo.exceptions: OK
 ## Sources
 
 - SRC-002 — `official-docs/v17/architecture/security.rst` lines 84–91 (odoo/documentation@fbf3e3a6)
-- SRC-013 — `official-docs/v17/deployment/` — deployment-level security context

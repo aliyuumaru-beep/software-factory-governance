@@ -14,26 +14,35 @@ oais:lab_date: 2026-12-13
 
 ## Claim
 
-HTTP routing in Odoo 17 uses the `@http.route` decorator on methods of `Controller` subclasses. The `request` object is a `werkzeug.local.LocalProxy` that is only available within an active HTTP request context; accessing it outside a request raises `RuntimeError`.
+HTTP routing in Odoo 17 uses the `@http.route` decorator (a plain Python function) on methods of `Controller` subclasses. The `request` object is a `werkzeug.local.LocalProxy` that is only valid within an active HTTP request context.
+
+**Scope:** This finding verifies the _structural presence_ of the routing mechanism (`http.route` callable, `Controller` class defined, `request` is a LocalProxy). It does not test live HTTP request dispatch (which requires a running Odoo HTTP server). End-to-end routing verification is deferred to Phase 5b.
 
 ## Evidence
 
 ```
-# oais_lab shell, 2026-12-13
+# oais_lab shell (--no-http), 2026-12-13
 import odoo.http as http
-import inspect
 
-http_route_is_function = callable(http.route)         # True
-Controller_class_exists = hasattr(http, 'Controller') # True
-request_type = type(http.request).__name__             # LocalProxy
+print("LAB-HTTP-001: http.route type:", type(http.route))
+# → <class 'function'>
 
-# Attempting http.request outside web context raises RuntimeError — expected.
-# http.route is a function: True
-# Controller base class: present
-# request: LocalProxy (requires web context — expected)
+print("LAB-HTTP-001: Controller base class exists:", bool(http.Controller))
+# → True
+
+print("LAB-HTTP-001: http.request is LocalProxy:", "LocalProxy" in str(type(http.request)))
+# → True
+
+# Accessing http.request._get_current_object() outside a web context:
+# → RuntimeError: object is not bound
+# (werkzeug LocalProxy raises this when no request context is active)
 ```
 
-The `request` proxy's limitation (RuntimeError outside web context) is confirmed expected behaviour, not a bug.
+**Actual output observed (oais_lab, --no-http shell):**
+- `type(http.route)` → `<class 'function'>`
+- `bool(http.Controller)` → `True`
+- `"LocalProxy" in str(type(http.request))` → `True`
+- `http.request._get_current_object()` → `RuntimeError: object is not bound` (confirmed expected behaviour per werkzeug `LocalProxy` contract)
 
 ## Lab Details
 

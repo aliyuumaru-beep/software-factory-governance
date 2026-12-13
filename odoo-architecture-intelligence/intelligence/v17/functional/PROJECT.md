@@ -5,7 +5,6 @@ oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-020,SRC-018
 oais:lab_verified: false
-oais:lab_date: 2026-12-13
 oais:date: 2026-12-12
 -->
 

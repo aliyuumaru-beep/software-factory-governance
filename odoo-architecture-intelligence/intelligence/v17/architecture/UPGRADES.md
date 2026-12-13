@@ -6,7 +6,6 @@ oais:status: AI_GENERATED
 oais:source: SRC-007
 oais:date: 2026-12-12
 oais:lab_verified: false
-oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Upgrades
