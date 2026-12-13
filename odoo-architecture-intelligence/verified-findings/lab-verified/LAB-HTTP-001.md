@@ -41,6 +41,7 @@ The `request` proxy's limitation (RuntimeError outside web context) is confirmed
 - Odoo version: 17.0
 - Date: 2026-12-13
 - Method: `odoo-bin shell --no-http` (heredoc)
+- Evidence level: grandfathered — no log checksum (Phase 5; full protocol applies from Phase 5b per `lab/SETUP.md` §Evidence Capture Protocol)
 
 ## Sources
 

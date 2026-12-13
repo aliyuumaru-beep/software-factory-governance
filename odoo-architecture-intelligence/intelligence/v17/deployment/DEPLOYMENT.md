@@ -5,7 +5,7 @@ oais:domain: Deployment
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-013,SRC-012
 oais:date: 2026-12-12
-oais:lab_verified: true
+oais:lab_verified: false
 oais:lab_date: 2026-12-13
 -->
 

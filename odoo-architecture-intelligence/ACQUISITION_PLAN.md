@@ -107,6 +107,8 @@ oais:domain: [domain name]
 oais:status: [verification state]
 oais:source: [SRC-xxx]
 oais:date: [ISO date]
+oais:lab_verified: [true|false — whether claims were reproduced in an isolated Odoo instance]
+oais:lab_date: [ISO date — present only when oais:lab_verified: true]
 -->
 ```
 
