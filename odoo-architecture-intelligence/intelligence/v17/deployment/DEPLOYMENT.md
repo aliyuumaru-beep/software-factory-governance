@@ -156,12 +156,13 @@ See `official-docs/v17/upgrades/upgrade.rst` (SRC-007) for the full upgrade refe
 
 ## Lab Evidence
 
-LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+Not lab-verified in Phase 5 — `oais:lab_verified: false`. The observations below are **incidental** to the Module System finding (LAB-MOD-001) and do not constitute verified deployment-pipeline claims. Deployment-specific lab verification (odoo.sh provisioning, on-premise Docker startup, multi-instance Nginx proxy) requires a live deployment environment and is deferred to Phase 5b or Phase 6.
 
-- **LAB-MOD-001 / LAB-015**: Fresh Odoo 17 Community base install initialises 25 modules; confirms the standard module loading and dependency resolution pipeline works as documented
-- **LAB-013**: Module manifest `name`, `version`, `depends` keys all present — confirms manifest-driven module dependency resolution
+**Incidental observations from LAB-MOD-001 session (oais_lab, Odoo 17.0, 2026-12-13):**
+- `--stop-after-init -i base` runs cleanly to completion — confirms the Odoo startup CLI flag works for single-module initialisation
+- 25 modules load on a fresh base install (see `verified-findings/lab-verified/LAB-MOD-001.md` for the full module list)
 
-See `verified-findings/lab-verified/LAB-MOD-001.md`.
+These observations confirm the _installation mechanism_ works; they do not verify deployment topology, reverse proxy configuration, or multi-process setup.
 
 ## Sources
 

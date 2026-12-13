@@ -79,8 +79,8 @@ OCA modules follow the `{odoo_version}.{major}.{minor}.{patch}.{fix}` pattern (e
 LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
 
 - **LAB-MOD-001**: `base` manifest confirmed to contain required keys `name`, `version`, `depends`; full key list includes `application`, `assets`, `author`, `description`, `summary`, and many more
-- **LAB-013**: Required keys `name`, `version`, `depends` all present — OK
-- **LAB-015**: Fresh Odoo 17 base install (with `base_automation` and dependencies) = 25 installed modules
+- **CLAIM-A**: Required keys `name`, `version`, `depends` all present — OK
+- **CLAIM-B**: Fresh Odoo 17 base install (with `base_automation` and dependencies) = 25 installed modules
 
 See `verified-findings/lab-verified/LAB-MOD-001.md`.
 

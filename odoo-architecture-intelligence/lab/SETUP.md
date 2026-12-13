@@ -35,6 +35,16 @@ python /Users/aliyuumaru/OdooFolder/odoo17/odoo/odoo-bin \
   --data-dir=/tmp/oais_lab_data
 ```
 
+## Finding ID Naming Convention
+
+**Registered findings** (formal, file-backed): `LAB-{DOMAIN}-{NNN}.md` in `verified-findings/lab-verified/` — e.g., `LAB-ORM-001`, `LAB-SEC-001`. These are the only findings with epistemic status in the OAIS.
+
+**Informal session claims** (evidence prose in intelligence files): labelled `CLAIM-A`, `CLAIM-B`, etc., within a `## Lab Evidence` section. These are supporting observations recorded during the same session as the formal finding — they are not separate registered findings and do not have their own files.
+
+If you see a label like `LAB-003`, `LAB-007`, or `LAB-015` in an intelligence file, it is a stale informal session counter from before this naming convention was introduced. It refers to an execution step within the named formal finding's session, not a missing registered finding. All updated files use `CLAIM-N` labels instead.
+
+---
+
 ## Shell (non-interactive verification)
 
 ```bash

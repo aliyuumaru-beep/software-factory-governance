@@ -141,7 +141,7 @@ Key attributes and methods:
 LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
 
 - **LAB-HTTP-001**: `http.route` confirmed as a callable function; `Controller` base class present in `odoo.http`
-- **LAB-010**: `request` is a `werkzeug.local.LocalProxy` — only valid within an active HTTP request; outside web context raises `RuntimeError` (expected behaviour)
+- **CLAIM-A**: `request` is a `werkzeug.local.LocalProxy` — only valid within an active HTTP request; outside web context raises `RuntimeError` (expected behaviour)
 
 See `verified-findings/lab-verified/LAB-HTTP-001.md`.
 

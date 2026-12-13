@@ -164,7 +164,7 @@ The `base_automation` module (included in Odoo Community) provides **Automated A
 LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
 
 - **LAB-ACT-001**: `ir.actions.server` state selection confirmed: `[object_write, object_create, code, webhook, multi]`
-- **LAB-012**: `base.automation` trigger types confirmed — 18 triggers including `on_create`, `on_write`, `on_time`, `on_webhook`, `on_message_received`, `on_message_sent`
+- **CLAIM-A**: `base.automation` trigger types confirmed — 18 triggers including `on_create`, `on_write`, `on_time`, `on_webhook`, `on_message_received`, `on_message_sent`
 
 See `verified-findings/lab-verified/LAB-ACT-001.md`.
 
