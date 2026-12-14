@@ -18,7 +18,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 OAIS Phase 5b — functional domain lab verification with full Evidence Capture Protocol.
 
 ### Context
-OAIS Phase 5 (DEC-026, merged 2026-12-14) established the lab infrastructure (`oais_lab`) and produced 5 architecture-layer findings (ORM, Security, Automation, HTTP, Module System). All 5 are grandfathered — no tee-log, SHA-256 checksum, or SETUP.md commit reference was captured. The Evidence Capture Protocol (`lab/SETUP.md §Evidence Capture Protocol`) was introduced precisely to close this gap from Phase 5b onwards.
+OAIS Phase 5 (DEC-026, merged 2026-12-13) established the lab infrastructure (`oais_lab`) and produced 5 architecture-layer findings (ORM, Security, Automation, HTTP, Module System). All 5 are grandfathered — no tee-log, SHA-256 checksum, or SETUP.md commit reference was captured. The Evidence Capture Protocol (`lab/SETUP.md §Evidence Capture Protocol`) was introduced precisely to close this gap from Phase 5b onwards.
 
 14 of the 20 intelligence files remain at `oais:lab_verified: false`. Most require functional Odoo modules not installed in the base `oais_lab` instance. These are:
 

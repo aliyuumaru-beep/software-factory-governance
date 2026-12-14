@@ -235,7 +235,8 @@
 | 2026-12-07 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Add DEC-024 (OAIS Phase 3); ICT count 6→7; Total 23→24 | feat/oais-phase-3 WP exit gate |
 | 2026-12-09 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Correct DEC-024 ICT row: 212→204 RST files (Community; 8 hr_payroll Enterprise-only files excluded per G1 C-001) | feat/oais-phase-3 post-review corrections (G2 F-02) |
 | 2026-12-12 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.3 | Add DEC-025 (OAIS Phase 4); ICT count 7→8; Total 24→25 | feat/oais-phase-4 WP exit gate |
-| 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-026 (OAIS Phase 5) and DEC-027 (Phase 5b); ICT count 8→10; Total 25→27 | feat/oais-phase-5b WP exit gate |
+| 2026-12-13 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.4 | Backfill DEC-026 (OAIS Phase 5) ICT row — entry was not created at feat/oais-phase-5 merge; ICT count 8→9; Total 25→26 | feat/oais-phase-5b WP exit gate (DEC-026 backfill) |
+| 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-027 (OAIS Phase 5b) ICT row; ICT count 9→10; Total 26→27 | feat/oais-phase-5b WP exit gate |
 
 ---
 
