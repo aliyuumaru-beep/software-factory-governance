@@ -110,6 +110,25 @@ This protocol closes the provenance gap identified in G1 Review Round 1 (DEC-026
 
 ---
 
+## Module Installation History
+
+Modules installed in `oais_lab` database (cumulative, `--stop-after-init`):
+
+| Date | Module | Decision | Finding |
+|------|--------|----------|---------|
+| 2026-12-13 | base | DEC-026 | LAB-ORM-001, LAB-SEC-001, LAB-ACT-001, LAB-HTTP-001, LAB-MOD-001 |
+| 2026-12-13 | base_automation | DEC-026 | LAB-ACT-001 |
+| 2026-12-14 | account | DEC-027 | LAB-ACC-002 |
+| 2026-12-14 | stock | DEC-027 | LAB-INV-002 |
+| 2026-12-14 | sale | DEC-027 | LAB-SAL-002 |
+| 2026-12-14 | purchase | DEC-027 | LAB-PRC-002 |
+| 2026-12-14 | hr | DEC-027 | LAB-HR-002 |
+| 2026-12-14 | project | DEC-027 | LAB-PRJ-002 |
+
+All installs used `--without-demo=all --addons-path=$ODOO17_ROOT/addons --data-dir=/tmp/oais_lab_data`.
+
+---
+
 ## Teardown
 
 ```bash

@@ -6,6 +6,7 @@ oais:status: AI_GENERATED
 oais:source: SRC-002
 oais:date: 2026-12-12
 oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:lab_date: 2026-12-13
 -->
 
@@ -144,6 +145,8 @@ LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
 - **CLAIM-A**: `request` is a `werkzeug.local.LocalProxy` — only valid within an active HTTP request; outside web context raises `RuntimeError` (expected behaviour)
 
 See `verified-findings/lab-verified/LAB-HTTP-001.md`.
+
+LAB_VERIFIED (Phase 5b) — 2026-12-14: Live HTTP dispatch confirmed; `/web/health` returns `{"status": "pass"}` on port 8073. See `verified-findings/lab-verified/LAB-HTTP-002.md`.
 
 ## Sources
 

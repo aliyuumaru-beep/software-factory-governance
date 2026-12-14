@@ -11,6 +11,22 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.6.0] — 2026-12-14
+
+### Added
+- **OAIS Phase 5b (DEC-027):** Functional domain lab verification with full Evidence Capture Protocol
+  - 7 new lab-verified findings: LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002
+  - Installed account, stock, sale, purchase, hr, project modules in isolated oais_lab instance
+  - LAB-HTTP-002: live /web/health endpoint confirmed returning {"status": "pass"}
+  - All findings include tee-log SHA-256 checksum and SETUP.md commit pin (full ECP)
+  - 7 intelligence files promoted: oais:lab_verified = true, oais:lab_date = 2026-12-14
+  - SRC-004, SRC-008, SRC-010, SRC-011, SRC-019, SRC-020 promoted to LAB_VERIFIED
+  - lab/SETUP.md: Module Installation History table added
+  - ACQUISITION_PLAN: coverage table updated (12 total lab-verified findings)
+  - DEC-027 status: COMPLETE
+
+---
+
 ## [2.5.0] — 2026-12-13
 
 ### Added (OAIS Phase 5 — lab verification, DEC-026)

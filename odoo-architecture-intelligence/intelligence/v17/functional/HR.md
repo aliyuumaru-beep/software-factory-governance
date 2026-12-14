@@ -4,7 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-019,SRC-017
-oais:lab_verified: false
+oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:date: 2026-12-12
 -->
 
@@ -143,7 +144,13 @@ OCA `hr 17.0` adds 24 modules including: `hr_employee_firstname`, `hr_contract_r
 
 ## Lab Evidence
 
-Not lab-verified in Phase 5 — requires `hr` module installation. Deferred to Phase 5b or Phase 6.
+LAB_VERIFIED — 2026-12-14 (oais_lab, Odoo 17.0):
+
+- **CLAIM-A**: `hr.employee` present; job_id field confirmed
+- **CLAIM-B**: `hr.department` present
+- **CLAIM-C**: `hr.leave` NOT available from `hr` alone — requires `hr_holidays`
+
+See `verified-findings/lab-verified/LAB-HR-002.md`.
 
 ## Sources
 

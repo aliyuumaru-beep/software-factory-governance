@@ -4,7 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-020,SRC-018
-oais:lab_verified: false
+oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:date: 2026-12-12
 -->
 
@@ -127,7 +128,13 @@ OCA `project 17.0` adds 40 modules including: `project_stage_closed`, `project_t
 
 ## Lab Evidence
 
-Not lab-verified in Phase 5 — requires `project` module installation. Deferred to Phase 5b or Phase 6.
+LAB_VERIFIED — 2026-12-14 (oais_lab, Odoo 17.0):
+
+- **CLAIM-A**: `project.project` present; privacy_visibility field confirmed
+- **CLAIM-B**: `project.task` present; stage_id confirmed; states: 01_in_progress, 02_changes_requested, 03_approved, 1_done, 1_canceled, 04_waiting_normal
+- **CLAIM-C**: `project.task.type` model available
+
+See `verified-findings/lab-verified/LAB-PRJ-002.md`.
 
 ## Sources
 

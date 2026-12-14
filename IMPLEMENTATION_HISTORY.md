@@ -8,6 +8,30 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-018
+
+**Date:** 2026-12-14
+**Type:** `KNOWLEDGE_BASE`
+**Status:** PHASE_COMPLETE — 7 lab-verified findings (Phase 5b); SRC-004/008/010/011/019/020 LAB_VERIFIED; 7 intelligence files updated
+
+**Work item:** DEC-027
+**Branch:** feat/oais-phase-5b
+**Version:** 2.6.0
+
+**Summary:**
+OAIS Phase 5b functional domain lab verification complete. Six functional modules (account, stock, sale, purchase, hr, project) installed in isolated oais_lab. Seven new lab-verified findings produced with full Evidence Capture Protocol (tee-log, SHA-256 checksum, SETUP.md commit pin). LAB-HTTP-002 extends Phase 5 HTTP finding with live end-to-end dispatch confirmation.
+
+**Deliverables:**
+- 7 new finding files in `verified-findings/lab-verified/`: LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002
+- All 7 findings include full ECP provenance: tee-log path, SHA-256, SETUP.md commit `5781b7d9`
+- 7 intelligence files updated: ACCOUNTING, INVENTORY, SALES, PROCUREMENT, HR, PROJECT, CONTROLLERS_AND_HTTP
+- lab/SETUP.md: Module Installation History table added
+- SOURCE_REGISTER: SRC-004, SRC-008, SRC-010, SRC-011, SRC-019, SRC-020 promoted to LAB_VERIFIED
+
+**Governance docs updated:** CHANGELOG v2.6.0, DECISION_LOG DEC-027 COMPLETE, ACQUISITION_PLAN (12 total lab-verified findings), ROADMAP.
+
+---
+
 ## IMP-017
 
 **Date:** 2026-12-13

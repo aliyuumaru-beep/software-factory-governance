@@ -4,7 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-004,SRC-014
-oais:lab_verified: false
+oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:date: 2026-12-12
 -->
 
@@ -148,7 +149,13 @@ OCA `account-financial-tools 17.0` adds 16 modules including: `account_move_line
 
 ## Lab Evidence
 
-Not lab-verified in Phase 5 — requires `account` module installation. Deferred to Phase 5b or Phase 6.
+LAB_VERIFIED — 2026-12-14 (oais_lab, Odoo 17.0):
+
+- **CLAIM-A**: `account.move` present; move_type: entry, out_invoice, out_refund, in_invoice, in_refund
+- **CLAIM-B**: `account.account` present; account_type field confirmed
+- **CLAIM-C**: 8 journals; types: bank, cash, general, purchase, sale
+
+See `verified-findings/lab-verified/LAB-ACC-002.md`.
 
 ## Sources
 

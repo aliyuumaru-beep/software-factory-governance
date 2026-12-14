@@ -4,7 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-008,SRC-015
-oais:lab_verified: false
+oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:date: 2026-12-12
 -->
 
@@ -138,7 +139,13 @@ OCA `stock-logistics-warehouse 17.0` adds 16 modules including: `stock_picking_s
 
 ## Lab Evidence
 
-Not lab-verified in Phase 5 — requires `stock` module installation. Deferred to Phase 5b or Phase 6.
+LAB_VERIFIED — 2026-12-14 (oais_lab, Odoo 17.0):
+
+- **CLAIM-A**: `stock.move` present; states: draft, waiting, confirmed, partially_available, assigned, done, cancel
+- **CLAIM-B**: 1 warehouse on fresh install ("My Company")
+- **CLAIM-C**: `stock.quant` present; quantity field confirmed
+
+See `verified-findings/lab-verified/LAB-INV-002.md`.
 
 ## Sources
 
