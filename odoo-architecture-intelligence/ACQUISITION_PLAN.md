@@ -1,8 +1,8 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** PHASE 4 COMPLETE — DEC-025 (2026-12-12); 208 RST files (204 Phase 3 + 4 user_interface sub-pages); 20 intelligence files AI_GENERATED (SA-002); SOURCE_VERIFIED SRC-002/013/019/020
-**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval)
-**Last updated:** 2026-12-12
+**Status:** PHASE 5 COMPLETE — DEC-026 (2026-12-13); 5 lab-verified findings; SRC-001 and SRC-002 LAB_VERIFIED; 20 intelligence files updated with oais:lab_verified frontmatter and Lab Evidence sections; prior: 208 RST files (DEC-025), 20 AI_GENERATED intelligence files (SA-002), SOURCE_VERIFIED SRC-002/013/019/020
+**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval) / DEC-026 (Phase 5 approval)
+**Last updated:** 2026-12-13
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
 
 This plan defines how official Odoo documentation and source-code references will be acquired, stored, indexed, and verified. No bulk acquisition is to commence until this plan is approved and a Phase 2 work item is created.
@@ -107,6 +107,8 @@ oais:domain: [domain name]
 oais:status: [verification state]
 oais:source: [SRC-xxx]
 oais:date: [ISO date]
+oais:lab_verified: [true|false — whether claims were reproduced in an isolated Odoo instance]
+oais:lab_date: [ISO date — present only when oais:lab_verified: true]
 -->
 ```
 
@@ -159,11 +161,11 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 
 | Domain | Files identified | Files retrieved | Source-verified | Lab-verified |
 |--------|-----------------|----------------|-----------------|--------------|
-| ORM and model architecture | 4 | 4 | 0 | 0 |
-| Security and access rights | 1 | 1 | 0 | 0 |
+| ORM and model architecture ³ | 4 | 4 | 1 | 2 |
+| Security and access rights | 1 | 1 | 1 | 1 |
 | Views and web client | 7 | 7 | 0 | 0 |
-| Controllers and HTTP | 1 | 1 | 0 | 0 |
-| Business workflows | 3 | 3 | 0 | 0 |
+| Controllers and HTTP | 1 | 1 | 0 | 1 |
+| Business workflows | 3 | 3 | 0 | 1 |
 | Accounting | 7 | 7 | 0 | 0 |
 | Inventory | 19 | 19 | 0 | 0 |
 | Manufacturing | 31 | 31 | 0 | 0 |
@@ -172,14 +174,16 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | Website and portal | 17 | 17 | 0 | 0 |
 | Testing | 1 | 1 | 0 | 0 |
 | Performance | 1 | 1 | 0 | 0 |
-| Deployment | 12 | 12 | 0 | 0 |
+| Deployment | 12 | 12 | 0 | 0 ² |
 | Upgrades | 1 | 1 | 0 | 0 |
 | HR | 42 ¹ | 42 | 0 | 0 |
 | Project management | 9 | 9 | 0 | 0 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **208** | **208** | **0** | **0** |
+| **Total** | **208** | **208** | **2** | **5** |
 
 ¹ HR: 50 files identified upstream; 8 Enterprise-only `hr_payroll` files excluded from Community collection (see DOWNLOAD_FAILURES.md §"Enterprise-only content"); 42 Community files retrieved.
+² Deployment: LAB-MOD-001 covers the Module System domain (see ³).
+³ ORM and model architecture: 2 lab-verified findings — LAB-ORM-001 (computed fields, recordset operations) and LAB-MOD-001 (module manifest keys, 25-module fresh install). Module System is classified as a sub-domain of ORM/module framework rather than a separate top-level domain. (25 modules in a fresh `base` install). The finding incidentally confirms that `--stop-after-init -i base` runs cleanly, but it verifies no deployment-pipeline claim (odoo.sh, Docker, on-premise multi-instance). Lab-verified count for Deployment is 0; Module System is 1.
 
 ---
 

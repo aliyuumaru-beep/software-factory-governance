@@ -5,6 +5,7 @@ oais:domain: Performance
 oais:status: AI_GENERATED
 oais:source: SRC-006
 oais:date: 2026-12-12
+oais:lab_verified: false
 -->
 
 # Odoo 17 — Performance
@@ -85,6 +86,10 @@ Note: `Profiler` must wrap `assertQueryCount` to capture queries made during con
 - When a custom view loads slowly, profile before optimising — the bottleneck is usually SQL, not Python.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — the Odoo profiler (`odoo.tools.profiler`) requires a configured database with workload to generate meaningful data. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

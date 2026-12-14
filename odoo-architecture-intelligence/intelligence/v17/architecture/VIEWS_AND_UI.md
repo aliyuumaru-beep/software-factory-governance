@@ -5,6 +5,7 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-021
 oais:date: 2026-12-12
+oais:lab_verified: false
 -->
 
 # Odoo 17 — Views and UI
@@ -177,6 +178,10 @@ The `user_interface/scss_inheritance.rst` (SRC-021) documents Odoo's asset bundl
 - Always declare a Search view for models with large datasets; use `<searchpanel>` for category filtering.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires web UI rendering; view XML is loaded by the web client, not by `odoo-bin shell`. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

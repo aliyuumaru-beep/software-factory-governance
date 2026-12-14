@@ -4,6 +4,7 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-008,SRC-015
+oais:lab_verified: false
 oais:date: 2026-12-12
 -->
 
@@ -134,6 +135,10 @@ OCA `stock-logistics-warehouse 17.0` adds 16 modules including: `stock_picking_s
 - Enable `stock.quant.package` logging if pallet-level traceability is needed for regulatory compliance.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `stock` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

@@ -11,6 +11,29 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.5.0] — 2026-12-13
+
+### Added (OAIS Phase 5 — lab verification, DEC-026)
+
+- `odoo-architecture-intelligence/lab/SETUP.md` — isolated Odoo 17 Community lab instance documentation (oais_lab, port 8073, throwaway DB, no client data)
+- `odoo-architecture-intelligence/verified-findings/lab-verified/LAB-ORM-001.md` — computed fields: res.partner 29 computed fields, 10 stored (store=True)
+- `odoo-architecture-intelligence/verified-findings/lab-verified/LAB-SEC-001.md` — security: ir.rule (2 rules on res.partner, global_ field) + ir.model.access (4 entries, check() method)
+- `odoo-architecture-intelligence/verified-findings/lab-verified/LAB-ACT-001.md` — server actions: 5 state types confirmed; base.automation 18 trigger types confirmed
+- `odoo-architecture-intelligence/verified-findings/lab-verified/LAB-HTTP-001.md` — HTTP routing: http.route function + Controller class + request LocalProxy confirmed
+- `odoo-architecture-intelligence/verified-findings/lab-verified/LAB-MOD-001.md` — module manifest required keys confirmed; fresh install = 25 modules
+
+### Changed (OAIS Phase 5)
+
+- `SOURCE_REGISTER.md`: SRC-001 and SRC-002 promoted to LAB_VERIFIED; status header updated
+- 20 intelligence files (architecture × 10, functional × 9, deployment × 1): `oais:lab_verified` frontmatter added; `## Lab Evidence` section added citing LAB-ORM-001 through LAB-MOD-001 where verified, deferred note where not
+- `DECISION_LOG.md`: DEC-026 status → COMPLETE
+- `IMPLEMENTATION_HISTORY.md`: IMP-017 added
+- `MODULE_REGISTRY.md`: REG-001 updated with Phase 5 completion note
+- `ACQUISITION_PLAN.md`: status header updated to PHASE 5 COMPLETE
+- `ROADMAP.md`: OAIS Phase 5 roadmap item marked COMPLETE
+
+---
+
 ## [2.4.0] — 2026-12-12
 
 ### Added

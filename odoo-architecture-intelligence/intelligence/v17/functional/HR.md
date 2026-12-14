@@ -4,6 +4,7 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-019,SRC-017
+oais:lab_verified: false
 oais:date: 2026-12-12
 -->
 
@@ -139,6 +140,10 @@ OCA `hr 17.0` adds 24 modules including: `hr_employee_firstname`, `hr_contract_r
 - Payroll (Enterprise-only) is NOT available in Community builds; for payroll processing in Community, use OCA `l10n_ng_payroll` or similar localisation modules.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `hr` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

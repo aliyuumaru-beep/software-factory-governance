@@ -5,6 +5,7 @@ oais:domain: Deployment
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-013,SRC-012
 oais:date: 2026-12-12
+oais:lab_verified: false
 -->
 
 # Odoo 17 — Deployment
@@ -151,6 +152,16 @@ See `official-docs/v17/upgrades/upgrade.rst` (SRC-007) for the full upgrade refe
 - For Odoo.sh projects: treat staging builds as drill copies; never promote to production without governance gate passing.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — `oais:lab_verified: false`. The observations below are **incidental** to the Module System finding (LAB-MOD-001) and do not constitute verified deployment-pipeline claims. Deployment-specific lab verification (odoo.sh provisioning, on-premise Docker startup, multi-instance Nginx proxy) requires a live deployment environment and is deferred to Phase 5b or Phase 6.
+
+**Incidental observations from LAB-MOD-001 session (oais_lab, Odoo 17.0, 2026-12-13):**
+- `--stop-after-init -i base` runs cleanly to completion — confirms the Odoo startup CLI flag works for single-module initialisation
+- 25 modules load on a fresh base install (see `verified-findings/lab-verified/LAB-MOD-001.md` for the full module list)
+
+These observations confirm the _installation mechanism_ works; they do not verify deployment topology, reverse proxy configuration, or multi-process setup.
 
 ## Sources
 

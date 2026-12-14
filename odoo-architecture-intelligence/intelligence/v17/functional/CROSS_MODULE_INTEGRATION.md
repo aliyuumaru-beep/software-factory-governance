@@ -4,6 +4,7 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-004,SRC-008,SRC-009,SRC-010,SRC-011,SRC-019,SRC-020,SRC-012
+oais:lab_verified: false
 oais:date: 2026-12-12
 -->
 
@@ -134,6 +135,10 @@ Before any module involving cross-module flows goes to production:
 5. **Role matrix**: confirm each role can only do what their group permits (see `feedback_role_matrix_before_shipping.md`).
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — cross-module integration requires multiple functional modules (`account`, `stock`, `mrp`, `sale`, `purchase`, `hr`, `project`, `website`). Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

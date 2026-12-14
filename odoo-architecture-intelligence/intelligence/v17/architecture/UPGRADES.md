@@ -5,6 +5,7 @@ oais:domain: Upgrades
 oais:status: AI_GENERATED
 oais:source: SRC-007
 oais:date: 2026-12-12
+oais:lab_verified: false
 -->
 
 # Odoo 17 — Upgrades
@@ -59,6 +60,10 @@ Upgrade scripts are Python files that run during the database upgrade process to
 - Phase 5 of OAIS should acquire `upgrades/upgrade_scripts` and `upgrades/upgrade_utils` sub-pages when access is available.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — upgrade migration scripts require a source version database and a target Odoo binary. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

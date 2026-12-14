@@ -5,6 +5,8 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-013
 oais:date: 2026-12-12
+oais:lab_verified: true
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Security Model
@@ -122,6 +124,16 @@ The `company_id` field on a record defines ownership. `company_ids` on the user 
 6. Use `self.env.user.has_group('module.group_xml_id')` for programmatic group checks.
 
 ---
+
+## Lab Evidence
+
+LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+
+- **LAB-SEC-001**: `ir.rule` has 2 record rules on `res.partner`; `global_` field present on model — confirms global rule support
+- **CLAIM-A**: `ir.model.access` has 4 entries for `res.partner`; `check()` method present
+- **CLAIM-B**: `AccessError` importable from `odoo.exceptions` — OK
+
+See `verified-findings/lab-verified/LAB-SEC-001.md`.
 
 ## Sources
 

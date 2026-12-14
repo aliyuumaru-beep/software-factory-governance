@@ -6,6 +6,78 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-026
+
+**Date:** 2026-12-13
+**Type:** `ARCHITECTURE`
+**Status:** COMPLETE — 2026-12-13
+**Made By:** Human Sponsor (Aliyu Umaru) — approved 2026-12-13; executed by Claude Sonnet 4.6
+**PR Reference:** feat/oais-phase-5
+
+### Title
+OAIS Phase 5 — lab verification: reproduce key OAIS intelligence claims in an isolated Odoo 17 Community environment and promote verified entries to `LAB_VERIFIED`.
+
+### Context
+OAIS Phase 4 (DEC-025, merged 2026-12-12) completed the intelligence layer: 20 AI-generated domain summary files, all citing retrieved RST content (SRC-002–SRC-021). Every intelligence file is labelled `AI_GENERATED`. Four SOURCE_REGISTER entries are `SOURCE_VERIFIED` (SRC-002, SRC-013, SRC-019, SRC-020) — meaning specific RST text has been identified — but no claim has yet been reproduced against a running Odoo instance.
+
+The OAIS epistemic model (DEC-013) defines three verification tiers above RETRIEVED:
+
+| Tier | Meaning |
+|------|---------|
+| `SOURCE_VERIFIED` | Claim traced to a specific line in an authoritative document ✓ Done (Phase 4) |
+| `LAB_VERIFIED` | Behaviour reproduced in an isolated Odoo environment ← **Phase 5 scope** |
+| `INDEPENDENTLY_REVIEWED` | Reviewed by a human expert independent of the original author ← Phase 6+ |
+
+SF has four Odoo 17 Community instances available for lab work: FamOil (port default, Hetzner), WamaCare (port 8070), NADF (port 8071), CBN (port 8072). All are live client databases and **must not** be used for lab verification. A dedicated isolated lab instance is required.
+
+### Decision
+Proceed with OAIS Phase 5 as defined below.
+
+**Scope boundary (Phase 5 only):**
+1. Set up an isolated Odoo 17 Community lab instance on localhost (separate port, fresh database, no client data) — `lab/` directory in this repo for setup notes.
+2. For each of the 20 intelligence files, identify the 1–3 highest-value verifiable claims (ORM behaviour, security rules, action execution, controller routing, etc.).
+3. Reproduce each selected claim in the lab instance by creating a minimal test module or running shell commands, and record the evidence.
+4. Promote SOURCE_REGISTER entries that now have lab evidence to `LAB_VERIFIED` (minimum: SRC-001 source-code refs, SRC-002 architecture docs).
+5. Add `oais:lab_verified: true` frontmatter and a `## Lab Evidence` section to each intelligence file where claims are verified.
+6. Create `verified-findings/lab-verified/` entries for the most architecture-critical findings.
+7. Update governance docs: CHANGELOG, IMPLEMENTATION_HISTORY (IMP-017), MODULE_REGISTRY, ACQUISITION_PLAN, SOURCE_REGISTER.
+
+**Out of scope for Phase 5:**
+- Independent review (`INDEPENDENTLY_REVIEWED`) — Phase 6.
+- Enterprise content — separate workstream (no spec).
+- Odoo 18/v19 content.
+- New RST acquisition beyond what already exists.
+- Changes to any live client database.
+
+### Constraints
+- The lab instance must be isolated: separate port, throwaway database, no connection to any client instance.
+- Lab evidence must record: Odoo version, database name, command or test module used, actual output observed.
+- Do not modify Odoo core source code.
+- Do not use AI training data as lab evidence — only reproducible commands and outputs count.
+
+### Alternatives Considered
+- **A — Skip lab verification; go straight to independent review:** Loses the intermediate tier; independent reviewers would have nothing machine-verified to anchor on.
+- **B — Full lab verification of all 20 × 3 claims in one phase:** Very large scope; better to do a minimum viable set (top 1–2 claims per file) and iterate.
+- **C (selected) — Minimum viable lab verification:** Verify the 1–3 highest-value claims per file; promote what can be confirmed; defer edge cases to Phase 5b/6.
+
+### Deliverables Expected
+1. `lab/SETUP.md` — lab instance setup notes (port, Odoo version, DB name, install command).
+2. SOURCE_REGISTER: SRC-001 and SRC-002 promoted to `LAB_VERIFIED` (minimum); others as evidence permits.
+3. 20 intelligence files updated: `oais:lab_verified: true` frontmatter + `## Lab Evidence` section where verified.
+4. `verified-findings/lab-verified/` — at least 3 entries for architecture-critical findings (e.g., ORM computed field recomputation, record rule access control, server action execution).
+5. Governance docs updated: CHANGELOG v2.5.0, IMP-017, MODULE_REGISTRY REG-001, ACQUISITION_PLAN, SOURCE_REGISTER.
+
+### Consequences
+- After Phase 5, G1 and project agents may cite `LAB_VERIFIED` OAIS entries with higher confidence than `AI_GENERATED` entries.
+- Lab setup notes must be kept in this repo; the lab database must never contain client data.
+- Lab evidence files go in `verified-findings/lab-verified/` — not in `intelligence/` (epistemic layer separation).
+- Repository must remain private throughout.
+
+### Related Entries
+DEC-025 (OAIS Phase 4), DEC-024 (OAIS Phase 3), DEC-013 (OAIS established)
+
+---
+
 ## DEC-025
 
 **Date:** 2026-12-12

@@ -4,6 +4,7 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-004,SRC-014
+oais:lab_verified: false
 oais:date: 2026-12-12
 -->
 
@@ -144,6 +145,10 @@ OCA `account-financial-tools 17.0` adds 16 modules including: `account_move_line
 - Analytic Accounting (`account.analytic.line`) must be enabled in settings for cost centre tracking.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `account` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

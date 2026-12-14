@@ -4,6 +4,7 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-010,SRC-005
+oais:lab_verified: false
 oais:date: 2026-12-12
 -->
 
@@ -112,6 +113,10 @@ Vendor bills can be validated against PO quantities and prices:
 - Use `Calls for Tenders` for one-off large purchases; Blanket Orders for recurring suppliers.
 
 ---
+
+## Lab Evidence
+
+Not lab-verified in Phase 5 — requires `purchase` module installation. Deferred to Phase 5b or Phase 6.
 
 ## Sources
 

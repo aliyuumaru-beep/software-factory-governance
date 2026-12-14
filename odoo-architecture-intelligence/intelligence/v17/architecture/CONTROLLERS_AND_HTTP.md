@@ -5,6 +5,8 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002
 oais:date: 2026-12-12
+oais:lab_verified: true
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Controllers and HTTP
@@ -133,6 +135,15 @@ Key attributes and methods:
 - Never put business logic in controller methods directly; delegate to model methods.
 
 ---
+
+## Lab Evidence
+
+LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+
+- **LAB-HTTP-001**: `http.route` confirmed as a callable function; `Controller` base class present in `odoo.http`
+- **CLAIM-A**: `request` is a `werkzeug.local.LocalProxy` — only valid within an active HTTP request; outside web context raises `RuntimeError` (expected behaviour)
+
+See `verified-findings/lab-verified/LAB-HTTP-001.md`.
 
 ## Sources
 

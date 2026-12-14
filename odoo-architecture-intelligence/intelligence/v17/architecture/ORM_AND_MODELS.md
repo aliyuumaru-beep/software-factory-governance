@@ -5,6 +5,8 @@ oais:domain: Architecture
 oais:status: AI_GENERATED
 oais:source: SRC-002
 oais:date: 2026-12-12
+oais:lab_verified: true
+oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — ORM and Models
@@ -211,6 +213,19 @@ Use `odoo.tools.SQL` builder instead of string concatenation. Never interpolate 
 - For tree-structured models (e.g. cost centre hierarchy), set `_parent_store = True` and declare `parent_path = fields.Char(index=True)`.
 
 ---
+
+## Lab Evidence
+
+LAB_VERIFIED — 2026-12-13 (oais_lab, Odoo 17.0):
+
+- **LAB-ORM-001**: `res.partner` has 29 computed fields (`@api.depends`); 10 have `store=True` (persisted)
+- **CLAIM-A**: `ValidationError` importable from `odoo.exceptions` — OK
+- **CLAIM-B**: `AccessError` importable from `odoo.exceptions` — OK
+- **CLAIM-C**: `search()` returns a recordset of the model's own class (type=res.partner, len=2)
+- **CLAIM-D**: `browse(1)` returns record with correct data (name='My Company')
+- **CLAIM-E**: All relational field types importable from `odoo.fields` — OK
+
+See `verified-findings/lab-verified/LAB-ORM-001.md`.
 
 ## Sources
 
