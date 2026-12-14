@@ -28,7 +28,7 @@ OAIS Phase 5b functional domain lab verification complete. Six functional module
 - lab/SETUP.md: Module Installation History table added
 - SOURCE_REGISTER: SRC-004, SRC-008, SRC-010, SRC-011, SRC-019, SRC-020 promoted to LAB_VERIFIED
 
-**Governance docs updated:** CHANGELOG v2.6.0, DECISION_LOG DEC-027 COMPLETE, ACQUISITION_PLAN (12 total lab-verified findings), ROADMAP.
+**Governance docs updated:** CHANGELOG v2.6.0, DECISION_LOG DEC-027 COMPLETE, ACQUISITION_PLAN (12 total lab-verified findings), ROADMAP (Last Updated 2026-12-14), SOURCE_REGISTER (SRC-004/008/010/011/019/020 LAB_VERIFIED), MODULE_REGISTRY REG-001 (Phase 5b summary), lab/SETUP.md (Module Installation History), GOVERNANCE_APPROVAL_REGISTER.md v1.5 (DEC-026 backfill + DEC-027 added, Active 23, Closed 4).
 
 ---
 
