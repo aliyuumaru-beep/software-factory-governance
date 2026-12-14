@@ -6,6 +6,94 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-027
+
+**Date:** 2026-12-14
+**Type:** `ARCHITECTURE`
+**Status:** DRAFT
+**Made By:** Pending human sponsor approval
+**PR Reference:** feat/oais-phase-5b
+
+### Title
+OAIS Phase 5b — functional domain lab verification with full Evidence Capture Protocol.
+
+### Context
+OAIS Phase 5 (DEC-026, merged 2026-12-14) established the lab infrastructure (`oais_lab`) and produced 5 architecture-layer findings (ORM, Security, Automation, HTTP, Module System). All 5 are grandfathered — no tee-log, SHA-256 checksum, or SETUP.md commit reference was captured. The Evidence Capture Protocol (`lab/SETUP.md §Evidence Capture Protocol`) was introduced precisely to close this gap from Phase 5b onwards.
+
+14 of the 20 intelligence files remain at `oais:lab_verified: false`. Most require functional Odoo modules not installed in the base `oais_lab` instance. These are:
+
+| Module | Intelligence files |
+|--------|-------------------|
+| `account` | ACCOUNTING.md |
+| `stock` | INVENTORY.md |
+| `mrp` | MANUFACTURING.md |
+| `purchase` | PROCUREMENT.md |
+| `sale` | SALES.md |
+| `website` | WEBSITE.md, WEBSITE_AND_PORTAL.md |
+| `hr`, `hr_attendance` | HR.md |
+| `project` | PROJECT.md |
+| Multiple functional | CROSS_MODULE_INTEGRATION.md |
+| Web UI (live server) | VIEWS_AND_UI.md |
+| Profiler setup | PERFORMANCE.md |
+| Migration setup | UPGRADES.md |
+
+Additionally, LAB-HTTP-001 verified only structural routing presence (Phase 5 scope limitation). End-to-end HTTP dispatch requires a live server.
+
+### Decision
+Proceed with OAIS Phase 5b as defined below.
+
+**Scope boundary (Phase 5b only):**
+1. Install functional modules in `oais_lab` as needed: `account`, `stock`, `mrp`, `purchase`, `sale`, `website`, `hr`, `hr_attendance`, `project`. Each module install is an `--stop-after-init` operation on the existing `oais_lab` database.
+2. For each newly-installable domain, identify 1–3 highest-value verifiable claims from the intelligence file and reproduce them via `odoo-bin shell`.
+3. For end-to-end HTTP: start Odoo on port 8073 and verify at least one `@http.route` endpoint responds (e.g., `/web/health` or `/web` redirect) using `curl localhost:8073`.
+4. **Full Evidence Capture Protocol required for every session** — no grandfathering:
+   - Tee the shell heredoc to `/tmp/oais_lab_<date>_<domain>.log`
+   - Record `shasum -a 256` of the log file in the finding
+   - Record `git rev-parse HEAD:odoo-architecture-intelligence/lab/SETUP.md` in the finding
+5. Promote qualifying SOURCE_REGISTER entries to `LAB_VERIFIED`.
+6. Create `verified-findings/lab-verified/LAB-{DOMAIN}-002.md` (or higher) for each newly verified domain.
+7. Update all verified intelligence files: `oais:lab_verified: true`, `oais:lab_date`, `## Lab Evidence` section.
+8. Update governance docs: CHANGELOG v2.6.0, IMP-018, MODULE_REGISTRY REG-001, ACQUISITION_PLAN, SOURCE_REGISTER, ROADMAP.
+
+**Minimum deliverables:**
+- ≥5 new `LAB_VERIFIED` findings (at least: ACCOUNTING, INVENTORY, SALES, HR, PROJECT)
+- ≥5 intelligence files updated from `false` → `true`
+- All new findings carry full Evidence Capture Protocol provenance
+- LAB-HTTP-002: at least one live HTTP endpoint verified
+
+**Out of scope for Phase 5b:**
+- `INDEPENDENTLY_REVIEWED` tier — Phase 6
+- Enterprise-only modules — future Enterprise OAIS workstream
+- New RST acquisition — Phase 6+
+- PERFORMANCE.md / UPGRADES.md / VIEWS_AND_UI.md (require profiler/migration/web-UI setup) — deferred to Phase 5c or Phase 6
+- Any change to live client databases (FamOil, WamaCare, NADF, CBN, Ferma)
+
+**Constraints (carried forward from DEC-026):**
+- Do not modify Odoo core source code
+- Lab evidence must be reproducible commands and actual outputs — not AI training data
+- Lab instance must remain isolated: port 8073, `oais_lab` database, no client data
+- Repository must remain private (CC BY-NC-SA 4.0 RST constraint — DEC-023)
+- Evidence Capture Protocol is mandatory, no exceptions
+
+**Deliverables summary:**
+1. `lab/SETUP.md` updated — record each newly installed module and date
+2. ≥5 `verified-findings/lab-verified/LAB-{DOMAIN}-002+.md` files with full provenance
+3. ≥5 intelligence files updated (`oais:lab_verified: true`)
+4. LAB-HTTP-002 (live endpoint)
+5. SOURCE_REGISTER: qualifying entries → LAB_VERIFIED
+6. CHANGELOG v2.6.0, IMP-018
+
+### Alternatives Considered
+- **Defer to Phase 6:** Functional domains could wait for independent review. Rejected — the architecture domains established in Phase 5 need functional counterparts to be useful for client project decisions.
+- **Install all modules at once:** Rejected — incremental installs are safer and easier to debug in an isolated lab DB.
+
+### Consequences
+- `oais_lab` database will grow as modules are installed; it remains throwaway.
+- Evidence log files (`/tmp/oais_lab_*.log`) are not committed unless clean (no personal paths, no credentials). SHA-256 checksums are committed in finding files.
+- Phase 5b findings will be the first with full machine-verifiable provenance in the OAIS.
+
+---
+
 ## DEC-026
 
 **Date:** 2026-12-13
