@@ -26,10 +26,10 @@
 | Metric | Count |
 |--------|-------|
 | **Total Decisions** | 27 |
-| Active | 25 |
+| Active | 23 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
-| Closed | 2 |
+| Closed | 4 |
 | Revoked | 0 |
 | Superseded | 0 |
 
@@ -54,7 +54,7 @@
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **25** |
+| **Total** | **27** |
 
 ---
 
