@@ -2,7 +2,7 @@
 
 **Status:** PHASE 5b COMPLETE — DEC-027 (2026-12-14); 7 new lab-verified findings (LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002); SRC-004/008/010/011/019/020 LAB_VERIFIED; 7 intelligence files updated; full Evidence Capture Protocol applied; prior: Phase 5 — DEC-026 (2026-12-13); 5 lab-verified findings; SRC-001/002 LAB_VERIFIED; 208 RST files (DEC-025)
 **Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval) / DEC-026 (Phase 5 approval) / DEC-027 (Phase 5b approval)
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-14
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
 
 This plan defines how official Odoo documentation and source-code references will be acquired, stored, indexed, and verified. No bulk acquisition is to commence until this plan is approved and a Phase 2 work item is created.

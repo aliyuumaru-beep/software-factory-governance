@@ -7,7 +7,6 @@ oais:source: SRC-002
 oais:date: 2026-12-12
 oais:lab_verified: true
 oais:lab_date: 2026-12-14
-oais:lab_date: 2026-12-13
 -->
 
 # Odoo 17 — Controllers and HTTP
