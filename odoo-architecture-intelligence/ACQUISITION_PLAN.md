@@ -1,8 +1,8 @@
 # OAIS — Knowledge Acquisition Plan
 
-**Status:** PHASE 5 COMPLETE — DEC-026 (2026-12-13); 5 lab-verified findings; SRC-001 and SRC-002 LAB_VERIFIED; 20 intelligence files updated with oais:lab_verified frontmatter and Lab Evidence sections; prior: 208 RST files (DEC-025), 20 AI_GENERATED intelligence files (SA-002), SOURCE_VERIFIED SRC-002/013/019/020
-**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval) / DEC-026 (Phase 5 approval)
-**Last updated:** 2026-12-13
+**Status:** PHASE 5b COMPLETE — DEC-027 (2026-12-14); 7 new lab-verified findings (LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002); SRC-004/008/010/011/019/020 LAB_VERIFIED; 7 intelligence files updated; full Evidence Capture Protocol applied; prior: Phase 5 — DEC-026 (2026-12-13); 5 lab-verified findings; SRC-001/002 LAB_VERIFIED; 208 RST files (DEC-025)
+**Decision:** DEC-013 (established) / DEC-023 (Phase 2 approval) / DEC-024 (Phase 3 approval) / DEC-025 (Phase 4 approval) / DEC-026 (Phase 5 approval) / DEC-027 (Phase 5b approval)
+**Last updated:** 2026-12-14
 **Coverage target:** Odoo 17 Community — all 16 domains (Domains 1–15 plus Domain 16 — Cross-Module Integration)
 
 This plan defines how official Odoo documentation and source-code references will be acquired, stored, indexed, and verified. No bulk acquisition is to commence until this plan is approved and a Phase 2 work item is created.
@@ -164,22 +164,22 @@ Coverage is tracked per domain in this table. Update after each acquisition spri
 | ORM and model architecture ³ | 4 | 4 | 1 | 2 |
 | Security and access rights | 1 | 1 | 1 | 1 |
 | Views and web client | 7 | 7 | 0 | 0 |
-| Controllers and HTTP | 1 | 1 | 0 | 1 |
+| Controllers and HTTP | 1 | 1 | 0 | 2 |
 | Business workflows | 3 | 3 | 0 | 1 |
-| Accounting | 7 | 7 | 0 | 0 |
-| Inventory | 19 | 19 | 0 | 0 |
+| Accounting | 7 | 7 | 0 | 1 |
+| Inventory | 19 | 19 | 0 | 1 |
 | Manufacturing | 31 | 31 | 0 | 0 |
-| Procurement | 15 | 15 | 0 | 0 |
-| Sales | 37 | 37 | 0 | 0 |
+| Procurement | 15 | 15 | 0 | 1 |
+| Sales | 37 | 37 | 0 | 1 |
 | Website and portal | 17 | 17 | 0 | 0 |
 | Testing | 1 | 1 | 0 | 0 |
 | Performance | 1 | 1 | 0 | 0 |
 | Deployment | 12 | 12 | 0 | 0 ² |
 | Upgrades | 1 | 1 | 0 | 0 |
-| HR | 42 ¹ | 42 | 0 | 0 |
-| Project management | 9 | 9 | 0 | 0 |
+| HR | 42 ¹ | 42 | 0 | 1 |
+| Project management | 9 | 9 | 0 | 1 |
 | Cross-module integration | 0 | 0 | 0 | 0 |
-| **Total** | **208** | **208** | **2** | **5** |
+| **Total** | **208** | **208** | **2** | **12** |
 
 ¹ HR: 50 files identified upstream; 8 Enterprise-only `hr_payroll` files excluded from Community collection (see DOWNLOAD_FAILURES.md §"Enterprise-only content"); 42 Community files retrieved.
 ² Deployment: LAB-MOD-001 covers the Module System domain (see ³).

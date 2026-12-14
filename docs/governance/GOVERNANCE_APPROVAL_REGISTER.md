@@ -6,7 +6,7 @@
 **Document Type:** Mandatory Governance Artifact — Software Factory Governance Standard (AOP-015)
 **Project Pod:** SF-GOV
 **Product / Programme:** Software Factory Governance Repository
-**Version:** 1.3
+**Version:** 1.5
 **Date Initialised:** 2026-12-02
 **Maintained by:** A1 Master Orchestrator — SF-GOV
 **Classification:** Executive — Governance
@@ -25,16 +25,16 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 25 |
+| **Total Decisions** | 27 |
 | Active | 23 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
-| Closed | 2 |
+| Closed | 4 |
 | Revoked | 0 |
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-14
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 8 |
+| ICT | 10 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **25** |
+| **Total** | **27** |
 
 ---
 
@@ -114,6 +114,8 @@
 | ICT | DEC-023 | feat/oais-phase-2 | Architecture Decision | OAIS Phase 2 — approve ACQUISITION_PLAN.md for execution: 80 RST files (14 domains), 11 source-code refs, 5 OCA domain indexes (SRC-001–SRC-018) | Provide sourced Odoo 17 architecture intelligence to replace AI-only knowledge in all G1/project-agent decisions | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-02 | DECISION_LOG.md#DEC-023 |
 | ICT | DEC-024 | feat/oais-phase-3 | Architecture Decision | OAIS Phase 3 — documentation acquisition completion: 132 RST sub-pages/HR/Project, OCA manifest descriptions, amazon/ebay gate resolution (total 204 RST files, Community edition; 8 hr_payroll Enterprise-only files excluded post-review) | Complete OAIS coverage for all practical functional domains before Phase 4 lab verification | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-06 | DECISION_LOG.md#DEC-024 |
 | ICT | DEC-025 | feat/oais-phase-4 | Architecture Decision | OAIS Phase 4 — intelligence layer population: 20 AI-generated domain summary files, 4 user_interface RST sub-pages, INDEX.md normalisation, SOURCE_VERIFIED promotions (SRC-002/013/019/020), DEC-023 status correction | Provide AI-generated summaries derived from official-docs/v17/ for all 16 domains; eliminate AI-training-data-only content in OAIS intelligence layer | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-12 | DECISION_LOG.md#DEC-025 |
+| ICT | DEC-026 | feat/oais-phase-5 | Architecture Decision | OAIS Phase 5 — lab verification: oais_lab (Odoo 17.0 Community, isolated, port 8073); 5 findings: LAB-ORM-001, LAB-SEC-001, LAB-ACT-001, LAB-HTTP-001, LAB-MOD-001; SRC-001/002 LAB_VERIFIED; grandfathered — no ECP | Establish lab evidence tier in OAIS epistemic architecture | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-13 | DECISION_LOG.md#DEC-026 |
+| ICT | DEC-027 | feat/oais-phase-5b | Architecture Decision | OAIS Phase 5b — functional domain lab verification with full Evidence Capture Protocol (tee-log, SHA-256, SETUP.md commit); 7 findings: LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002; SRC-004/008/010/011/019/020 LAB_VERIFIED | Verify functional domain claims in oais_lab; establish machine-verifiable provenance for all Phase 5b+ findings | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-14 | DECISION_LOG.md#DEC-027 |
 
 ---
 
@@ -218,6 +220,8 @@
 | DEC-023 | `DECISION_LOG.md` | feat/oais-phase-2 | OAIS Phase 2 — official documentation acquisition |
 | DEC-024 | `DECISION_LOG.md` | feat/oais-phase-3 | OAIS Phase 3 — acquisition completion (sub-pages, HR, Project, OCA manifests) |
 | DEC-025 | `DECISION_LOG.md` | feat/oais-phase-4 | OAIS Phase 4 — intelligence layer (20 files), SOURCE_VERIFIED, INDEX normalisation |
+| DEC-026 | `DECISION_LOG.md` | feat/oais-phase-5 | OAIS Phase 5 — lab verification (oais_lab, 5 findings, grandfathered ECP) |
+| DEC-027 | `DECISION_LOG.md` | feat/oais-phase-5b | OAIS Phase 5b — functional domain lab verification (7 findings, full ECP) |
 
 ---
 
@@ -231,6 +235,8 @@
 | 2026-12-07 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Add DEC-024 (OAIS Phase 3); ICT count 6→7; Total 23→24 | feat/oais-phase-3 WP exit gate |
 | 2026-12-09 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.2 | Correct DEC-024 ICT row: 212→204 RST files (Community; 8 hr_payroll Enterprise-only files excluded per G1 C-001) | feat/oais-phase-3 post-review corrections (G2 F-02) |
 | 2026-12-12 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.3 | Add DEC-025 (OAIS Phase 4); ICT count 7→8; Total 24→25 | feat/oais-phase-4 WP exit gate |
+| 2026-12-13 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.4 | Backfill DEC-026 (OAIS Phase 5) ICT row — entry was not created at feat/oais-phase-5 merge; ICT count 8→9; Total 25→26 | feat/oais-phase-5b WP exit gate (DEC-026 backfill) |
+| 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-027 (OAIS Phase 5b) ICT row; ICT count 9→10; Total 26→27 | feat/oais-phase-5b WP exit gate |
 
 ---
 

@@ -4,7 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-010,SRC-005
-oais:lab_verified: false
+oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:date: 2026-12-12
 -->
 
@@ -116,7 +117,12 @@ Vendor bills can be validated against PO quantities and prices:
 
 ## Lab Evidence
 
-Not lab-verified in Phase 5 — requires `purchase` module installation. Deferred to Phase 5b or Phase 6.
+LAB_VERIFIED — 2026-12-14 (oais_lab, Odoo 17.0):
+
+- **CLAIM-A**: `purchase.order` present; states: draft, sent, to approve, purchase, done, cancel
+- **CLAIM-B**: `purchase.order.line` present; product_id field confirmed
+
+See `verified-findings/lab-verified/LAB-PRC-002.md`.
 
 ## Sources
 

@@ -4,7 +4,8 @@ oais:edition: Community
 oais:domain: Functional
 oais:status: AI_GENERATED
 oais:source: SRC-002,SRC-011
-oais:lab_verified: false
+oais:lab_verified: true
+oais:lab_date: 2026-12-14
 oais:date: 2026-12-12
 -->
 
@@ -147,7 +148,13 @@ Templates (`sale.order.template`) pre-populate quotation lines with standard pro
 
 ## Lab Evidence
 
-Not lab-verified in Phase 5 — requires `sale` module installation. Deferred to Phase 5b or Phase 6.
+LAB_VERIFIED — 2026-12-14 (oais_lab, Odoo 17.0):
+
+- **CLAIM-A**: `sale.order` present; states: draft, sent, sale, cancel
+- **CLAIM-B**: `sale.order.line` present; product_id field confirmed
+- **CLAIM-C**: `product.pricelist` model available
+
+See `verified-findings/lab-verified/LAB-SAL-002.md`.
 
 ## Sources
 
