@@ -28,6 +28,12 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 ### Changed
 - Governance engine version: `1.0.0` → `1.1.0`
 
+### Fixed (security — G3 E3 escalation response)
+- **`session_state()` path traversal guard restored** — `os.path.basename()` + character sanitisation prevents crafted `session_id` from writing outside `STATE_DIR` (G3 review 2026-11-13 requirement)
+- **R9 write-method detection restored to full set** — adds `touch`, `ln`, `truncate`, `chmod`, `dd`, `install`, `perl`, `ruby`, `node` back to the write-pattern regex; closes gap where governance settings could be cleared via `touch .claude/settings.json`
+- **`enforcement/install.sh` AI-execution block restored** — a Claude session cannot self-deploy an unreviewed engine version; user must run install with `! GOV_ALLOW_INSTALL=1 bash enforcement/install.sh`
+- **CI `governance-change` label gate restored for `enforcement/`** — future engine-only PRs correctly trigger the sponsor's mandatory review signal in CI
+
 ---
 
 ## [2.6.0] — 2026-12-14

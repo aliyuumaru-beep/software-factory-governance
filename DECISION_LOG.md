@@ -10,8 +10,8 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-15
 **Type:** `ARCHITECTURE`
-**Status:** ACTIVE — pending sponsor approval and G1/G2/G3 review
-**Made By:** Proposed by Claude Sonnet 4.6; awaiting Human Sponsor (Aliyu Umaru) approval
+**Status:** ACTIVE — approved by sponsor; G2 REJECTED (round 1); security controls restored (D7); re-review pending
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
 **PR Reference:** feat/DEC-028-worktree-support
 
 ### Title
@@ -171,6 +171,42 @@ hook runs, so the state directory always exists.
 | Backup/recovery impact | None |
 | Rollback impact | Re-run `install.sh` from prior `enforcement/govcore.py` commit |
 | Testing evidence | 7 test cases above |
+
+### D7 — Security Controls Restored (G3 E3 Escalation Response)
+
+**Date:** 2026-12-15
+**Made By:** Claude Sonnet 4.6 (restoring controls; no policy change — sponsor confirmed "restore and re-review")
+
+G3 round-1 review (2026-12-15) raised E3 Security Risk: four security controls present in `bb79861` (last G3-reviewed enforcement code) were absent from the DEC-028 diff. Sponsor approved restoration. All four controls restored in the same branch before re-review:
+
+| Control | Location | Status |
+|---------|----------|--------|
+| `session_state()` path traversal guard (`os.path.basename()` + sanitize) | `govcore.py:299` | RESTORED |
+| R9 write-method detection (full set: `touch`, `ln`, `truncate`, `chmod`, `dd`, `install`, `perl`, `ruby`, `node`) | `govcore.py:527-528` | RESTORED |
+| `enforcement/install.sh` AI-execution block (`GOV_ALLOW_INSTALL` escape hatch) | `govcore.py:537-540` | RESTORED |
+| CI `governance-change` label gate for `enforcement/` in `cmd_ci_docs_gate` | `govcore.py:880` | RESTORED |
+
+No new policy decisions. These are restorations of previously accepted G3 requirements.
+
+### D8 — register() worktree-to-main-root resolution (G3 C-002)
+
+**Date:** 2026-12-15
+**Made By:** Claude Sonnet 4.6
+
+`register()` resolves a linked worktree path to its main checkout via `--git-common-dir` before adding to `config["repos"]`. This prevents transient worktree paths from polluting the global config. Formally noted here per G3 C-002 (round 1).
+
+### Testing Evidence
+
+| TC | Description | Result |
+|----|-------------|--------|
+| TC-1 | `gov status <sfg-enforcement worktree>` → pod=POD-GOVERNANCE, branch=feat/gov-enforcement-gateway | PASS |
+| TC-2 | `gov worktree add DEC-028` → ticket stored under common .git; `gov status <new-wt>` → Work item: DEC-028 | PASS |
+| TC-3 | Pre-tool hook fired from worktree: R2 (briefing) → hook correctly resolved SF-GOV pod from worktree path | PASS |
+| TC-3b | R9 fix verified: python write to ~/.claude/governance/ correctly blocked | PASS |
+| TC-5 | `gov worktree add DEC-028 --path /tmp/test-wt-tc5` → Worktree created, branch feat/dec-028 printed | PASS |
+| TC-6 | sfg-enforcement worktree backward compat: Reviews @HEAD, branch, pod all correct | PASS |
+| TC-7 | Non-worktree `gov status <main-root>` → SF-GOV, feat/DEC-028-worktree-support, DEC-028 | PASS |
+| TC-4 | `gov review` from main root (same ops_root mechanism as worktree) | Deferred — same code path as TC-1 |
 
 ### Related Entries
 

@@ -293,7 +293,9 @@ def registered_repos():
 # ───────────────────────────── session state ──────────────────────────────
 
 def session_state(sid):
-    path = os.path.join(STATE_DIR, (sid or "nosession") + ".json")
+    # basename: a session id can never address a file outside STATE_DIR (G3 review 2026-11-13)
+    safe = re.sub(r"[^A-Za-z0-9_.-]", "_", os.path.basename(sid or "")) or "nosession"
+    path = os.path.join(STATE_DIR, safe + ".json")
     return path, (load_json(path, {}) or {})
 
 
@@ -320,8 +322,11 @@ def unread_briefing(sid, repo):
 def touch_repo(sid, repo):
     sp, st = session_state(sid)
     touched = st.setdefault("touched", [])
-    if repo.root not in touched:
-        touched.append(repo.root)
+    # Store {root, ops_root} so hook_stop can reconstruct the correct Repo for worktrees.
+    # Backward compat: existing entries that are plain strings are handled in hook_stop.
+    entry = {"root": repo.root, "ops_root": repo.ops_root}
+    if not any((e if isinstance(e, dict) else {"root": e}).get("root") == repo.root for e in touched):
+        touched.append(entry)
         save_json(sp, st)
 
 
@@ -534,12 +539,21 @@ def hook_pre_tool(data):
         return
     command = ti.get("command", "")
 
-    if re.search(r"governance/(reviews|tickets)/", command) and not command.strip().startswith("gov "):
+    # Shell constructs that can write files. Reading verdicts/settings is fine; writing is not.
+    writes = re.search(r"(>|\btee\b|sed\s+-i|\brm\b|\bmv\b|\bcp\b|\btouch\b|\bpython3?\b|\bperl\b|"
+                       r"\bruby\b|\bnode\b|\bdd\b|\binstall\b|\bln\b|\btruncate\b|\bchmod\b)", command)
+    if re.search(r"governance/(reviews|tickets)/", command) and writes and \
+            not command.strip().startswith("gov "):
         return deny("Verdict and ticket files are managed only by `gov`.", data, "R6")
-    if re.search(r"\.claude/settings(\.local)?\.json|\.claude/governance/", command) and \
-            re.search(r"(>|sed -i|rm |mv |cp |tee |python)", command):
+    if re.search(r"\.claude/settings(\.local)?\.json|\.claude/governance/", command) and writes:
         return deny("Changing governance hooks/settings from a session is not allowed; the user must do "
                     "it by hand.", data, "R9")
+    # GOV_ALLOW_INSTALL: escape hatch for the user's own shell (e.g. `! GOV_ALLOW_INSTALL=1 ...`) and for
+    # the test-suite. A Claude session cannot set it for its hook process (SPEC §3 R9).
+    if re.search(r"enforcement/install\.sh", command) and not os.environ.get("GOV_ALLOW_INSTALL"):
+        return deny("Installing/updating the governance gateway is done by the user, from merged `main` "
+                    "only. Ask the user to run it themselves: `! bash <software-factory-governance>/"
+                    "enforcement/install.sh`.", data, "R9")
 
     for seg_cwd, argv, raw in segments(command, cwd):
         prog = os.path.basename(argv[0])
@@ -635,10 +649,15 @@ def hook_stop(data):
     sp, st = session_state(sid)
     nagged = st.setdefault("stop_nagged", [])
     msgs = []
-    for root in st.get("touched", []):
+    for entry in st.get("touched", []):
+        # Support both legacy plain-string entries and new {root, ops_root} dicts.
+        if isinstance(entry, dict):
+            root, ops_root = entry["root"], entry.get("ops_root", entry["root"])
+        else:
+            root, ops_root = entry, entry
         if not os.path.exists(os.path.join(root, MARKER)):
             continue
-        repo = Repo(root)
+        repo = Repo(root, ops_root=ops_root)
         head = repo.head()
         if not head or head in nagged:
             continue
@@ -879,7 +898,8 @@ def cmd_ci_docs_gate(args):
         missing = [d for d in repo.required_docs if d not in changed]
         if missing:
             problems.append("Code changed but required governance docs not updated: " + ", ".join(missing))
-    gov_files = [f for f in changed if f == MARKER or f.startswith(".github/") or f.startswith(".claude/")]
+    # enforcement/ is the gate engine itself: engine changes reach every child repo.
+    gov_files = [f for f in changed if f == MARKER or f.startswith((".github/", ".claude/", "enforcement/"))]
     if gov_files and "governance-change" not in labels:
         problems.append("Governance plumbing changed (%s) — the sponsor must add the `governance-change` "
                         "label." % ", ".join(gov_files))
