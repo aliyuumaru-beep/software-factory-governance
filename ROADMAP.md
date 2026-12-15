@@ -40,6 +40,7 @@
 - [x] **OAIS Phase 4** (DEC-025) — intelligence layer (20 files), SOURCE_VERIFIED promotion, INDEX normalisation, views sub-pages — COMPLETE 2026-12-12
 - [x] **OAIS Phase 5** (DEC-026) — lab verification (oais_lab, isolated Odoo 17.0), 5 verified findings, SRC-001/SRC-002 LAB_VERIFIED, 20 intelligence files updated — COMPLETE 2026-12-13
 - [x] **OAIS Phase 5b** (DEC-027) — functional domain lab verification; 7 findings (LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002); SRC-004/008/010/011/019/020 LAB_VERIFIED; full Evidence Capture Protocol applied — COMPLETE 2026-12-14
+- [x] **DEC-028 Git worktree support** — enforcement engine v1.1.0; `repo_for()` worktree detection; `ops_root` split; `gov worktree add`; `ensure_dirs()` fix; `enforcement/` tracked in repo — COMPLETE 2026-12-15
 
 **Remaining:**
 - [ ] FamOil Wave 1: `CLAUDE.md`, `.github/PULL_REQUEST_TEMPLATE.md`

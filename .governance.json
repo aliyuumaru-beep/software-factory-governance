@@ -23,7 +23,8 @@
     "odoo-architecture-intelligence/",
     ".github/workflows/",
     ".claude/",
-    "enhancements/"
+    "enhancements/",
+    "enforcement/"
   ],
   "required_doc_updates": [
     "CHANGELOG.md",

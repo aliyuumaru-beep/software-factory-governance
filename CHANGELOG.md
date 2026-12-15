@@ -11,6 +11,25 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.7.0] — 2026-12-15
+
+### Added
+- **Git worktree support in governance engine (DEC-028):** enforcement gateway v1.1.0
+  - `repo_for()` now follows `--git-common-dir` when `.git` is a file (linked worktree) so sessions started inside a worktree find `.governance.json` in the main working tree
+  - `Repo` gains `ops_root` attribute: branch/HEAD/diff queries use the worktree checkout; config loads from main root — both correct simultaneously
+  - `hook_session_start` reports worktree context ("started inside a worktree of …")
+  - `gov worktree add <WP-ID>` convenience command: creates worktree, checks out feature branch, registers work-item ticket
+  - `ensure_dirs()` now called at `main()` start, fixing FileNotFoundError on first hook fire
+  - `register()` resolves linked worktrees to main checkout before adding to `config["repos"]`
+  - Backward compatible: repos with `.governance.json` tracked in git continue to work unchanged
+- **`enforcement/` added to `code_paths`** in `.governance.json` (REG-014 now protected)
+- **REG-014** registered: Governance Enforcement Engine (`enforcement/`)
+
+### Changed
+- Governance engine version: `1.0.0` → `1.1.0`
+
+---
+
 ## [2.6.0] — 2026-12-14
 
 ### Added

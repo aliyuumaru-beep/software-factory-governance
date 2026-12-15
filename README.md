@@ -80,6 +80,38 @@ Read `onboarding/DEVELOPER_ONBOARDING_STANDARD.md` before touching any project.
 All PRs across all projects must use the checklist in `templates/pull_request_template.md`
 and pass the Governance Impact Analysis defined in `docs/GOVERNANCE_IMPACT_ANALYSIS.md`.
 
+### Parallel Workflow with Git Worktrees (DEC-028)
+
+You can run multiple Claude Code sessions on the same repository simultaneously using git
+worktrees — one session per feature branch, all sharing the same `.git` directory and
+governance ticket store.
+
+**Quick start:**
+
+```bash
+# In the main working tree, with the spec/WP already in DECISION_LOG.md:
+gov worktree add WP-42
+
+# Output:
+# Worktree created: /path/to/.wt/my-repo-wp-42
+# Branch          : feat/wp-42
+# Work item       : WP-42
+#
+# Start a new Claude Code session in that directory:
+#   claude --cwd /path/to/.wt/my-repo-wp-42
+```
+
+Each worktree session:
+- Has its own feature branch (no collision on `main`)
+- Reads governance config from the main working tree's `.governance.json`
+- Stores tickets and review verdicts under the shared `.git/governance/` directory (keyed by branch name — isolated per worktree)
+- Runs `gov start`, `gov review`, and `gov verify` correctly from inside the worktree path
+
+**Rules that still apply:**
+- Each session needs its own approved work item (`gov start <WP-ID>` is done automatically by `gov worktree add`)
+- G1/G2/G3 reviews are per commit, per branch — run `gov review` in each worktree before pushing
+- Merge is always the sponsor's decision; GitHub enforces the `governance / gate` check
+
 ---
 
 ## Governance Principles (Summary)

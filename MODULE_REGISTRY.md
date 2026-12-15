@@ -38,6 +38,7 @@ in `governance/REGISTRY_STANDARD.md`.
 | REG-011 | Agent Prompts Library | SHARED_CAPABILITY | ACTIVE | `Autonomous-agent-Team/prompts/` | DEC-015 | 2026-06-25 | Claude Code prompt templates for A1 Orchestrator, D1–D4 Delivery agents, G1–G3 Governance reviewers |
 | REG-012 | Governance Approval Register Template | TEMPLATE | ACTIVE | `templates/GOVERNANCE_APPROVAL_REGISTER_TEMPLATE.md` | DEC-020 | 2026-06-26 | Blank reusable GAR template; mandatory for all project repositories per AOP-015 standard |
 | REG-013 | Autonomous Agent Team Documentation Standards | STANDARD | ACTIVE | `Autonomous-agent-Team/docs/` | DEC-015 | 2026-06-25 | 22 Software Factory operating standards covering authority, escalation, work packages, CI/CD, platform profiles, and agent operating manual |
+| REG-014 | Governance Enforcement Engine | TOOLING | ACTIVE | `enforcement/` | DEC-028 | 2026-12-15 | Python governance gateway (govcore.py v1.1.0): Claude Code hooks, `gov` CLI (status/start/review/verify/worktree/onboard/protect), git hooks, CI docs-gate; worktree-aware from v1.1.0 |
 
 ---
 
