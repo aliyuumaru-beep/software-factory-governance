@@ -977,6 +977,8 @@ def cmd_worktree(args):
     default_wt = os.path.join(os.path.dirname(repo.root), ".wt", "%s-%s" % (repo_name, slug))
     wt_path = expand(args.path or default_wt)
     branch = args.branch or ("feat/%s" % slug)
+    if branch.startswith("-"):
+        sys.exit("gov worktree add: branch name must not start with '-'")
 
     if os.path.exists(wt_path):
         sys.exit("Worktree path already exists: %s" % wt_path)
