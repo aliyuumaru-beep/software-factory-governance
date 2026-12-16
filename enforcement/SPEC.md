@@ -94,6 +94,9 @@ and installs the git hooks. `gov protect` applies the GitHub ruleset.
   session cannot set it for its hook process.
 - Command inspection is text-based: a command that merely mentions a protected path while also running
   an interpreter is refused (false positives are accepted; use the dedicated file tools instead).
+  Specifically, `\binstall\b` in the R9 write-method regex will deny a command such as
+  `pip install pkg && cat ~/.claude/governance/file` even though only the `cat` is the concern;
+  the fix is to avoid chaining package-manager installs with governance-path operations.
 - R5 treats `psql` as mutating unless it is `-l` or a `-c` command with no write SQL and no input
   redirect, so `psql DB < file`, piped SQL, heredocs and `-f` all need a backup and confirmation
   (fail safe; a read-only `-c` that contains `<` asks unnecessarily).
