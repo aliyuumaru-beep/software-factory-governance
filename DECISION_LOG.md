@@ -10,7 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-15
 **Type:** `ARCHITECTURE`
-**Status:** ACTIVE — approved by sponsor; G2 blocking items fixed (F-01 worktree tests, F-02 live_db_backup_ok, F-03 GAR); G3 security controls restored (D7); round-3 review pending
+**Status:** COMPLETE — G1/G2/G3 all APPROVED_WITH_CONDITIONS (round 3, 2026-12-16); gov verify READY; PR pending sponsor merge
 **Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
 **PR Reference:** feat/DEC-028-worktree-support
 
