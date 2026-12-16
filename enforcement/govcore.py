@@ -209,14 +209,18 @@ class Repo(object):
         return False
 
     def live_db_backup_ok(self, db):
+        # Only files whose basename contains the database name count as a backup for that db.
         newest = 0.0
         for d in self.backup_dirs:
             d = expand(d)
-            for path in glob.glob(os.path.join(d, "*")):
-                try:
-                    newest = max(newest, os.path.getmtime(path))
-                except OSError:
-                    pass
+            for dirpath, _dirs, files in os.walk(d):
+                for fname in files:
+                    if db not in fname:
+                        continue
+                    try:
+                        newest = max(newest, os.path.getmtime(os.path.join(dirpath, fname)))
+                    except OSError:
+                        pass
         age_h = (datetime.datetime.now().timestamp() - newest) / 3600.0 if newest else None
         return (age_h is not None and age_h <= self.backup_age), age_h
 

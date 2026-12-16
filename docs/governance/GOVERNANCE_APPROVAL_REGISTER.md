@@ -6,7 +6,7 @@
 **Document Type:** Mandatory Governance Artifact — Software Factory Governance Standard (AOP-015)
 **Project Pod:** SF-GOV
 **Product / Programme:** Software Factory Governance Repository
-**Version:** 1.5
+**Version:** 1.6
 **Date Initialised:** 2026-12-02
 **Maintained by:** A1 Master Orchestrator — SF-GOV
 **Classification:** Executive — Governance
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -54,7 +54,7 @@
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **27** |
+| **Total** | **28** |
 
 ---
 
@@ -223,6 +223,7 @@
 | DEC-025 | `DECISION_LOG.md` | feat/oais-phase-4 | OAIS Phase 4 — intelligence layer (20 files), SOURCE_VERIFIED, INDEX normalisation |
 | DEC-026 | `DECISION_LOG.md` | feat/oais-phase-5 | OAIS Phase 5 — lab verification (oais_lab, 5 findings, grandfathered ECP) |
 | DEC-027 | `DECISION_LOG.md` | feat/oais-phase-5b | OAIS Phase 5b — functional domain lab verification (7 findings, full ECP) |
+| DEC-028 | `DECISION_LOG.md` | feat/DEC-028-worktree-support | Governance engine v1.1.0 — git worktree support (D1–D8); four G3 security controls restored |
 
 ---
 
@@ -238,6 +239,7 @@
 | 2026-12-12 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.3 | Add DEC-025 (OAIS Phase 4); ICT count 7→8; Total 24→25 | feat/oais-phase-4 WP exit gate |
 | 2026-12-13 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.4 | Backfill DEC-026 (OAIS Phase 5) ICT row — entry was not created at feat/oais-phase-5 merge; ICT count 8→9; Total 25→26 | feat/oais-phase-5b WP exit gate (DEC-026 backfill) |
 | 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-027 (OAIS Phase 5b) ICT row; ICT count 9→10; Total 26→27 | feat/oais-phase-5b WP exit gate |
+| 2026-12-16 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.6 | Add DEC-028 (enforcement engine v1.1.0 — worktree support + security restoration); ICT count 10→11; Total 27→28 | feat/DEC-028-worktree-support WP exit gate (G2 F-03) |
 
 ---
 

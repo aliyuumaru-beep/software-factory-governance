@@ -36,6 +36,8 @@ Governance enforcement engine (govcore.py) upgraded to v1.1.0 with full git work
 - D4: Session-start context names worktree and main root
 - D5: Backward compatible — tracked `.governance.json` repos unchanged
 - D6: `ensure_dirs()` called at `main()` start (fixes hook_errors.log FileNotFoundError)
+- D7: Four G3-required security controls restored (session_state path traversal, R9 write-method set, install.sh AI-execution block, CI enforcement/ label gate)
+- D8: `register()` resolves linked worktrees to main checkout before persisting
 
 ---
 

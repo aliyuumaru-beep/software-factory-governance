@@ -322,6 +322,51 @@ check("R9 installer refuses a corrupt settings.json and changes nothing",
       and open(os.path.join(FH, ".claude", "settings.json")).read() == "{not json"
       and not os.path.exists(os.path.join(FH, "gh", "govcore.py")), (p.stdout + p.stderr)[-200:])
 
+# ── DEC-028 git worktree support ──────────────────────────────────────────
+sh("git switch -q feat/test", cwd=REPO)
+WT = os.path.realpath(os.path.join(T, "my-worktree"))
+sh("git worktree add %s -b feat/wt-test" % WT, cwd=REPO)
+
+# gov status from worktree: identifies governed repo (D1) and correct branch (D2)
+p = gov("status %s" % WT, cwd=WT)
+check("DEC-028 gov status from worktree shows correct pod",
+      "POD-TEST" in p.stdout, p.stdout[:200])
+check("DEC-028 gov status from worktree shows worktree branch (not main)",
+      "feat/wt-test" in p.stdout, p.stdout[:200])
+
+# SessionStart hook from worktree cwd: mentions worktree context (D4)
+r = hook("session-start", {"session_id": "wt-sess", "cwd": WT})
+ctx = r.get("hookSpecificOutput", {}).get("additionalContext", "")
+check("DEC-028 SessionStart from worktree enforces governance (mentions POD-TEST)",
+      "POD-TEST" in ctx or "worktree" in ctx.lower(), ctx[:300])
+
+# pre-tool hook from worktree cwd identifies the repo and enforces R2
+r = hook("pre-tool", {"session_id": "wt-sess", "cwd": WT,
+                       "tool_name": "Edit",
+                       "tool_input": {"file_path": os.path.join(WT, "custom_addons", "mod", "a.py")}})
+wt_dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-028 pre-tool hook from worktree enforces governance (R2 briefing)",
+      wt_dec == "deny", str(r)[:200])
+
+# gov worktree add: creates worktree, registers ticket (D3)
+WT2 = os.path.join(T, "wt-added")
+p = gov("worktree add DEC-TEST-001 --path %s" % WT2, cwd=REPO)
+check("DEC-028 gov worktree add exits 0", p.returncode == 0, (p.stdout + p.stderr)[:200])
+check("DEC-028 gov worktree add prints 'Worktree created'", "Worktree created" in p.stdout, p.stdout[:200])
+check("DEC-028 gov worktree add prints the worktree path", WT2 in p.stdout, p.stdout[:200])
+check("DEC-028 gov worktree add registers work item ticket",
+      "DEC-TEST-001" in p.stdout, p.stdout[:200])
+check("DEC-028 gov worktree add: worktree dir was created", os.path.isdir(WT2))
+
+# gov status on the new worktree: ticket stored under common .git (D3)
+p = gov("status %s" % WT2, cwd=WT2)
+check("DEC-028 gov worktree add ticket stored and readable via gov status",
+      "DEC-TEST-001" in p.stdout, p.stdout[:200])
+
+sh("git worktree remove %s --force" % WT, cwd=REPO)
+sh("git worktree remove %s --force" % WT2, cwd=REPO)
+sh("git branch -d feat/wt-test 2>/dev/null; git branch -d feat/dec-test-001 2>/dev/null; true", cwd=REPO)
+
 # ── report ─────────────────────────────────────────────────────────────────
 fails = 0
 for ok, name, detail in RESULTS:
