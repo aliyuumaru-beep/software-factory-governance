@@ -6,7 +6,7 @@
 **Document Type:** Mandatory Governance Artifact — Software Factory Governance Standard (AOP-015)
 **Project Pod:** SF-GOV
 **Product / Programme:** Software Factory Governance Repository
-**Version:** 1.5
+**Version:** 1.6
 **Date Initialised:** 2026-12-02
 **Maintained by:** A1 Master Orchestrator — SF-GOV
 **Classification:** Executive — Governance
@@ -25,8 +25,8 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 27 |
-| Active | 23 |
+| **Total Decisions** | 28 |
+| Active | 24 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
 | Closed | 4 |
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-16
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 10 |
+| ICT | 11 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **27** |
+| **Total** | **28** |
 
 ---
 
@@ -116,6 +116,7 @@
 | ICT | DEC-025 | feat/oais-phase-4 | Architecture Decision | OAIS Phase 4 — intelligence layer population: 20 AI-generated domain summary files, 4 user_interface RST sub-pages, INDEX.md normalisation, SOURCE_VERIFIED promotions (SRC-002/013/019/020), DEC-023 status correction | Provide AI-generated summaries derived from official-docs/v17/ for all 16 domains; eliminate AI-training-data-only content in OAIS intelligence layer | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-12 | DECISION_LOG.md#DEC-025 |
 | ICT | DEC-026 | feat/oais-phase-5 | Architecture Decision | OAIS Phase 5 — lab verification: oais_lab (Odoo 17.0 Community, isolated, port 8073); 5 findings: LAB-ORM-001, LAB-SEC-001, LAB-ACT-001, LAB-HTTP-001, LAB-MOD-001; SRC-001/002 LAB_VERIFIED; grandfathered — no ECP | Establish lab evidence tier in OAIS epistemic architecture | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-13 | DECISION_LOG.md#DEC-026 |
 | ICT | DEC-027 | feat/oais-phase-5b | Architecture Decision | OAIS Phase 5b — functional domain lab verification with full Evidence Capture Protocol (tee-log, SHA-256, SETUP.md commit); 7 findings: LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002; SRC-004/008/010/011/019/020 LAB_VERIFIED | Verify functional domain claims in oais_lab; establish machine-verifiable provenance for all Phase 5b+ findings | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-14 | DECISION_LOG.md#DEC-027 |
+| ICT | DEC-028 | feat/DEC-028-worktree-support | Architecture Decision | Governance enforcement engine v1.1.0: git worktree support (D1 repo_for detection, D2 ops_root split, D3 gov worktree add, D4 session-start context, D5 backward compat, D6 ensure_dirs fix); four G3-required security controls restored (D7); register() worktree resolution noted (D8) | Enable parallel multi-session development using git worktrees without governance bypass; fix hook_errors.log FileNotFoundError | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-15 | DECISION_LOG.md#DEC-028 |
 
 ---
 
@@ -222,6 +223,7 @@
 | DEC-025 | `DECISION_LOG.md` | feat/oais-phase-4 | OAIS Phase 4 — intelligence layer (20 files), SOURCE_VERIFIED, INDEX normalisation |
 | DEC-026 | `DECISION_LOG.md` | feat/oais-phase-5 | OAIS Phase 5 — lab verification (oais_lab, 5 findings, grandfathered ECP) |
 | DEC-027 | `DECISION_LOG.md` | feat/oais-phase-5b | OAIS Phase 5b — functional domain lab verification (7 findings, full ECP) |
+| DEC-028 | `DECISION_LOG.md` | feat/DEC-028-worktree-support | Governance engine v1.1.0 — git worktree support (D1–D8); four G3 security controls restored |
 
 ---
 
@@ -237,6 +239,7 @@
 | 2026-12-12 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.3 | Add DEC-025 (OAIS Phase 4); ICT count 7→8; Total 24→25 | feat/oais-phase-4 WP exit gate |
 | 2026-12-13 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.4 | Backfill DEC-026 (OAIS Phase 5) ICT row — entry was not created at feat/oais-phase-5 merge; ICT count 8→9; Total 25→26 | feat/oais-phase-5b WP exit gate (DEC-026 backfill) |
 | 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-027 (OAIS Phase 5b) ICT row; ICT count 9→10; Total 26→27 | feat/oais-phase-5b WP exit gate |
+| 2026-12-16 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.6 | Add DEC-028 (enforcement engine v1.1.0 — worktree support + security restoration); ICT count 10→11; Total 27→28 | feat/DEC-028-worktree-support WP exit gate (G2 F-03) |
 
 ---
 

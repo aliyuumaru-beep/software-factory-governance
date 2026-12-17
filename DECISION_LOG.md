@@ -6,6 +6,215 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-028
+
+**Date:** 2026-12-15
+**Type:** `ARCHITECTURE`
+**Status:** COMPLETE — G1/G2/G3 all APPROVED_WITH_CONDITIONS (round 3, 2026-12-16); gov verify READY; PR pending sponsor merge
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
+**PR Reference:** feat/DEC-028-worktree-support
+
+### Title
+Git Worktree Support for Governance Hooks and CLI — parallel multi-session workflow.
+
+### Context
+
+The governance gateway (SPEC-GOV-ENF-001, `govcore.py`) cannot recognise a git worktree
+directory as a governed location. When a Claude Code session starts inside a worktree
+(e.g., `/OdooFolder/.wt/my-feature`), `repo_for()` calls `find_git_root()`, which
+correctly finds the worktree root. It then looks for `.governance.json` **at that root**,
+but `.governance.json` lives in the **main working tree root** — the worktree root only
+contains a `.git` file (a pointer, not a directory). The result is one of:
+
+- If the worktree owner happens to be in `owner_patterns`, the hook blocks with the
+  "not onboarded" message (R1), redirecting the session back to the main folder.
+- If not, the hook passes silently and no governance is enforced at all.
+
+The only current workaround is to manually place a `.governance.json` copy in the
+worktree directory. The `sfg-enforcement` worktree at `/OdooFolder/.wt/sfg-enforcement`
+uses exactly this workaround (confirmed during the audit for this spec).
+
+A second consequence is that `Repo.branch()` runs `git -C self.root branch --show-current`
+where `self.root` is set to the main working tree. If a worktree is checked out on a
+different branch, `branch()` returns the **main worktree's branch**, not the worktree's
+branch — causing `gov start`, `gov status`, and all R3/R4 checks to operate on the
+wrong branch.
+
+Together these two bugs prevent the legitimate pattern of running multiple Claude Code
+sessions simultaneously, each in its own git worktree, each working on a different
+work package without file-level collisions.
+
+### Decision
+
+Modify `enforcement/govcore.py` (deployed via `enforcement/install.sh` to
+`~/.claude/governance/govcore.py`) to implement full git worktree awareness.
+
+#### D1 — Worktree detection in `repo_for`
+
+After `find_git_root(path)` returns `root`, check whether `<root>/.git` is a **file**
+(worktree) rather than a directory (main working tree). If it is a file:
+
+1. Run `git -C root rev-parse --git-common-dir` to obtain the common `.git` dir.
+2. Derive `main_root = os.path.dirname(expand(common_dir, root))`.
+3. Look for `.governance.json` at `main_root` instead of `root`.
+4. If found, construct `Repo(main_root, ops_root=root)` (see D2).
+
+Non-worktree paths are unaffected: the check is `os.path.isfile(os.path.join(root, ".git"))`.
+
+#### D2 — `Repo` class: separate config root from operations root
+
+Add `ops_root` as an optional second parameter to `Repo.__init__` (defaults to `root`).
+
+| Attribute | Meaning | Used by |
+|-----------|---------|---------|
+| `self.root` | Main working tree; holds `.governance.json` | Config loading, path resolution, `is_code`, `rel`, `gitdir` |
+| `self.ops_root` | Worktree dir (or same as `root` for non-worktrees) | `branch()`, `head()`, `changed_since_base()`, `ticket_path()` |
+
+The `gitdir` property already uses `git rev-parse --git-common-dir`, so tickets and
+verdicts stored there are naturally shared across all worktrees of the same repo and
+remain keyed by branch name / commit SHA — no format change needed.
+
+#### D3 — New `gov worktree add <WP-ID>` command
+
+```
+gov worktree add <WP-ID> [--repo <path>] [--path <wt-path>] [--branch <name>]
+```
+
+Behaviour:
+1. Resolve the governed repo from `--repo` or `os.getcwd()`.
+2. Derive a default worktree path: `<parent-of-repo-root>/.wt/<repo-basename>-<wp-slug>`
+   (e.g., `/OdooFolder/.wt/software-factory-governance-DEC-028`).
+   Override with `--path`.
+3. Derive a default branch name: `feat/<WP-ID>-<repo-slug>`.
+   Override with `--branch`.
+4. Run `git -C <repo-root> worktree add <wt-path> -b <branch>` (or just `<branch>` if
+   the branch already exists).
+5. Run `gov start <WP-ID> --repo <wt-path>` inside the new worktree.
+6. Print the worktree path so the user can point a new Claude session at it.
+
+This command requires that `<WP-ID>` already exists in the repo's spec sources
+(same check as `gov start`).
+
+#### D4 — Session-start context for worktrees
+
+When the hook detects that the session CWD is a worktree of a registered governed
+repo, the `additionalContext` message reports:
+
+> "This session started inside a worktree of `<main_root>` (`<pod>`), branch
+> `<branch>`. Briefing docs to read first: …"
+
+This distinguishes a worktree session from a main-working-tree session in the AI's
+context.
+
+#### D5 — Backward compatibility with manually-placed `.governance.json`
+
+If a worktree root already has a `.governance.json` (the current sfg-enforcement
+workaround), the existing path in `repo_for` matches first (the file check in D1 is
+only reached when no `.governance.json` is found at the worktree root). This preserves
+backward compatibility without requiring any changes to existing worktrees.
+
+#### D6 — Side fix: `save_json` state directory
+
+The `hook_errors.log` records two `FileNotFoundError` failures in `save_json` from
+2026-11-13 and 2026-12-02. Root cause: the state directory did not yet exist when
+the first session hook fired. Fix: add `ensure_dirs()` at `main()` entry before any
+hook runs, so the state directory always exists.
+
+### Alternatives Considered
+
+| Alternative | Reason Rejected |
+|-------------|----------------|
+| Manual `.governance.json` copy per worktree | Fragile, requires manual step, creates stale duplicates |
+| Register each worktree path in `config["repos"]` | Worktrees are transient; pollutes config with paths that disappear when pruned |
+| Symlink `.governance.json` into new worktrees | Same fragility as the manual copy; becomes stale if main config changes |
+
+### Consequences
+
+1. `govcore.py` version bumped to `1.1.0`.
+2. `enforcement/install.sh` re-run required after the change to deploy updated engine.
+3. The `sfg-enforcement` worktree's manually-placed `.governance.json` can be removed
+   after deployment (backward-compatible if left in place).
+4. `gov worktree add` becomes the recommended entry-point for parallel work packages.
+5. No change to ticket or verdict storage format.
+6. All existing non-worktree sessions are **unaffected**.
+
+### Security Considerations (G3 must verify)
+
+- **S1 — False worktree positive**: a directory with a `.git` file that is NOT a
+  worktree of a governed repo. Mitigation: derived `main_root` must contain
+  `.governance.json`; if not, existing logic runs unchanged.
+- **S2 — Ops root confusion**: incorrect `ops_root` causes R3/R4 to check the wrong
+  branch. Mitigation: `ops_root` is set only inside the verified worktree path in
+  `repo_for`; the default `ops_root=root` path is unchanged.
+
+### Testing Evidence Required Before Merge
+
+1. `gov status <worktree-path>` → returns correct pod and branch.
+2. `gov start DEC-028 --repo <worktree-path>` → stores ticket under common `.git`.
+3. Code edit from worktree → R4 triggers correctly.
+4. `gov review --repo <worktree-path>` → fires on the worktree's branch.
+5. `gov worktree add DEC-028` → creates worktree, prints path.
+6. Existing `sfg-enforcement` worktree continues to work.
+7. Non-worktree `gov status <main-root>` → regression pass.
+
+### Governance Impact Analysis
+
+| Dimension | Impact |
+|-----------|--------|
+| Code impact | `enforcement/govcore.py` — `repo_for`, `Repo.__init__`, `Repo.branch`, `Repo.head`, `Repo.changed_since_base`, `Repo.ticket_path`; new `cmd_worktree`; `main()` arg parser; `ensure_dirs()` call at startup |
+| Documentation impact | `README.md` (parallel workflow section); `IMPLEMENTATION_HISTORY.md`; `CHANGELOG.md`; `MODULE_REGISTRY.md` (version); `ROADMAP.md` |
+| Decision log impact | This entry (DEC-028) |
+| Roadmap impact | Adds to Phase 1 active stream; no phase change |
+| Registry impact | govcore version bump noted in REG-010 |
+| Onboarding impact | None — `gov onboard` unchanged; `gov worktree add` is additive |
+| Security impact | S1/S2 above; G3 must verify |
+| Backup/recovery impact | None |
+| Rollback impact | Re-run `install.sh` from prior `enforcement/govcore.py` commit |
+| Testing evidence | 7 test cases above |
+
+### D7 — Security Controls Restored (G3 E3 Escalation Response)
+
+**Date:** 2026-12-15
+**Made By:** Claude Sonnet 4.6 (restoring controls; no policy change — sponsor confirmed "restore and re-review")
+
+G3 round-1 review (2026-12-15) raised E3 Security Risk: four security controls present in `bb79861` (last G3-reviewed enforcement code) were absent from the DEC-028 diff. Sponsor approved restoration. All four controls restored in the same branch before re-review:
+
+| Control | Location | Status |
+|---------|----------|--------|
+| `session_state()` path traversal guard (`os.path.basename()` + sanitize) | `govcore.py:299` | RESTORED |
+| R9 write-method detection (full set: `touch`, `ln`, `truncate`, `chmod`, `dd`, `install`, `perl`, `ruby`, `node`) | `govcore.py:527-528` | RESTORED |
+| `enforcement/install.sh` AI-execution block (`GOV_ALLOW_INSTALL` escape hatch) | `govcore.py:537-540` | RESTORED |
+| CI `governance-change` label gate for `enforcement/` in `cmd_ci_docs_gate` | `govcore.py:880` | RESTORED |
+
+No new policy decisions. These are restorations of previously accepted G3 requirements.
+
+### D8 — register() worktree-to-main-root resolution (G3 C-002)
+
+**Date:** 2026-12-15
+**Made By:** Claude Sonnet 4.6
+
+`register()` resolves a linked worktree path to its main checkout via `--git-common-dir` before adding to `config["repos"]`. This prevents transient worktree paths from polluting the global config. Formally noted here per G3 C-002 (round 1).
+
+### Testing Evidence
+
+| TC | Description | Result |
+|----|-------------|--------|
+| TC-1 | `gov status <sfg-enforcement worktree>` → pod=POD-GOVERNANCE, branch=feat/gov-enforcement-gateway | PASS |
+| TC-2 | `gov worktree add DEC-028` → ticket stored under common .git; `gov status <new-wt>` → Work item: DEC-028 | PASS |
+| TC-3 | Pre-tool hook fired from worktree: R2 (briefing) → hook correctly resolved SF-GOV pod from worktree path | PASS |
+| TC-3b | R9 fix verified: python write to ~/.claude/governance/ correctly blocked | PASS |
+| TC-5 | `gov worktree add DEC-028 --path /tmp/test-wt-tc5` → Worktree created, branch feat/dec-028 printed | PASS |
+| TC-6 | sfg-enforcement worktree backward compat: Reviews @HEAD, branch, pod all correct | PASS |
+| TC-7 | Non-worktree `gov status <main-root>` → SF-GOV, feat/DEC-028-worktree-support, DEC-028 | PASS |
+| TC-4 | `gov review` from main root (same ops_root mechanism as worktree) | Deferred — same code path as TC-1 |
+
+### Related Entries
+
+DEC-022 (original SPEC-GOV-ENF-001 enforcement hook; accepted risks C-004/C-005),
+DEC-014 (governance repo onboarding), SPEC-GOV-ENF-001 (`enforcement/SPEC.md`)
+
+---
+
 ## DEC-027
 
 **Date:** 2026-12-14

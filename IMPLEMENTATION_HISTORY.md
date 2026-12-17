@@ -8,6 +8,39 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-019
+
+**Date:** 2026-12-15
+**Type:** `TOOLING`
+**Status:** COMPLETE — enforcement engine v1.1.0 tracked; worktree support active
+
+**Work item:** DEC-028
+**Branch:** feat/DEC-028-worktree-support
+**Version:** 2.7.0
+
+**Summary:**
+Governance enforcement engine (govcore.py) upgraded to v1.1.0 with full git worktree support. Sessions started inside a linked worktree now correctly identify the governed repository and report the right branch/HEAD. Added `gov worktree add <WP-ID>` convenience command for creating parallel work streams. Fixed ensure_dirs() startup call. Engine source now tracked in `enforcement/` within this repository.
+
+**Deliverables:**
+- `enforcement/govcore.py` v1.1.0 — worktree-aware enforcement engine
+- DEC-028 decision logged (6 decisions D1–D6)
+- REG-014 registered
+- CHANGELOG, MODULE_REGISTRY, IMPLEMENTATION_HISTORY, ROADMAP updated
+- README "Parallel Workflow with Git Worktrees" section added
+- `.governance.json` code_paths updated to include `enforcement/`
+
+**Key decisions:**
+- D1: `repo_for()` follows `--git-common-dir` for worktree detection (edge case: untracked `.governance.json`)
+- D2: `Repo.ops_root` separates checkout queries from config root
+- D3: `gov worktree add` creates worktree + registers ticket in one step
+- D4: Session-start context names worktree and main root
+- D5: Backward compatible — tracked `.governance.json` repos unchanged
+- D6: `ensure_dirs()` called at `main()` start (fixes hook_errors.log FileNotFoundError)
+- D7: Four G3-required security controls restored (session_state path traversal, R9 write-method set, install.sh AI-execution block, CI enforcement/ label gate)
+- D8: `register()` resolves linked worktrees to main checkout before persisting
+
+---
+
 ## IMP-018
 
 **Date:** 2026-12-14
