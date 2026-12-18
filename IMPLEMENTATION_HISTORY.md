@@ -12,13 +12,12 @@ Entries are listed in reverse chronological order (newest first).
 
 **Date:** 2026-12-18
 **Type:** `DRAFT_PROPOSAL`
-**Status:** COMPLETE (DRAFT phase) — DEC-031 ACTIVE; sponsor approved 2026-12-18; implementation PR pending
+**Status:** COMPLETE — DEC-031 ACTIVE; approved by Aliyu Umaru 2026-12-18; implementation PR pending
 
 ### Summary
 
-DEC-031 OAIS-Driven Coding Brief System proposed and reviewed through `gov review`
-(7 rounds total; see round list below). Branch: `feat/DEC-031-oais-coding-brief`.
-No code changes; governance docs only.
+DEC-031 OAIS-Driven Coding Brief System proposed, reviewed (8 rounds), and approved by
+sponsor. Branch: `feat/DEC-031-oais-coding-brief`. No code changes; governance docs only.
 
 Review round verdicts:
 - Round 1: `dc5cdb7` (`chore/post-merge-status-updates`) — G1 AWC, G2 AWC, G3 **ESCALATE** (E1 scope; wrong branch)
@@ -35,13 +34,12 @@ Review round verdicts:
 
 | Deliverable | Status |
 |-------------|--------|
-| DEC-031 DRAFT in DECISION_LOG.md | COMPLETE |
+| DEC-031 ACTIVE in DECISION_LOG.md (approved 2026-12-18) | COMPLETE |
 | ROADMAP.md entry | COMPLETE |
 | CHANGELOG.md `[Unreleased]` entry | COMPLETE |
 | IMP-022 this entry | COMPLETE |
 
-**Next step:** Sponsor approves → status → `ACTIVE` → implementation PR (govcore.py +
-brief template + G1 prompt + tests + MODULE_REGISTRY update).
+**Next step:** Implementation PR — govcore.py `gov brief` command + `templates/CODING_BRIEF_TEMPLATE.md` + `enforcement/reviewers/G1.md` update + tests + MODULE_REGISTRY (REG-014 bump, template entry, G1.md registration).
 
 ---
 
