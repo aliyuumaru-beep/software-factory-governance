@@ -10,7 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `BUGFIX`
-**Status:** ACTIVE — approved by sponsor; implementation complete; G1/G2/G3 rounds 1–8 APPROVED_WITH_CONDITIONS; closing final round-8 conditions
+**Status:** ACTIVE — approved by sponsor; implementation complete; G3 round-9 APPROVED; G1/G2 round-9 APPROVED_WITH_CONDITIONS on doc-only nits; PR pending merge
 **Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6 (govcore.py v1.1.1)
 **PR Reference:** feat/DEC-029-tag-push-fix
 
@@ -39,7 +39,8 @@ Patch both push-gate locations to skip `ship_problems()` when every push target 
 
 **Location 1 — `hook_pre_tool` (Claude pre-tool hook):** After the force-push and
 protected-branch checks for `git push`, bypass applies only when ALL hold: (a) no
-`--delete`/`-d`/`--mirror`/`--all` flags; (b) no `:` in any target (deletion or cross-push);
+`--delete`/`-d`/`--mirror`/`--all`/`--tags`/`--follow-tags` flags and no combined short flag
+containing `d` or `f` (e.g. `-fd`, `-df`); (b) no `:` in any target (deletion or cross-push);
 (c) every target exists as an exact local tag (`git rev-parse --verify refs/tags/<name>`); (d)
 no same-name branch (`refs/heads/<name>` must not exist); (e) the tag's target commit is
 reachable from `origin/main` (exact line match: `"origin/main" in
@@ -100,6 +101,8 @@ hardcoding and stale-ref caveat as Location 1.
 | Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
 | Security impact | Force-push blocked; `--delete`, cross-pushes, overwrites, and unreviewed commits all gated; both hooks use exact line match on remote branch set for ancestry check |
 | Testing evidence | Existing R7 tests unchanged; 19 new TCs (TC-1–TC-19); 107/109 pass; 2 pre-existing unrelated failures |
+| Backup/recovery impact | None — no data store touched; rollback = re-run `install.sh` from prior commit |
+| Onboarding impact | None — existing repos unaffected; non-`main` repos never trigger the bypass (fails closed) |
 | Rollback | Re-run `install.sh` from prior commit |
 
 ### Testing Evidence

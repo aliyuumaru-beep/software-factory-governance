@@ -69,6 +69,7 @@
 | AOP-013 | Execution Authority Framework (Agent OS v2.0) | **Phase C ACTIVE** — NADF advisory pilot; WP-03 advisory decisions issued 2026-06-25 | 2026-Q3 |
 | AOP-014 | Development Environment Trust Profile | **DEPLOYED — NADF ONLY** (DEC-019, 2026-06-26) | 2026-Q3 |
 | Phase 4 — Hook Security Hardening | Tighten `gov_bootstrap.sh` infix pattern allowlist to strict-anchor matching; disallow command chaining bypass (write-via-chaining); close accepted risks C-004/C-005 from DEC-022 | **DEFERRED** — scheduled for Phase 4 (DEC-022) | 2026-Q4 |
+| Follow-up: DEC-029 `origin/main` hardcode | Make tag-bypass ancestry check use `repo.protected` instead of hardcoded `origin/main`; restrict pre-tool bypass to `origin` remote; required before onboarding repos with non-`main` default branch or non-`origin` remote | **PENDING** — DEC-029 accepted risk; needs new DEC when triggered | TBD |
 
 ---
 
