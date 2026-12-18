@@ -116,9 +116,11 @@ and installs the git hooks. `gov protect` applies the GitHub ruleset.
     git rejecting non-forced tag updates and the force-push check that runs first.
   - The pre-tool hook does not validate the remote name; a tag on a merged commit may bypass
     the gate toward any remote (acceptable: the commit is already on origin/main).
-  - Combined short flags like `-fd`/`-df` are caught by the `_destructive` check in the
-    pre-tool hook (any combined flag containing `d` or `f` is treated as destructive).
-  TC-1 to TC-18 cover all bypass and fall-through paths.
+  - Combined short flags like `-fd`/`-df` are caught by the `_destructive` check (any combined
+    flag containing `d` or `f` is treated as destructive).
+  - `--tags` and `--follow-tags` are treated as non-bypass (they push every local tag, including
+    unreviewed ones, so the ship gate must run).
+  TC-1 to TC-19 cover all bypass and fall-through paths.
 - R5 treats `psql` as mutating unless it is `-l` or a `-c` command with no write SQL and no input
   redirect, so `psql DB < file`, piped SQL, heredocs and `-f` all need a backup and confirmation
   (fail safe; a read-only `-c` that contains `<` asks unnecessarily).

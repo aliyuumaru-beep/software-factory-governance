@@ -25,6 +25,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
   - Both hooks require tagged commit reachable from `origin/main` (exact line match, closes substring bypass).
   - Pre-push hook also requires remote sha all-zeros (new tag only, not overwrite); pre-tool hook relies on git rejecting non-forced tag updates and the force-push check.
   - Combined short flags like `-fd`/`-df` now detected as destructive in pre-tool hook (TC-17/TC-18).
+  - `--tags`/`--follow-tags` treated as non-bypass (pushes every local tag, TC-19). 107/109 pass.
 
 ---
 

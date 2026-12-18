@@ -511,6 +511,14 @@ dec18 = r18.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
 check("DEC-029 TC-18: combined -df flag falls through to ship gate",
       dec18 == "deny", str(r18)[:200])
 
+# TC-19: --tags flag falls through (pushes every local tag, not just the named one)
+r19 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push origin test-tag-v1 --tags"}})
+dec19 = r19.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-19: --tags flag falls through to ship gate",
+      dec19 == "deny", str(r19)[:200])
+
 sh("git tag -d test-tag-v1", cwd=REPO)
 sh("git tag -d unrev-tag-v1 2>/dev/null; true", cwd=REPO)
 sh("git switch -q feat/test", cwd=REPO)

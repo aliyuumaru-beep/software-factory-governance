@@ -26,7 +26,7 @@ use an exact line match for `origin/main` ancestry. 18 new regression tests (TC-
 
 **Deliverables:**
 - `enforcement/govcore.py` v1.1.1 — tag bypass in hook_pre_tool + cmd_githook pre-push
-- `enforcement/tests/test_gov.py` — TC-1–TC-18 (106/108 pass; 2 pre-existing unrelated failures)
+- `enforcement/tests/test_gov.py` — TC-1–TC-19 (107/109 pass; 2 pre-existing unrelated failures)
 - CHANGELOG v2.7.1, DECISION_LOG DEC-029
 
 ---

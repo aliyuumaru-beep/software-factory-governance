@@ -10,7 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `BUGFIX`
-**Status:** ACTIVE — approved by sponsor; implementation complete; G1/G2/G3 rounds 1–6 APPROVED_WITH_CONDITIONS; closing final round-6 conditions
+**Status:** ACTIVE — approved by sponsor; implementation complete; G1/G2/G3 rounds 1–7 APPROVED_WITH_CONDITIONS; closing final round-7 conditions
 **Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6 (govcore.py v1.1.1)
 **PR Reference:** feat/DEC-029-tag-push-fix
 
@@ -78,6 +78,9 @@ hardcoding and stale-ref caveat as Location 1.
 - **Combined-flag gap CLOSED (DEC-029 round-6):** Combined short flags like `-fd` and `-df`
   bypassed both the force check and the `--delete` check. Fixed by treating any combined short
   flag containing `d` or `f` as destructive. TC-17/TC-18 cover this.
+- **`--tags`/`--follow-tags` gap CLOSED (DEC-029 round-7):** `git push origin <tag> --tags`
+  pushed every local tag including unreviewed ones. Fixed by treating `--tags` and
+  `--follow-tags` as non-bypass flags. TC-19 covers this.
 - **Remaining accepted limits:** `origin/main` is hardcoded (non-`origin` remotes or non-`main`
   default branches never get the bypass — fails closed). The ancestry check uses the local
   remote-tracking ref (stale until `git fetch` — fails closed). The target remote is not
@@ -89,7 +92,7 @@ hardcoding and stale-ref caveat as Location 1.
 | Code impact | `enforcement/govcore.py` — 2 locations, ~70 lines total |
 | Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
 | Security impact | Force-push blocked; `--delete`, cross-pushes, overwrites, and unreviewed commits all gated; both hooks use exact line match on remote branch set for ancestry check |
-| Testing evidence | Existing R7 tests unchanged; 18 new TCs (TC-1–TC-18); 106/108 pass; 2 pre-existing unrelated failures |
+| Testing evidence | Existing R7 tests unchanged; 19 new TCs (TC-1–TC-19); 107/109 pass; 2 pre-existing unrelated failures |
 | Rollback | Re-run `install.sh` from prior commit |
 
 ### Testing Evidence
@@ -113,8 +116,9 @@ hardcoding and stale-ref caveat as Location 1.
 | TC-16 | commit only on `origin/main-hotfix` → ship gate fires (pre-push hook) | PASS |
 | TC-17 | `git push -fd origin <tag>` (combined force+delete) → ship gate fires | PASS |
 | TC-18 | `git push -df origin <tag>` (order-independent) → ship gate fires | PASS |
+| TC-19 | `git push origin <tag> --tags` → ship gate fires (--tags pushes all local tags) | PASS |
 
-**Test suite total: 106/108 pass.** Two pre-existing failures (unrelated to DEC-029):
+**Test suite total: 107/109 pass.** Two pre-existing failures (unrelated to DEC-029):
 - "R5 psql reading a file via < on live db denied" — R5 hook does not detect shell redirects
 - "R5 SQL piped into psql on live db denied" — R5 hook does not detect pipe-fed SQL
 Both failures pre-date DEC-028. They are accepted limits documented in SPEC.md §4.
