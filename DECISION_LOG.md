@@ -32,8 +32,12 @@ tag or made a required check in onboarded repos until the full implementation ex
 `enforcement/templates/caller-workflow.yml` and onboarding docs will be updated to note
 this guard.
 
-Governance.yml retains `@main` reference — the stub is on main after this PR merges, so
-PRs calling it at `@main` will resolve to the passing stub correctly.
+Bootstrap fix: `.github/workflows/governance.yml` `uses:` changed from
+`…/governance-gate.yml@main` to `./.github/workflows/governance-gate.yml` (relative path)
+so that PR #15 itself can resolve the stub from the branch SHA and satisfy `governance /
+gate` before the file exists on `main`. After merge the relative path continues to work
+(file is on `main`). Phase 4 must revert `governance.yml` to the `@main` reference when
+the full gate replaces the stub.
 
 ### Rationale
 The governance gate is enforced locally via `gov review` (G1/G2/G3) and `gov verify`.
@@ -63,7 +67,7 @@ implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
 
 | Dimension | Assessment |
 |-----------|-----------|
-| Code impact | `.github/workflows/governance-gate.yml` (new stub) |
+| Code impact | `.github/workflows/governance-gate.yml` (new stub); `.github/workflows/governance.yml` (`uses:` changed to relative path for bootstrap) |
 | Documentation impact | DECISION_LOG, CHANGELOG, IMPLEMENTATION_HISTORY, ROADMAP, SPEC.md, `enforcement/templates/caller-workflow.yml` guard note |
 | Decision log impact | This entry |
 | Roadmap impact | Adds "implement full CI governance gate" follow-up |
@@ -71,7 +75,7 @@ implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
 | Onboarding impact | Stub must not be tagged/distributed until real implementation; note added to caller-workflow.yml |
 | Security impact | CI gate reduced to stub; local enforcement unchanged; guard prevents propagation to child repos |
 | Backup/recovery impact | None |
-| Rollback impact | Delete `.github/workflows/governance-gate.yml` (governance.yml unchanged) |
+| Rollback impact | Delete `.github/workflows/governance-gate.yml` AND revert `.github/workflows/governance.yml` `uses:` back to `@main`; then either remove the `governance / gate` required check from the ruleset or restore a working workflow file at `@main` to avoid recreating the deadlock |
 | Testing evidence | PR CI satisfies `governance / gate` after this fix |
 
 ---

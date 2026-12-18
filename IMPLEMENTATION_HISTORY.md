@@ -25,6 +25,7 @@ Guard documented in SPEC.md, DECISION_LOG, and caller-workflow.yml: stub must no
 
 **Deliverables:**
 - `.github/workflows/governance-gate.yml` — new stub reusable workflow (REG-015)
+- `.github/workflows/governance.yml` — `uses:` changed to relative path (bootstrap fix); revert to `@main` in Phase 4
 - `enforcement/SPEC.md` — L4 row updated with stub-state note and guard
 - `enforcement/templates/caller-workflow.yml` — DEC-030 guard comment added
 - `MODULE_REGISTRY.md` — REG-015 added

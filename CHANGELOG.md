@@ -23,6 +23,8 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
   Guard: stub must not be tagged `gate-vN` or made a required check in child repos until
   replaced by full implementation (Phase 4, 2026-Q4). Guard note added to
   `enforcement/templates/caller-workflow.yml` and `enforcement/SPEC.md` §L4.
+  Bootstrap: `governance.yml` `uses:` changed to relative path so PR #15 can self-pass;
+  Phase 4 must revert to `@main` when the full gate replaces the stub.
 
 ---
 
