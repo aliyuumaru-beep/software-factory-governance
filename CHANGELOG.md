@@ -21,9 +21,10 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
     skipped for tag-only pushes.
   - `cmd_githook pre-push` (git pre-push hook): remote refs starting with `refs/tags/` bypass
     ship_problems(). Force-push remains denied.
-  - 16 new regression tests (TC-1–TC-16); 104/106 total pass (2 pre-existing unrelated failures).
+  - 18 new regression tests (TC-1–TC-18); 106/108 total pass (2 pre-existing unrelated failures).
   - Both hooks require tagged commit reachable from `origin/main` (exact line match, closes substring bypass).
   - Pre-push hook also requires remote sha all-zeros (new tag only, not overwrite); pre-tool hook relies on git rejecting non-forced tag updates and the force-push check.
+  - Combined short flags like `-fd`/`-df` now detected as destructive in pre-tool hook (TC-17/TC-18).
 
 ---
 

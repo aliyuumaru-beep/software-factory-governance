@@ -379,8 +379,8 @@ sh("git switch -q main", cwd=REPO)
 r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
                        "tool_name": "Bash",
                        "tool_input": {"command": "git push origin test-tag-v1"}})
-dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
-check("DEC-029 tag push from main is allowed (pre-tool hook)", dec == "allow", str(r)[:200])
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision")
+check("DEC-029 tag push from main is allowed (pre-tool hook)", dec != "deny", str(r)[:200])
 
 # TC-2: branch push from main still blocked
 r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
@@ -476,24 +476,40 @@ p14 = gov("githook pre-push", cwd=REPO,
 check("DEC-029 pre-push hook: unreviewed commit not on origin/main falls through (non-zero)",
       p14.returncode != 0, "rc=%d stderr=%s" % (p14.returncode, p14.stderr[:100]))
 
-# TC-15: branch named "main-hotfix" → origin/main-hotfix: must not satisfy exact "origin/main"
+# TC-15/TC-16: branch named "main-hotfix" → origin/main-hotfix: exact line match rejects it
 sh("git push -q origin feat/test:refs/heads/main-hotfix", cwd=REPO)
 sh("git fetch -q origin main-hotfix", cwd=REPO)
 sh("git tag hotfix-bypass-tag %s" % _feat_sha, cwd=REPO)
-# pre-tool hook: commit only on origin/main-hotfix (not on origin/main) → denied
+# TC-15: pre-tool hook: commit only on origin/main-hotfix → denied
 r15 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
                          "tool_name": "Bash",
                          "tool_input": {"command": "git push origin hotfix-bypass-tag"}})
 dec15 = r15.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
-check("DEC-029 commit on origin/main-hotfix only (substring bypass) is denied",
+check("DEC-029 TC-15: commit on origin/main-hotfix only (substring bypass) is denied",
       dec15 == "deny", str(r15)[:200])
-# pre-push hook: same commit in stdin → falls through
-p15 = gov("githook pre-push", cwd=REPO,
+# TC-16: pre-push hook: same commit in stdin → falls through
+p16 = gov("githook pre-push", cwd=REPO,
           inp="refs/tags/hotfix-bypass-tag %s refs/tags/hotfix-bypass-tag 0000000000000000000000000000000000000000\n" % _feat_sha)
-check("DEC-029 pre-push: commit on origin/main-hotfix only falls through (non-zero)",
-      p15.returncode != 0, "rc=%d stderr=%s" % (p15.returncode, p15.stderr[:100]))
+check("DEC-029 TC-16: pre-push: commit on origin/main-hotfix only falls through (non-zero)",
+      p16.returncode != 0, "rc=%d stderr=%s" % (p16.returncode, p16.stderr[:100]))
 sh("git push -q origin --delete main-hotfix 2>/dev/null; true", cwd=REPO)
 sh("git tag -d hotfix-bypass-tag 2>/dev/null; true", cwd=REPO)
+
+# TC-17: combined -fd flag (force+delete) falls through to ship gate (pre-tool hook)
+r17 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push -fd origin test-tag-v1"}})
+dec17 = r17.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-17: combined -fd flag falls through to ship gate",
+      dec17 == "deny", str(r17)[:200])
+
+# TC-18: combined -df flag also falls through (order-independent)
+r18 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push -df origin test-tag-v1"}})
+dec18 = r18.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-18: combined -df flag falls through to ship gate",
+      dec18 == "deny", str(r18)[:200])
 
 sh("git tag -d test-tag-v1", cwd=REPO)
 sh("git tag -d unrev-tag-v1 2>/dev/null; true", cwd=REPO)

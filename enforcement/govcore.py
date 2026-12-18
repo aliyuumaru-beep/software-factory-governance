@@ -625,7 +625,13 @@ def hook_pre_tool(data):
                 # Bypass is allowed only when: no deletion/mirror flags, no deletion
                 # refspecs (:name), no src:dst cross-pushes, every target is an exact
                 # local tag ref (via rev-parse --verify) with no same-name branch.
-                _destructive = any(x in ("--delete", "-d", "--mirror", "--all") for x in rest)
+                # Also catch combined short flags like -fd, -df (G3-C1 DEC-029 round-6)
+                _destructive = any(
+                    x in ("--delete", "-d", "--mirror", "--all")
+                    or (x.startswith("-") and not x.startswith("--")
+                        and any(c in x[1:] for c in "df"))
+                    for x in rest
+                )
                 if not _destructive:
                     _non_flag = [x for x in rest if not x.startswith("-")][1:]
                     _all_tag = bool(_non_flag)
