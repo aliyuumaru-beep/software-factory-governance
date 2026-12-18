@@ -20,12 +20,13 @@ DEC-031 OAIS-Driven Coding Brief System proposed and reviewed through `gov revie
 (5 rounds, all G1/G2/G3 APPROVED_WITH_CONDITIONS each round). Branch:
 `feat/DEC-031-oais-coding-brief`. No code changes; governance docs only.
 
-Review round verdicts (all APPROVED_WITH_CONDITIONS):
-- Round 1: commit `dc5cdb7` on `chore/post-merge-status-updates` (G3 scope issue resolved)
-- Round 2: commit `dc5cdb7` — same commit, branch corrected to `feat/DEC-031-oais-coding-brief`
-- Round 3: commit `ed887aa` — DEC-031 v3 clean branch
-- Round 4: commit `01f69ac` — DEC-031 v4
-- Round 5: commit `48e48a4` — DEC-031 v5
+Review round verdicts:
+- Round 1: `dc5cdb7` (`chore/post-merge-status-updates`) — G1 AWC, G2 AWC, G3 **ESCALATE** (E1 scope; wrong branch)
+- Round 2: `dc5cdb7` branch corrected to `feat/DEC-031-oais-coding-brief` — G1/G2/G3 AWC
+- Round 3: `ed887aa` (v3) — G1/G2/G3 AWC
+- Round 4: `01f69ac` (v4) — G1/G2/G3 AWC
+- Round 5: `48e48a4` (v5) — G1/G2/G3 AWC
+- Round 6: `dfbfac4` (v6) — G1/G2/G3 AWC (this IMP entry updated at v7 commit)
 
 ### Deliverables
 
