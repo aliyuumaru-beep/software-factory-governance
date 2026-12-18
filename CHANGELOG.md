@@ -11,17 +11,6 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
-## [2.7.2] — 2026-12-18
-
-### Fixed
-- **CI deadlock: governance-gate.yml missing (DEC-030):** `governance / gate` required status
-  check was activated in the branch ruleset (DEC-028) before `governance-gate.yml` existed,
-  blocking all PR merges. Added a stub reusable workflow that always passes; updated
-  `governance.yml` to use a relative path so the stub resolves at PR-branch SHA.
-  Local enforcement (`gov review` → `gov verify`) is unchanged and remains the primary gate.
-
----
-
 ## [2.7.1] — 2026-12-18
 
 ### Fixed

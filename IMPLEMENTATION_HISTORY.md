@@ -8,30 +8,6 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
-## IMP-021
-
-**Date:** 2026-12-18
-**Type:** `BUGFIX`
-**Status:** COMPLETE — governance-gate.yml CI stub; CI deadlock resolved
-
-**Decision reference:** DEC-030
-**Branch:** feat/DEC-029-tag-push-fix
-
-**Summary:** Created `.github/workflows/governance-gate.yml` stub (always passes) and
-updated `governance.yml` to call it via relative path instead of `@main`. Resolves CI
-deadlock introduced when DEC-028 activated the `governance / gate` required status check
-before the reusable workflow existed. Local enforcement (`gov review` → `gov verify`)
-unchanged.
-
-**Deliverables:**
-- `.github/workflows/governance-gate.yml` — new stub reusable workflow
-- `.github/workflows/governance.yml` — relative path fix
-- `DECISION_LOG.md` — DEC-030 entry
-- `CHANGELOG.md` — [2.7.2]
-- `ROADMAP.md` — full CI gate follow-up row
-
----
-
 ## IMP-020
 
 **Date:** 2026-12-18
