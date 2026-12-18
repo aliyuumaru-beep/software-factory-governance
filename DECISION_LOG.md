@@ -280,7 +280,7 @@ The `domains:` field is optional in the broader governance context (it does not 
   as `gov review` prompts)
 - Only `intelligence/` and `source-code-refs/` tiers may be sent to the Claude API;
   `official-docs/` RST/HTML files (CC BY-NC-SA) must never be included in API payloads.
-  `gov brief` enforces this with a real-path check at runtime (see D1 step 3); a
+  `gov brief` enforces this with a real-path check at runtime (see D1 step 4); a
   misconfigured `oais_path` or symlink pointing into `official-docs/` triggers a hard
   error, not a silent inclusion
 - `source-code-refs/` files are located at `<oais_path>/../source-code-refs/` relative
@@ -361,6 +361,15 @@ sanity-check the brief before coding; G1 may REJECT code on grounds that deviate
 brief AND flag in the review if the brief itself appears incorrect, in which case the
 sponsor decides whether to override the brief or re-run `gov brief` with corrected input.
 
+**AR-005 — WP may be under-tagged, evading the threshold**
+A WP that modifies a model but carries only `view` or `config` in `domains:` will be
+treated as below threshold: no brief is generated and G1 will not REJECT. Under-tagging
+can be accidental (agent forgets) or deliberate (avoid the brief step). A WP with no
+`domains:` at all is also silently below threshold (see D2 and D5). Mitigation: G1 has
+a standing duty to flag any diff that touches `models/`, `security/ir.model.access`, or
+`_inherit` while the WP's `BRIEF_STATUS` is `NOT_REQUIRED` or absent. G1 must note the
+mismatch in its review; the sponsor decides whether to require a brief retroactively.
+
 **AR-006 — BRIEF_STATUS MISSING enforcement is prompt-only in Phase 1**
 In Phase 1, the only enforcement of "G1 must REJECT when brief is missing" is the
 `BRIEF_STATUS` line in the G1 prompt; govcore does not mechanically fail the review.
@@ -371,15 +380,6 @@ check. Additionally, a coding agent could hand-edit a brief file to satisfy `BRI
 PRESENT` while the content is incorrect. The delimited prompt block and provenance header
 (D4, D3) reduce but do not eliminate this risk; G1 must still check content.
 
-**AR-005 — WP may be under-tagged, evading the threshold**
-A WP that modifies a model but carries only `view` or `config` in `domains:` will be
-treated as below threshold: no brief is generated and G1 will not REJECT. Under-tagging
-can be accidental (agent forgets) or deliberate (avoid the brief step). A WP with no
-`domains:` at all is also silently below threshold (see D2 and D5). Mitigation: G1 has
-a standing duty to flag any diff that touches `models/`, `security/ir.model.access`, or
-`_inherit` while the WP's `BRIEF_STATUS` is `NOT_REQUIRED` or absent. G1 must note the
-mismatch in its review; the sponsor decides whether to require a brief retroactively.
-
 ### Governance Impact Analysis
 
 | Dimension | Assessment |
@@ -388,7 +388,7 @@ mismatch in its review; the sponsor decides whether to require a brief retroacti
 | Documentation impact | DECISION_LOG, CHANGELOG, IMPLEMENTATION_HISTORY, MODULE_REGISTRY, SPEC.md, ROADMAP |
 | Decision log impact | This entry |
 | Roadmap impact | Adds `gov brief` as a planned feature; Phase 2 (hard-block, auto-inference) deferred |
-| Registry impact | govcore.py REG-014 version bump; `docs/templates/CODING_BRIEF_TEMPLATE.md` as new entry; REG-011 (G1 prompt) updated |
+| Registry impact | govcore.py REG-014 version bump; `templates/CODING_BRIEF_TEMPLATE.md` as new entry; `enforcement/reviewers/G1.md` registered under REG-014; REG-011 static template gets doc-only update |
 | Onboarding impact | New `brief_threshold` and `oais_path` keys in `.governance.json` schema; onboarding docs to note them |
 | Security impact | WP specs and OAIS `intelligence/` content sent to Claude API; same exposure as `gov review`; `official-docs/` RST/HTML excluded from payloads; constraint in Constraints section |
 | Backup/recovery impact | None — no data store; brief files are plain markdown in the repo |
