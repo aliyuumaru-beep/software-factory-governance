@@ -33,7 +33,7 @@ server-side layer is the one that cannot be bypassed.
 | L1 Claude Code user-level hooks | Every Claude Code session on this machine, whatever folder it starts in | Only by editing `~/.claude/settings.json` | `gov hook pre-tool / session-start / stop` |
 | L2 Project bootstrap hooks | Claude Code on a machine where L1 is not installed | Only by editing the repo (which L4 sees) | `.claude/settings.json` in each repo blocks writes until `install.sh` is run |
 | L3 Git hooks | Human developers (any editor, any AI tool) | Yes (`--no-verify`) — advisory | `core.hooksPath` → `gov githook` |
-| L4 GitHub ruleset + `governance / gate` check | Everyone, including repo admins | **No** (no bypass actors) | Reusable workflow in this repo runs docs gate + G1/G2/G3 as independent Claude instances |
+| L4 GitHub ruleset + `governance / gate` check | Everyone, including repo admins | **No** (no bypass actors) | Reusable workflow in this repo runs docs gate + G1/G2/G3 as independent Claude instances. **Current state (DEC-030):** `governance-gate.yml` is a bootstrap stub that always passes. L1–L3 remain the primary enforcement layer. Full CI gate is a Phase 4 roadmap item. Guard: the stub must not be tagged `gate-vN` or made a required check in child repos until replaced. |
 
 ## 3. Requirements
 

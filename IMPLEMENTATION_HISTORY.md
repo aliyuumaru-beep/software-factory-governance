@@ -8,6 +8,32 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-021
+
+**Date:** 2026-12-18
+**Type:** `BUGFIX`
+**Status:** COMPLETE — governance-gate.yml CI stub; CI deadlock resolved
+
+**Decision reference:** DEC-030
+**Branch:** feat/DEC-030-ci-gate-stub
+
+**Summary:** Created `.github/workflows/governance-gate.yml` stub (always passes) to resolve
+CI deadlock introduced when DEC-028 activated the `governance / gate` required status check
+before the reusable workflow existed. Local enforcement (`gov review` → `gov verify`) unchanged.
+Guard documented in SPEC.md, DECISION_LOG, and caller-workflow.yml: stub must not be tagged
+`gate-vN` or made a required check in child repos until full implementation (Phase 4).
+
+**Deliverables:**
+- `.github/workflows/governance-gate.yml` — new stub reusable workflow (REG-015)
+- `enforcement/SPEC.md` — L4 row updated with stub-state note and guard
+- `enforcement/templates/caller-workflow.yml` — DEC-030 guard comment added
+- `MODULE_REGISTRY.md` — REG-015 added; REG-014 updated to v1.1.1
+- `DECISION_LOG.md` — DEC-030 entry
+- `CHANGELOG.md` — [2.7.2]
+- `ROADMAP.md` — full CI gate follow-up row
+
+---
+
 ## IMP-019
 
 **Date:** 2026-12-15

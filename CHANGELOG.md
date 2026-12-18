@@ -11,6 +11,19 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.7.2] — 2026-12-18
+
+### Fixed
+- **CI deadlock: governance-gate.yml missing (DEC-030):** `governance / gate` required status
+  check was activated in the branch ruleset (DEC-028) before `governance-gate.yml` existed,
+  blocking all PR merges. Added a stub reusable workflow (REG-015) that always passes; local
+  enforcement (`gov review` → `gov verify`) unchanged and remains the primary gate.
+  Guard: stub must not be tagged `gate-vN` or made a required check in child repos until
+  replaced by full implementation (Phase 4, 2026-Q4). Guard note added to
+  `enforcement/templates/caller-workflow.yml` and `enforcement/SPEC.md` §L4.
+
+---
+
 ## [2.7.0] — 2026-12-15
 
 ### Added
