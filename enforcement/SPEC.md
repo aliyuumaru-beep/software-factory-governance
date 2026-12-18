@@ -33,7 +33,7 @@ server-side layer is the one that cannot be bypassed.
 | L1 Claude Code user-level hooks | Every Claude Code session on this machine, whatever folder it starts in | Only by editing `~/.claude/settings.json` | `gov hook pre-tool / session-start / stop` |
 | L2 Project bootstrap hooks | Claude Code on a machine where L1 is not installed | Only by editing the repo (which L4 sees) | `.claude/settings.json` in each repo blocks writes until `install.sh` is run |
 | L3 Git hooks | Human developers (any editor, any AI tool) | Yes (`--no-verify`) — advisory | `core.hooksPath` → `gov githook` |
-| L4 GitHub ruleset + `governance / gate` check | Everyone, including repo admins | **No** (no bypass actors) | Reusable workflow in this repo runs docs gate + G1/G2/G3 as independent Claude instances |
+| L4 GitHub ruleset + `governance / gate` check | Everyone, including repo admins | **No** (no bypass actors) | Reusable workflow in this repo runs docs gate + G1/G2/G3 as independent Claude instances. **Current state (DEC-030):** `governance-gate.yml` is a bootstrap stub that always passes. L1–L3 remain the primary enforcement layer. Full CI gate is a Phase 4 roadmap item. Guard: the stub must not be tagged `gate-vN` or made a required check in child repos until replaced. |
 
 ## 3. Requirements
 
@@ -103,7 +103,8 @@ and installs the git hooks. `gov protect` applies the GitHub ruleset.
 - The gate *workflow file* is pinned at `gate-vN` for child repos, but the *engine* it runs
   (`govcore.py`, reviewer prompts) is checked out from this repo's `main`. A merged engine change
   applies to every child repo at once, without a tag bump; `main` here is itself gated by G1–G3 and
-  the sponsor's merge. This is commented at both checkout steps in `governance-gate.yml`.
+  the sponsor's merge. (DEC-030: `governance-gate.yml` is currently a stub; the checkout
+  steps that accomplish this are part of the full Phase 4 implementation.)
 - Reviewer prompts include the PR title and the first 4,000 characters of the PR body, so a PR author
   can attempt prompt injection. Mitigations: reviewers run with no write tools, each reviewer reads
   the diff and files itself, only the last strict `VERDICT:` line counts, and a REJECTED/ESCALATE can
@@ -125,13 +126,16 @@ Criterion 3 becomes true only after these post-merge sponsor actions, in this or
 
 1. Add the `governance-change` label to this PR (the docs gate requires it for `.github/`,
    `.governance.json` and `enforcement/` changes), then merge.
-2. Tag the merged `main` as `gate-v1` and push the tag.
+2. Tag the merged `main` as `gate-v1` and push the tag. **BLOCKED (DEC-030 guard):** do not
+   create or move the `gate-vN` tag while `governance-gate.yml` is a stub (always passes).
+   Creating the tag distributes the stub to child repos. This step is deferred to Phase 4.
 3. In this repo: `gov protect --gate-tags` (main ruleset plus the immutable `gate-v*` tag ruleset).
    Keep the existing `software-factory-governance-v1` ruleset (DEC-011) active. GitHub applies every
    active ruleset together, so this repo keeps DEC-011's squash-only merges, linear history and four
    checks, and gains the `governance / gate` check. Do not delete it unless a new decision replaces it.
 4. In each child repo: set the reviewer secret, merge its onboarding PR, then `gov protect` once its
-   `governance / gate` has passed.
+   `governance / gate` has passed. **BLOCKED (DEC-030 guard):** `gov protect` activates `governance
+   / gate` by default. Do not activate it in child repos until the full gate is in place (Phase 4).
 5. Record the confirmation in a new IMPLEMENTATION_HISTORY entry and mark IMP-009 COMPLETE.
 
 `gov protect --linear-history` additionally forbids merge commits. It is off by default because the
