@@ -27,7 +27,7 @@ Guard documented in SPEC.md, DECISION_LOG, and caller-workflow.yml: stub must no
 - `.github/workflows/governance-gate.yml` — new stub reusable workflow (REG-015)
 - `enforcement/SPEC.md` — L4 row updated with stub-state note and guard
 - `enforcement/templates/caller-workflow.yml` — DEC-030 guard comment added
-- `MODULE_REGISTRY.md` — REG-015 added; REG-014 updated to v1.1.1
+- `MODULE_REGISTRY.md` — REG-015 added
 - `DECISION_LOG.md` — DEC-030 entry
 - `CHANGELOG.md` — [2.7.2]
 - `ROADMAP.md` — full CI gate follow-up row

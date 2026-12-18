@@ -12,6 +12,8 @@
 name: governance / gate
 on:
   workflow_call:
+permissions:
+  contents: read
 jobs:
   gate:
     runs-on: ubuntu-latest
