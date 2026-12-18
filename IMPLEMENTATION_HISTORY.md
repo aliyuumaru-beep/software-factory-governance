@@ -8,6 +8,26 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-020
+
+**Date:** 2026-12-18
+**Type:** `BUGFIX`
+**Status:** COMPLETE — enforcement engine v1.1.1; tag-push ship-gate fix
+
+**Decision reference:** DEC-029
+**Branch:** feat/DEC-029-tag-push-fix
+
+**Summary:** Fixed false-positive ship-gate block on `git push origin <tag>`. Two locations
+patched in `govcore.py`: the Claude pre-tool hook R7 path and the git pre-push hook. Force-push
+of tags remains denied. 4 new regression tests (TC-1–TC-4).
+
+**Deliverables:**
+- `enforcement/govcore.py` v1.1.1 — tag bypass in hook_pre_tool + cmd_githook pre-push
+- `enforcement/tests/test_gov.py` — TC-1–TC-4 (92/94 pass)
+- CHANGELOG v2.7.1, DECISION_LOG DEC-029
+
+---
+
 ## IMP-019
 
 **Date:** 2026-12-15

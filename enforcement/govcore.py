@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import sys
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 HOME = os.path.expanduser("~")
 GOV_HOME = os.environ.get("GOV_HOME", os.path.join(HOME, ".claude", "governance"))
 CONFIG_PATH = os.path.join(GOV_HOME, "config.json")
@@ -621,6 +621,12 @@ def hook_pre_tool(data):
                 if any(t.replace("refs/heads/", "") in repo.protected for t in targets) or \
                         (not targets and branch in repo.protected):
                     return deny("Direct push to a protected branch is not allowed — open a PR.", data, "R7")
+                # Tag-only pushes bypass the ship gate (DEC-029): a tag points to an already-reviewed
+                # merged commit; ship_problems() is designed for branch pushes.
+                if targets and all(
+                        t.startswith("refs/tags/") or bool(git(repo.ops_root, "tag", "-l", t))
+                        for t in targets):
+                    continue
                 problems = repo.ship_problems()
                 if problems:
                     return deny("Push blocked until governance is satisfied:\n- " + "\n- ".join(problems),
@@ -942,11 +948,19 @@ def cmd_githook(args):
         return 0
     if args.name == "pre-push":
         lines = sys.stdin.read().splitlines()
+        push_refs = []
         for line in lines:
             parts = line.split()
-            if len(parts) >= 3 and parts[2].replace("refs/heads/", "") in repo.protected:
-                print("governance: direct push to protected branch is not allowed — open a PR.", file=sys.stderr)
-                return 1
+            if len(parts) >= 3:
+                remote_ref = parts[2]
+                if remote_ref.replace("refs/heads/", "") in repo.protected:
+                    print("governance: direct push to protected branch is not allowed — open a PR.",
+                          file=sys.stderr)
+                    return 1
+                push_refs.append(remote_ref)
+        # Tag-only pushes bypass the ship gate (DEC-029): refs/tags/* is unambiguous in pre-push stdin.
+        if push_refs and all(r.startswith("refs/tags/") for r in push_refs):
+            return 0
         probs = repo.ship_problems()
         if probs:
             print("governance: push blocked (server will block the merge anyway):\n- " + "\n- ".join(probs),

@@ -367,6 +367,41 @@ sh("git worktree remove %s --force" % WT, cwd=REPO)
 sh("git worktree remove %s --force" % WT2, cwd=REPO)
 sh("git branch -d feat/wt-test 2>/dev/null; git branch -d feat/dec-test-001 2>/dev/null; true", cwd=REPO)
 
+# ── DEC-029 tag-push ship-gate fix ─────────────────────────────────────────
+sh("git switch -q feat/test", cwd=REPO)
+sh("git tag test-tag-v1 HEAD", cwd=REPO)
+
+# TC-1: tag push allowed from main (pre-tool hook) — no reviews, no feature branch
+sh("git switch -q main", cwd=REPO)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 tag push from main is allowed (pre-tool hook)", dec == "allow", str(r)[:200])
+
+# TC-2: branch push from main still blocked
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin main"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 branch push to main still denied (pre-tool hook)", dec == "deny", str(r)[:200])
+
+# TC-3: force-push of tag still denied
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push -f origin test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 force-push of tag still denied (pre-tool hook)", dec == "deny", str(r)[:200])
+
+# TC-4: pre-push git hook stdin — tag refs bypass ship gate
+p4 = gov("githook pre-push", cwd=REPO,
+         inp="refs/tags/test-tag-v1 abc1234 refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n")
+check("DEC-029 pre-push hook: tag ref bypasses ship gate (exit 0)",
+      p4.returncode == 0, "rc=%d stderr=%s" % (p4.returncode, p4.stderr[:100]))
+
+sh("git tag -d test-tag-v1", cwd=REPO)
+sh("git switch -q feat/test", cwd=REPO)
+
 # ── report ─────────────────────────────────────────────────────────────────
 fails = 0
 for ok, name, detail in RESULTS:

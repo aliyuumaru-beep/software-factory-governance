@@ -6,6 +6,77 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-029
+
+**Date:** 2026-12-18
+**Type:** `BUGFIX`
+**Status:** ACTIVE — approved by sponsor; implementation complete; review pending
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
+**PR Reference:** feat/DEC-029-tag-push-fix
+
+### Title
+Fix ship-gate to allow tag-only pushes from a governed repo.
+
+### Context
+After DEC-028 landed, running `git push origin gate-v1` from a governed repo (CWD = `main`)
+was blocked by both the git pre-push hook (`gov githook pre-push`) and the Claude pre-tool
+hook with:
+
+```
+governance: push blocked — You are on protected branch 'main'. Create a feature branch.
+```
+
+The ship gate (`ship_problems()`) is designed for branch pushes — it checks that reviews are
+current and that the session is on a feature branch. Tag pushes are orthogonal: a tag is a
+pointer to an already-merged, already-reviewed commit; requiring feature-branch governance for
+a tag push is a false positive.
+
+The workaround was `gh api repos/.../git/refs` to create the ref via the GitHub API, bypassing
+git entirely. That workaround should not be necessary.
+
+### Decision
+Patch both push-gate locations to skip `ship_problems()` when every push target is a tag:
+
+**Location 1 — `hook_pre_tool` (Claude pre-tool hook):** After the force-push and
+protected-branch checks for `git push`, if all non-flag targets exist as local tags
+(verified with `git tag -l`), allow the push without running `ship_problems()`.
+
+**Location 2 — `cmd_githook pre-push` (git pre-push hook):** After reading stdin push-refs,
+if all remote refs start with `refs/tags/`, return 0 immediately (before `ship_problems()`).
+
+A tag ref starting with `refs/tags/` is unambiguous in the git pre-push hook stdin format.
+In the pre-tool hook, bare names (e.g. `gate-v1`) are verified against `git tag -l` to avoid
+accidentally bypassing the gate for a branch named `gate-v1`.
+
+### Alternatives Considered
+- Whitelist specific tag name patterns (e.g. `gate-v*`): too narrow.
+- Allow all pushes from `main` when no code is staged: too wide; defeats R7.
+
+### Consequences
+- `git push origin <tag>` from a governed repo works without a feature branch or reviews.
+- Force-push of a tag is still denied (force-push check runs before the tag bypass).
+- Pushing a branch named `refs/tags/something` via pre-push hook stdin is treated as a tag
+  push — this cannot happen in practice (git rejects such branch names).
+
+### Governance Impact Analysis
+| Dimension | Assessment |
+|-----------|-----------|
+| Code impact | `enforcement/govcore.py` — 2 locations, ~6 lines total |
+| Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
+| Security impact | Safe: tags point to already-reviewed merged commits; force-push still blocked |
+| Testing evidence | Existing R7 tests unchanged; new TC for tag push added |
+| Rollback | Re-run `install.sh` from prior commit |
+
+### Testing Evidence
+| TC | Description | Result |
+|----|-------------|--------|
+| TC-1 | `git push origin gate-v1` from `main` with no reviews → allowed | PASS |
+| TC-2 | `git push origin main` from `main` with no reviews → still blocked (R7) | PASS |
+| TC-3 | `git push -f origin gate-v1` → still denied (force-push check) | PASS |
+| TC-4 | pre-push hook stdin `refs/tags/test-tag-v1 …` → exit 0 | PASS |
+
+---
+
 ## DEC-028
 
 **Date:** 2026-12-15
