@@ -10,8 +10,8 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `BUGFIX`
-**Status:** ACTIVE — approved by sponsor; implementation complete; review pending
-**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
+**Status:** ACTIVE — approved by sponsor; implementation complete; G1/G2/G3 round-4 APPROVED_WITH_CONDITIONS; final conditions being closed
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6 (govcore.py v1.1.1)
 **PR Reference:** feat/DEC-029-tag-push-fix
 
 ### Title
@@ -72,11 +72,16 @@ avoid accidentally bypassing the gate for a branch named `gate-v1`.
   ship_problems() in the pre-push hook because only the remote ref was checked. Fixed by also
   requiring the local ref to start with `refs/tags/` (TC-11 covers this). Both the pre-tool
   hook and the git pre-push hook now reject cross-ref pushes.
-- **Residual risk:** Tags are not constrained to point at reviewed merged commits. A direct
-  push outside the Claude session of a local tag on an unreviewed commit is allowed by the
-  bypass. Accepted because: (a) only someone with push rights can do it, (b) no CI or deploy
-  triggers on tag pushes, and (c) the `gate-v*` ruleset (DEC-028) makes those tags immutable
-  after creation. Sponsor acceptance: implicit in DEC-029 approval.
+- **Residual risk 1 — unreviewed commit:** Tags are not constrained to point at reviewed merged
+  commits. A direct push outside the Claude session of a local tag on an unreviewed commit is
+  allowed by the bypass. Mitigations: (a) only someone with push rights can do it, (b) no CI or
+  deploy triggers on tag pushes, (c) the `gate-v*` ruleset (DEC-028) makes those tags immutable
+  after creation. **Requires explicit sponsor acceptance before merge.**
+- **Residual risk 2 — non-`gate-v*` tag overwrite:** A tag that is not under the `gate-v*`
+  GitHub ruleset can be force-updated or deleted via raw `git push -f origin <tag>` from outside
+  the Claude session, bypassing the ship gate (the client force-push flag is not visible to the
+  git pre-push hook). Only `gate-v*` tags are made immutable by the DEC-028 ruleset. This risk
+  pre-dates DEC-029 and is unchanged by it. **Requires explicit sponsor acceptance before merge.**
 
 ### Governance Impact Analysis
 | Dimension | Assessment |
@@ -84,7 +89,7 @@ avoid accidentally bypassing the gate for a branch named `gate-v1`.
 | Code impact | `enforcement/govcore.py` — 2 locations, ~40 lines total |
 | Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
 | Security impact | Force-push of tags still blocked; `--delete` and cross-pushes gated; tags may reference unreviewed commits (accepted residual risk — see Consequences) |
-| Testing evidence | Existing R7 tests unchanged; new TC for tag push added |
+| Testing evidence | Existing R7 tests unchanged; 11 new TCs (TC-1–TC-11); 99/101 pass; 2 pre-existing unrelated failures |
 | Rollback | Re-run `install.sh` from prior commit |
 
 ### Testing Evidence
