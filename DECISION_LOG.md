@@ -10,7 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `BUGFIX`
-**Status:** DRAFT — awaiting gov start
+**Status:** ACTIVE — approved by sponsor; implementation complete; PR pending merge
 **Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
 
 ### Title
@@ -45,6 +45,10 @@ implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
 - Risk: CI `governance / gate` will pass for any PR; local hooks remain the primary guard.
 - Guard: the stub must not be tagged `gate-vN` or used as a required check in child repos
   until replaced by a real implementation.
+- Accepted risk: `gov onboard` copies `caller-workflow.yml` and `gov protect` activates the
+  `governance / gate` required check by default. A child repo onboarded before the Phase 4
+  implementation gets a misleading CI-green. Mitigation: guard note in `caller-workflow.yml`
+  (done); Phase 4 DEC will add a code-level guard in `gov protect`.
 - Full CI-gate implementation closes this gap (future DEC, Phase 4).
 
 ### Governance Impact Analysis
@@ -59,7 +63,7 @@ implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
 | Onboarding impact | Stub must not be tagged/distributed until real implementation; note added to caller-workflow.yml |
 | Security impact | CI gate reduced to stub; local enforcement unchanged; guard prevents propagation to child repos |
 | Backup/recovery impact | None |
-| Rollback impact | Delete governance-gate.yml and revert governance.yml |
+| Rollback impact | Delete `.github/workflows/governance-gate.yml` (governance.yml unchanged) |
 | Testing evidence | PR CI satisfies `governance / gate` after this fix |
 
 ---

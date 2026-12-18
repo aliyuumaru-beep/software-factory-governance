@@ -1,5 +1,7 @@
-# SPEC-GOV-ENF-001 — Governance gate CI stub (Phase 4 deliverable; DEC-014).
-# `governance / gate` is NOT yet required. See DEC-014 §Consequences. Do not activate required_status_checks until governance-gate.yml is implemented.
+# SPEC-GOV-ENF-001 — Governance gate CI caller (DEC-014, DEC-030).
+# `governance / gate` is REQUIRED (ruleset software-factory-main, activated DEC-028).
+# governance-gate.yml is currently a STUB (always passes, DEC-030); full implementation
+# is a Phase 4 roadmap item. See DEC-030 for guard conditions on child repos.
 name: governance
 on:
   pull_request:
