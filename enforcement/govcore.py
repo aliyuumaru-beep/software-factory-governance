@@ -641,6 +641,16 @@ def hook_pre_tool(data):
                                "refs/heads/" + _x):
                             _all_tag = False
                             break
+                        # Tag commit must be reachable from origin/main (DEC-029 Risk-1)
+                        _tc = git(repo.ops_root, "rev-parse",
+                                  "refs/tags/" + _x + "^{commit}")
+                        if not _tc:
+                            _all_tag = False
+                            break
+                        if "origin/main" not in git(repo.ops_root, "branch",
+                                                    "--remote", "--contains", _tc):
+                            _all_tag = False
+                            break
                     if _all_tag:
                         continue
                 problems = repo.ship_problems()
@@ -967,6 +977,7 @@ def cmd_githook(args):
         push_refs = []
         local_refs = []
         local_shas = []
+        remote_shas = []
         for line in lines:
             parts = line.split()
             if len(parts) >= 4:
@@ -978,13 +989,24 @@ def cmd_githook(args):
                 push_refs.append(remote_ref)
                 local_refs.append(parts[0])
                 local_shas.append(parts[1])
+                remote_shas.append(parts[3])
         # Tag-only pushes bypass the ship gate (DEC-029): both local and remote ref must start
-        # with refs/tags/ (blocks branch:refs/tags/x cross-pushes); no deletion (zero sha).
+        # with refs/tags/; no deletion (zero local sha); no overwrite (zero remote sha = new
+        # tag only); tagged commit must be reachable from origin/main (no unreviewed commits).
         if push_refs \
                 and all(r.startswith("refs/tags/") for r in push_refs) \
                 and all(r.startswith("refs/tags/") for r in local_refs) \
-                and not any(s.strip("0") == "" for s in local_shas):
-            return 0
+                and not any(s.strip("0") == "" for s in local_shas) \
+                and all(s.strip("0") == "" for s in remote_shas):
+            _all_on_main = True
+            for _lsha in local_shas:
+                _commit = git(repo.ops_root, "rev-parse", _lsha + "^{commit}")
+                if not _commit or "origin/main" not in git(
+                        repo.ops_root, "branch", "--remote", "--contains", _commit):
+                    _all_on_main = False
+                    break
+            if _all_on_main:
+                return 0
         probs = repo.ship_problems()
         if probs:
             print("governance: push blocked (server will block the merge anyway):\n- " + "\n- ".join(probs),

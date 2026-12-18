@@ -368,8 +368,11 @@ sh("git worktree remove %s --force" % WT2, cwd=REPO)
 sh("git branch -d feat/wt-test 2>/dev/null; git branch -d feat/dec-test-001 2>/dev/null; true", cwd=REPO)
 
 # ── DEC-029 tag-push ship-gate fix ─────────────────────────────────────────
-sh("git switch -q feat/test", cwd=REPO)
-sh("git tag test-tag-v1 HEAD", cwd=REPO)
+# test-tag-v1 points to a commit on origin/main (reviewed/merged); unrev-tag-v1 does not
+_main_sha = sh("git rev-parse origin/main", cwd=REPO).stdout.strip()
+_feat_sha = sh("git rev-parse feat/test", cwd=REPO).stdout.strip()
+sh("git tag test-tag-v1 %s" % _main_sha, cwd=REPO)
+sh("git tag unrev-tag-v1 %s" % _feat_sha, cwd=REPO)
 
 # TC-1: tag push allowed from main (pre-tool hook) — no reviews, no feature branch
 sh("git switch -q main", cwd=REPO)
@@ -393,9 +396,9 @@ r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
 dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
 check("DEC-029 force-push of tag still denied (pre-tool hook)", dec == "deny", str(r)[:200])
 
-# TC-4: pre-push git hook stdin — tag refs bypass ship gate
+# TC-4: pre-push git hook stdin — tag on origin/main bypasses ship gate
 p4 = gov("githook pre-push", cwd=REPO,
-         inp="refs/tags/test-tag-v1 abc1234 refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n")
+         inp="refs/tags/test-tag-v1 %s refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n" % _main_sha)
 check("DEC-029 pre-push hook: tag ref bypasses ship gate (exit 0)",
       p4.returncode == 0, "rc=%d stderr=%s" % (p4.returncode, p4.stderr[:100]))
 
@@ -434,6 +437,14 @@ check("DEC-029 pre-push hook: mixed tag+branch still runs ship gate (non-zero)",
       p8.returncode != 0, "rc=%d stderr=%s" % (p8.returncode, p8.stderr[:100]))
 sh("git switch -q main", cwd=REPO)
 
+# TC-12: unreviewed tag (not on origin/main) falls through to ship gate (pre-tool hook)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin unrev-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 unreviewed tag (not on origin/main) denied (pre-tool hook)",
+      dec == "deny", str(r)[:200])
+
 # TC-9: --delete flag falls through to ship gate (pre-tool hook)
 r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
                        "tool_name": "Bash",
@@ -449,11 +460,24 @@ check("DEC-029 pre-push hook: deletion line (zero sha) falls through (non-zero e
 
 # TC-11: pre-push hook cross-push (branch local ref → tag remote ref) falls through
 p11 = gov("githook pre-push", cwd=REPO,
-          inp="refs/heads/feat/test abc1234 refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n")
+          inp="refs/heads/feat/test %s refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n" % _feat_sha)
 check("DEC-029 pre-push hook: branch-to-tag cross-push falls through (non-zero)",
       p11.returncode != 0, "rc=%d stderr=%s" % (p11.returncode, p11.stderr[:100]))
 
+# TC-13: pre-push hook non-zero remote sha (tag overwrite) falls through to ship gate
+p13 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/test-tag-v1 %s refs/tags/test-tag-v1 abc0000000000000000000000000000000000001\n" % _main_sha)
+check("DEC-029 pre-push hook: non-zero remote sha (overwrite) falls through (non-zero)",
+      p13.returncode != 0, "rc=%d stderr=%s" % (p13.returncode, p13.stderr[:100]))
+
+# TC-14: pre-push hook unreviewed commit (not on origin/main) falls through to ship gate
+p14 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/unrev-tag-v1 %s refs/tags/unrev-tag-v1 0000000000000000000000000000000000000000\n" % _feat_sha)
+check("DEC-029 pre-push hook: unreviewed commit not on origin/main falls through (non-zero)",
+      p14.returncode != 0, "rc=%d stderr=%s" % (p14.returncode, p14.stderr[:100]))
+
 sh("git tag -d test-tag-v1", cwd=REPO)
+sh("git tag -d unrev-tag-v1 2>/dev/null; true", cwd=REPO)
 sh("git switch -q feat/test", cwd=REPO)
 
 # ── report ─────────────────────────────────────────────────────────────────

@@ -98,14 +98,14 @@ and installs the git hooks. `gov protect` applies the GitHub ruleset.
   `pip install pkg && cat ~/.claude/governance/file` even though only the `cat` is the concern;
   the fix is to avoid chaining package-manager installs with governance-path operations.
 - **R7 tag-push exception (DEC-029):** `git push origin <tag>` from a governed repo is allowed
-  without a feature branch or current reviews, provided the target is an exact verified local tag
-  (`git rev-parse --verify refs/tags/<name>`) with no same-name branch, no deletion/mirror flags,
-  and no `src:dst` cross-push refspec. `git push --delete`, deletion refspecs (`:name`), force-push
-  of tags, mixed branch+tag pushes, and branch→tag cross-pushes (checked in both hooks) all still
-  run the full ship gate. The git pre-push hook enforces this by requiring both local and remote ref
-  to start with `refs/tags/`, closing the `branch:refs/tags/x` bypass that the pre-tool hook also
-  blocks. No CI or deploy automation in this repo triggers on tag pushes; the `gate-v*` ruleset
-  (DEC-028) only makes those tags immutable after creation.
+  without a feature branch or current reviews, provided ALL of the following hold:
+  (1) the target is an exact verified local tag (`git rev-parse --verify refs/tags/<name>`) with
+  no same-name branch; (2) no deletion/mirror flags (`--delete`, `-d`, `--mirror`, `--all`);
+  (3) no deletion or `src:dst` cross-push refspec; (4) the tagged commit is reachable from
+  `origin/main` (`git branch --remote --contains <commit>` includes `origin/main`); and in the
+  git pre-push hook also (5) both local and remote ref start with `refs/tags/` (closing
+  `branch:refs/tags/x`), (6) the local sha is non-zero (not a deletion), and (7) the remote sha
+  is all-zeros (new tag, not an overwrite). TC-1 to TC-14 cover all bypass and fall-through paths.
 - R5 treats `psql` as mutating unless it is `-l` or a `-c` command with no write SQL and no input
   redirect, so `psql DB < file`, piped SQL, heredocs and `-f` all need a backup and confirmation
   (fail safe; a read-only `-c` that contains `<` asks unnecessarily).

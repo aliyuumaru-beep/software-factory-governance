@@ -72,16 +72,13 @@ avoid accidentally bypassing the gate for a branch named `gate-v1`.
   ship_problems() in the pre-push hook because only the remote ref was checked. Fixed by also
   requiring the local ref to start with `refs/tags/` (TC-11 covers this). Both the pre-tool
   hook and the git pre-push hook now reject cross-ref pushes.
-- **Residual risk 1 — unreviewed commit:** Tags are not constrained to point at reviewed merged
-  commits. A direct push outside the Claude session of a local tag on an unreviewed commit is
-  allowed by the bypass. Mitigations: (a) only someone with push rights can do it, (b) no CI or
-  deploy triggers on tag pushes, (c) the `gate-v*` ruleset (DEC-028) makes those tags immutable
-  after creation. **Requires explicit sponsor acceptance before merge.**
-- **Residual risk 2 — non-`gate-v*` tag overwrite:** A tag that is not under the `gate-v*`
-  GitHub ruleset can be force-updated or deleted via raw `git push -f origin <tag>` from outside
-  the Claude session, bypassing the ship gate (the client force-push flag is not visible to the
-  git pre-push hook). Only `gate-v*` tags are made immutable by the DEC-028 ruleset. This risk
-  pre-dates DEC-029 and is unchanged by it. **Requires explicit sponsor acceptance before merge.**
+- **Risk 1 CLOSED (DEC-029 round-5):** The bypass now requires the tagged commit to be reachable
+  from `origin/main` in both hooks (`git branch --remote --contains <commit>` must include
+  `origin/main`). Tags on unreviewed feature-branch commits fall through to `ship_problems()`.
+  TC-12 (pre-tool hook) and TC-14 (pre-push hook) cover this.
+- **Risk 2 CLOSED (DEC-029 round-5):** The pre-push hook now requires all remote shas to be
+  all-zeros (new tag only). A non-zero remote sha (tag overwrite attempt) falls through to
+  `ship_problems()`. TC-13 covers this.
 
 ### Governance Impact Analysis
 | Dimension | Assessment |
@@ -89,7 +86,7 @@ avoid accidentally bypassing the gate for a branch named `gate-v1`.
 | Code impact | `enforcement/govcore.py` — 2 locations, ~40 lines total |
 | Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
 | Security impact | Force-push of tags still blocked; `--delete` and cross-pushes gated; tags may reference unreviewed commits (accepted residual risk — see Consequences) |
-| Testing evidence | Existing R7 tests unchanged; 11 new TCs (TC-1–TC-11); 99/101 pass; 2 pre-existing unrelated failures |
+| Testing evidence | Existing R7 tests unchanged; 14 new TCs (TC-1–TC-14); 102/104 pass; 2 pre-existing unrelated failures |
 | Rollback | Re-run `install.sh` from prior commit |
 
 ### Testing Evidence
@@ -106,8 +103,11 @@ avoid accidentally bypassing the gate for a branch named `gate-v1`.
 | TC-9 | `git push --delete origin test-tag-v1` → ship gate fires, denied | PASS |
 | TC-10 | pre-push stdin deletion line (local sha = all zeros) → ship gate fires (non-zero) | PASS |
 | TC-11 | pre-push stdin `refs/heads/feat/x … refs/tags/x …` (branch→tag) → ship gate fires | PASS |
+| TC-12 | pre-tool hook: tag on unreviewed commit (not on origin/main) → denied | PASS |
+| TC-13 | pre-push hook: non-zero remote sha (overwrite) → ship gate fires | PASS |
+| TC-14 | pre-push hook: tag commit not on origin/main → ship gate fires | PASS |
 
-**Test suite total: 99/101 pass.** Two pre-existing failures (unrelated to DEC-029):
+**Test suite total: 102/104 pass.** Two pre-existing failures (unrelated to DEC-029):
 - "R5 psql reading a file via < on live db denied" — R5 hook does not detect shell redirects
 - "R5 SQL piped into psql on live db denied" — R5 hook does not detect pipe-fed SQL
 Both failures pre-date DEC-028. They are accepted limits documented in SPEC.md §4.
