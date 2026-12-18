@@ -6,6 +6,135 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-029
+
+**Date:** 2026-12-18
+**Type:** `BUGFIX`
+**Status:** ACTIVE — approved by sponsor; implementation complete; gov verify READY 2026-12-18; PR pending merge
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6 (govcore.py v1.1.1)
+**PR Reference:** feat/DEC-029-tag-push-fix
+
+### Title
+Fix ship-gate to allow tag-only pushes from a governed repo.
+
+### Context
+After DEC-028 landed, running `git push origin gate-v1` from a governed repo (CWD = `main`)
+was blocked by both the git pre-push hook (`gov githook pre-push`) and the Claude pre-tool
+hook with:
+
+```
+governance: push blocked — You are on protected branch 'main'. Create a feature branch.
+```
+
+The ship gate (`ship_problems()`) is designed for branch pushes — it checks that reviews are
+current and that the session is on a feature branch. Tag pushes are orthogonal: a tag is a
+pointer to an already-merged, already-reviewed commit; requiring feature-branch governance for
+a tag push is a false positive.
+
+The workaround was `gh api repos/.../git/refs` to create the ref via the GitHub API, bypassing
+git entirely. That workaround should not be necessary.
+
+### Decision
+Patch both push-gate locations to skip `ship_problems()` when every push target is a tag:
+
+**Location 1 — `hook_pre_tool` (Claude pre-tool hook):** After the force-push and
+protected-branch checks for `git push`, bypass applies only when ALL hold: (a) no
+`--delete`/`-d`/`--mirror`/`--all`/`--tags`/`--follow-tags` flags and no combined short flag
+containing `d` or `f` (e.g. `-fd`, `-df`); (b) no `:` in any target (deletion or cross-push);
+(c) every target exists as an exact local tag (`git rev-parse --verify refs/tags/<name>`); (d)
+no same-name branch (`refs/heads/<name>` must not exist); (e) the tag's target commit is
+reachable from `origin/main` (exact line match: `"origin/main" in
+{l.strip() for l in git branch --remote --contains <commit>}`). Ancestry is hardcoded to
+`origin/main` and relies on the local remote-tracking ref (stale if fetch hasn't run — fails
+closed).
+
+**Location 2 — `cmd_githook pre-push` (git pre-push hook):** Collects local ref, local sha,
+remote ref, and remote sha from each stdin line. Bypass applies only when ALL hold: (a) all
+remote AND local refs start with `refs/tags/`; (b) no local sha is all-zeros (not a deletion);
+(c) all remote shas are all-zeros (new tag only, not an overwrite); (d) each tag's target
+commit resolves and is reachable from `origin/main` (exact line match). Same `origin/main`
+hardcoding and stale-ref caveat as Location 1.
+
+### Alternatives Considered
+- Whitelist specific tag name patterns (e.g. `gate-v*`): too narrow.
+- Allow all pushes from `main` when no code is staged: too wide; defeats R7.
+
+### Consequences
+- `git push origin <tag>` from a governed repo works without a feature branch or reviews,
+  provided the target is a verified local tag with no same-name branch.
+- Force-push of a tag is still denied (force-push check runs before the tag bypass).
+- Deletion refspecs (`:name`) and `src:dst` cross-push refspecs fall through to `ship_problems()`
+  — the bypass does not apply to them.
+- Pushing a branch named `refs/tags/something` via pre-push hook stdin is treated as a tag
+  push — this cannot happen in practice (git rejects such branch names).
+- **Closed risk (DEC-029 round-3):** `git push origin branch:refs/tags/x` previously bypassed
+  ship_problems() in the pre-push hook because only the remote ref was checked. Fixed by also
+  requiring the local ref to start with `refs/tags/` (TC-11 covers this). Both the pre-tool
+  hook and the git pre-push hook now reject cross-ref pushes.
+- **Risk 1 CLOSED (DEC-029 round-5):** The bypass now requires the tagged commit to be reachable
+  from `origin/main` in both hooks (exact line match; TC-12/14).
+- **Risk 2 CLOSED (DEC-029 round-5):** The pre-push hook now requires all remote shas to be
+  all-zeros (new tag only); TC-13 covers this. The pre-tool hook relies on git rejecting
+  non-forced tag updates and on the force-push check that runs before the bypass.
+- **Combined-flag gap CLOSED (DEC-029 round-6):** Combined short flags like `-fd` and `-df`
+  bypassed both the force check and the `--delete` check. Fixed by treating any combined short
+  flag containing `d` or `f` as destructive. TC-17/TC-18 cover this.
+- **`--tags`/`--follow-tags` gap CLOSED (DEC-029 round-8):** `git push origin <tag> --tags`
+  pushed every local tag including unreviewed ones. Fixed by treating `--tags` and
+  `--follow-tags` as non-bypass flags. TC-19 covers this.
+- **Remaining accepted limits:** `origin/main` is hardcoded (non-`origin` remotes or non-`main`
+  default branches never get the bypass — fails closed). The ancestry check uses the local
+  remote-tracking ref (stale until `git fetch` — fails closed). The target remote is not
+  validated in the pre-tool hook (a tag on a merged commit may be pushed to any remote —
+  acceptable because the commit is already on origin/main). Combined short flags containing `d`
+  or `f` (e.g. `-fu`, `-fd`) are caught by `_destructive` and fall through to `ship_problems()`;
+  the earlier force check at govcore.py:617 also catches `-f`, `--force`, and
+  `--force-with-lease` explicitly.
+- **Follow-up noted:** Restricting the pre-tool hook bypass to `origin` only, and deriving
+  the main branch from `repo.protected`, can be addressed in a future DEC when non-`main`
+  repos are onboarded.
+
+### Governance Impact Analysis
+| Dimension | Assessment |
+|-----------|-----------|
+| Code impact | `enforcement/govcore.py` — 2 locations, ~70 lines total |
+| Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
+| Security impact | Force-push blocked; `--delete`, cross-pushes, overwrites, and unreviewed commits all gated; both hooks use exact line match on remote branch set for ancestry check |
+| Testing evidence | Existing R7 tests unchanged; 19 new TCs (TC-1–TC-19); 107/109 pass; 2 pre-existing unrelated failures |
+| Backup/recovery impact | None — no data store touched; rollback = re-run `install.sh` from prior commit |
+| Onboarding impact | None — existing repos unaffected; non-`main` repos never trigger the bypass (fails closed) |
+| Rollback | Re-run `install.sh` from prior commit |
+
+### Testing Evidence
+| TC | Description | Result |
+|----|-------------|--------|
+| TC-1 | `git push origin gate-v1` from `main` with no reviews → allowed | PASS |
+| TC-2 | `git push origin main` from `main` with no reviews → still blocked (R7) | PASS |
+| TC-3 | `git push -f origin gate-v1` → still denied (force-push check) | PASS |
+| TC-4 | pre-push hook stdin `refs/tags/test-tag-v1 …` → exit 0 | PASS |
+| TC-5 | deletion refspec `:test-tag-v1` from main → ship gate fires, denied | PASS |
+| TC-6 | `feat/test:refs/tags/x` cross-push from main → ship gate fires, denied | PASS |
+| TC-7 | bare name that is both branch and tag → ship gate fires, denied | PASS |
+| TC-8 | pre-push stdin with mixed tag+branch refs → ship gate fires (non-zero) | PASS |
+| TC-9 | `git push --delete origin test-tag-v1` → ship gate fires, denied | PASS |
+| TC-10 | pre-push stdin deletion line (local sha = all zeros) → ship gate fires (non-zero) | PASS |
+| TC-11 | pre-push stdin `refs/heads/feat/x … refs/tags/x …` (branch→tag) → ship gate fires | PASS |
+| TC-12 | pre-tool hook: tag on unreviewed commit (not on origin/main) → denied | PASS |
+| TC-13 | pre-push hook: non-zero remote sha (overwrite) → ship gate fires | PASS |
+| TC-14 | pre-push hook: tag commit not on origin/main → ship gate fires | PASS |
+| TC-15 | commit only on `origin/main-hotfix` → denied (pre-tool hook, substring bypass closed) | PASS |
+| TC-16 | commit only on `origin/main-hotfix` → ship gate fires (pre-push hook) | PASS |
+| TC-17 | `git push -fd origin <tag>` (combined force+delete) → ship gate fires | PASS |
+| TC-18 | `git push -df origin <tag>` (order-independent) → ship gate fires | PASS |
+| TC-19 | `git push origin <tag> --tags` → ship gate fires (--tags pushes all local tags) | PASS |
+
+**Test suite total: 107/109 pass.** Two pre-existing failures (unrelated to DEC-029):
+- "R5 psql reading a file via < on live db denied" — R5 hook does not detect shell redirects
+- "R5 SQL piped into psql on live db denied" — R5 hook does not detect pipe-fed SQL
+Both failures pre-date DEC-028. They are accepted limits documented in SPEC.md §4.
+
+---
+
 ## DEC-030
 
 **Date:** 2026-12-18
@@ -58,9 +187,7 @@ implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
   failure (workflow file not found), not a false green. The stub is on `@main` only. No child
   repo currently has the required check active (`gov protect` has not been run on any child).
   Risk is contained to this repo's PRs until gate-v1 is moved or a gate-vN tag is created.
-- Numbering note: DEC-029, IMP-020, and CHANGELOG [2.7.1] are on branch `feat/DEC-029-tag-push-fix`
-  (govcore.py v1.1.1 tag-push fix) which will merge after this PR. The apparent gaps in numbering
-  are intentional; they fill in when DEC-029 merges.
+- Numbering note: DEC-029, IMP-020, and CHANGELOG [2.7.1] merged via PR #14 (2026-12-18).
 - Full CI-gate implementation closes this gap (future DEC, Phase 4).
 
 ### Governance Impact Analysis

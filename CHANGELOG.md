@@ -11,8 +11,6 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
-<!-- [2.7.1] will appear here when feat/DEC-029-tag-push-fix merges (govcore.py v1.1.1) -->
-
 ## [2.7.2] — 2026-12-18
 
 ### Fixed
@@ -25,6 +23,24 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
   `enforcement/templates/caller-workflow.yml` and `enforcement/SPEC.md` §L4.
   Bootstrap: `governance.yml` `uses:` changed to relative path so PR #15 can self-pass;
   Phase 4 must revert to `@main` when the full gate replaces the stub.
+
+---
+
+## [2.7.1] — 2026-12-18
+
+### Fixed
+- **Tag-push ship-gate false positive (DEC-029):** `git push origin <tag>` from a governed repo
+  was incorrectly blocked by the ship gate ("You are on protected branch 'main'"). Tags point
+  to already-merged reviewed commits — ship gate checks are not appropriate.
+  - `hook_pre_tool` (Claude pre-tool hook): tag targets verified via `git rev-parse --verify`; ship_problems()
+    skipped for tag-only pushes.
+  - `cmd_githook pre-push` (git pre-push hook): remote refs starting with `refs/tags/` bypass
+    ship_problems(). Force-push remains denied.
+  - 19 new regression tests (TC-1–TC-19); 107/109 total pass (2 pre-existing unrelated failures).
+  - Both hooks require tagged commit reachable from `origin/main` (exact line match, closes substring bypass).
+  - Pre-push hook also requires remote sha all-zeros (new tag only, not overwrite); pre-tool hook relies on git rejecting non-forced tag updates and the force-push check.
+  - Combined short flags like `-fd`/`-df` now detected as destructive in pre-tool hook (TC-17/TC-18).
+  - `--tags`/`--follow-tags` treated as non-bypass (pushes every local tag, TC-19).
 
 ---
 

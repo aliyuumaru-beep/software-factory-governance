@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import sys
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 HOME = os.path.expanduser("~")
 GOV_HOME = os.environ.get("GOV_HOME", os.path.join(HOME, ".claude", "governance"))
 CONFIG_PATH = os.path.join(GOV_HOME, "config.json")
@@ -621,6 +621,48 @@ def hook_pre_tool(data):
                 if any(t.replace("refs/heads/", "") in repo.protected for t in targets) or \
                         (not targets and branch in repo.protected):
                     return deny("Direct push to a protected branch is not allowed — open a PR.", data, "R7")
+                # Tag-only pushes bypass the ship gate (DEC-029).
+                # Bypass is allowed only when: no deletion/mirror flags, no deletion
+                # refspecs (:name), no src:dst cross-pushes, every target is an exact
+                # local tag ref (via rev-parse --verify) with no same-name branch.
+                # Also catch combined short flags (-fd/-df) and --tags/--follow-tags
+                # (--tags pushes every local tag, including unreviewed ones)
+                _destructive = any(
+                    x in ("--delete", "-d", "--mirror", "--all",
+                          "--tags", "--follow-tags")
+                    or (x.startswith("-") and not x.startswith("--")
+                        and any(c in x[1:] for c in "df"))
+                    for x in rest
+                )
+                if not _destructive:
+                    _non_flag = [x for x in rest if not x.startswith("-")][1:]
+                    _all_tag = bool(_non_flag)
+                    for _x in _non_flag:
+                        if ":" in _x:  # src:dst or :dst deletion — never bypass
+                            _all_tag = False
+                            break
+                        if not git(repo.ops_root, "rev-parse", "--verify",
+                                   "refs/tags/" + _x):
+                            _all_tag = False
+                            break
+                        if git(repo.ops_root, "rev-parse", "--verify",
+                               "refs/heads/" + _x):
+                            _all_tag = False
+                            break
+                        # Tag commit must be reachable from origin/main (DEC-029 Risk-1)
+                        _tc = git(repo.ops_root, "rev-parse",
+                                  "refs/tags/" + _x + "^{commit}")
+                        if not _tc:
+                            _all_tag = False
+                            break
+                        _rbranches = {l.strip() for l in git(
+                            repo.ops_root, "branch", "--remote",
+                            "--contains", _tc).splitlines()}
+                        if "origin/main" not in _rbranches:
+                            _all_tag = False
+                            break
+                    if _all_tag:
+                        continue
                 problems = repo.ship_problems()
                 if problems:
                     return deny("Push blocked until governance is satisfied:\n- " + "\n- ".join(problems),
@@ -942,11 +984,41 @@ def cmd_githook(args):
         return 0
     if args.name == "pre-push":
         lines = sys.stdin.read().splitlines()
+        push_refs = []
+        local_refs = []
+        local_shas = []
+        remote_shas = []
         for line in lines:
             parts = line.split()
-            if len(parts) >= 3 and parts[2].replace("refs/heads/", "") in repo.protected:
-                print("governance: direct push to protected branch is not allowed — open a PR.", file=sys.stderr)
-                return 1
+            if len(parts) >= 4:
+                remote_ref = parts[2]
+                if remote_ref.replace("refs/heads/", "") in repo.protected:
+                    print("governance: direct push to protected branch is not allowed — open a PR.",
+                          file=sys.stderr)
+                    return 1
+                push_refs.append(remote_ref)
+                local_refs.append(parts[0])
+                local_shas.append(parts[1])
+                remote_shas.append(parts[3])
+        # Tag-only pushes bypass the ship gate (DEC-029): both local and remote ref must start
+        # with refs/tags/; no deletion (zero local sha); no overwrite (zero remote sha = new
+        # tag only); tagged commit must be reachable from origin/main (no unreviewed commits).
+        if push_refs \
+                and all(r.startswith("refs/tags/") for r in push_refs) \
+                and all(r.startswith("refs/tags/") for r in local_refs) \
+                and not any(s.strip("0") == "" for s in local_shas) \
+                and all(s.strip("0") == "" for s in remote_shas):
+            _all_on_main = True
+            for _lsha in local_shas:
+                _commit = git(repo.ops_root, "rev-parse", _lsha + "^{commit}")
+                _rb = {l.strip() for l in git(
+                    repo.ops_root, "branch", "--remote",
+                    "--contains", _commit).splitlines()} if _commit else set()
+                if not _commit or "origin/main" not in _rb:
+                    _all_on_main = False
+                    break
+            if _all_on_main:
+                return 0
         probs = repo.ship_problems()
         if probs:
             print("governance: push blocked (server will block the merge anyway):\n- " + "\n- ".join(probs),

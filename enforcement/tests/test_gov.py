@@ -367,6 +367,162 @@ sh("git worktree remove %s --force" % WT, cwd=REPO)
 sh("git worktree remove %s --force" % WT2, cwd=REPO)
 sh("git branch -d feat/wt-test 2>/dev/null; git branch -d feat/dec-test-001 2>/dev/null; true", cwd=REPO)
 
+# ── DEC-029 tag-push ship-gate fix ─────────────────────────────────────────
+# test-tag-v1 points to a commit on origin/main (reviewed/merged); unrev-tag-v1 does not
+_main_sha = sh("git rev-parse origin/main", cwd=REPO).stdout.strip()
+_feat_sha = sh("git rev-parse feat/test", cwd=REPO).stdout.strip()
+sh("git tag test-tag-v1 %s" % _main_sha, cwd=REPO)
+sh("git tag unrev-tag-v1 %s" % _feat_sha, cwd=REPO)
+
+# TC-1: tag push allowed from main (pre-tool hook) — no reviews, no feature branch
+sh("git switch -q main", cwd=REPO)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision")
+check("DEC-029 tag push from main is allowed (pre-tool hook)", dec != "deny", str(r)[:200])
+
+# TC-2: branch push from main still blocked
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin main"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 branch push to main still denied (pre-tool hook)", dec == "deny", str(r)[:200])
+
+# TC-3: force-push of tag still denied
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push -f origin test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 force-push of tag still denied (pre-tool hook)", dec == "deny", str(r)[:200])
+
+# TC-4: pre-push git hook stdin — tag on origin/main bypasses ship gate
+p4 = gov("githook pre-push", cwd=REPO,
+         inp="refs/tags/test-tag-v1 %s refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n" % _main_sha)
+check("DEC-029 pre-push hook: tag ref bypasses ship gate (exit 0)",
+      p4.returncode == 0, "rc=%d stderr=%s" % (p4.returncode, p4.stderr[:100]))
+
+# TC-5: deletion refspec :tag falls through to ship gate (still denied from main)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin :test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 deletion refspec :tag falls through to ship gate", dec == "deny", str(r)[:200])
+
+# TC-6: src:dst cross-push falls through to ship gate
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin feat/test:refs/tags/x"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 src:dst cross-push falls through to ship gate", dec == "deny", str(r)[:200])
+
+# TC-7: same-name branch and tag — falls through to ship gate
+sh("git switch -q feat/test", cwd=REPO)
+sh("git switch -c samename 2>/dev/null || git switch samename", cwd=REPO)
+sh("git tag samename HEAD 2>/dev/null; true", cwd=REPO)
+sh("git switch -q main", cwd=REPO)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin samename"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 same-name branch+tag falls through to ship gate", dec == "deny", str(r)[:200])
+sh("git tag -d samename 2>/dev/null; true", cwd=REPO)
+sh("git branch -d samename 2>/dev/null; true", cwd=REPO)
+
+# TC-8: pre-push hook with mixed tag + branch refs — falls through (not all tags)
+sh("git switch -q feat/test", cwd=REPO)
+p8 = gov("githook pre-push", cwd=REPO,
+         inp="refs/tags/test-tag-v1 abc refs/tags/test-tag-v1 0000\nrefs/heads/feat/test abc refs/heads/feat/test 0000\n")
+check("DEC-029 pre-push hook: mixed tag+branch still runs ship gate (non-zero)",
+      p8.returncode != 0, "rc=%d stderr=%s" % (p8.returncode, p8.stderr[:100]))
+sh("git switch -q main", cwd=REPO)
+
+# TC-12: unreviewed tag (not on origin/main) falls through to ship gate (pre-tool hook)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin unrev-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 unreviewed tag (not on origin/main) denied (pre-tool hook)",
+      dec == "deny", str(r)[:200])
+
+# TC-9: --delete flag falls through to ship gate (pre-tool hook)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push --delete origin test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 --delete flag falls through to ship gate", dec == "deny", str(r)[:200])
+
+# TC-10: pre-push hook deletion line (local sha all zeros) falls through
+p10 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/test-tag-v1 0000000000000000000000000000000000000000 refs/tags/test-tag-v1 abc1234\n")
+check("DEC-029 pre-push hook: deletion line (zero sha) falls through (non-zero exit)",
+      p10.returncode != 0, "rc=%d stderr=%s" % (p10.returncode, p10.stderr[:100]))
+
+# TC-11: pre-push hook cross-push (branch local ref → tag remote ref) falls through
+p11 = gov("githook pre-push", cwd=REPO,
+          inp="refs/heads/feat/test %s refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n" % _feat_sha)
+check("DEC-029 pre-push hook: branch-to-tag cross-push falls through (non-zero)",
+      p11.returncode != 0, "rc=%d stderr=%s" % (p11.returncode, p11.stderr[:100]))
+
+# TC-13: pre-push hook non-zero remote sha (tag overwrite) falls through to ship gate
+p13 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/test-tag-v1 %s refs/tags/test-tag-v1 abc0000000000000000000000000000000000001\n" % _main_sha)
+check("DEC-029 pre-push hook: non-zero remote sha (overwrite) falls through (non-zero)",
+      p13.returncode != 0, "rc=%d stderr=%s" % (p13.returncode, p13.stderr[:100]))
+
+# TC-14: pre-push hook unreviewed commit (not on origin/main) falls through to ship gate
+p14 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/unrev-tag-v1 %s refs/tags/unrev-tag-v1 0000000000000000000000000000000000000000\n" % _feat_sha)
+check("DEC-029 pre-push hook: unreviewed commit not on origin/main falls through (non-zero)",
+      p14.returncode != 0, "rc=%d stderr=%s" % (p14.returncode, p14.stderr[:100]))
+
+# TC-15/TC-16: branch named "main-hotfix" → origin/main-hotfix: exact line match rejects it
+sh("git push -q origin feat/test:refs/heads/main-hotfix", cwd=REPO)
+sh("git fetch -q origin main-hotfix", cwd=REPO)
+sh("git tag hotfix-bypass-tag %s" % _feat_sha, cwd=REPO)
+# TC-15: pre-tool hook: commit only on origin/main-hotfix → denied
+r15 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push origin hotfix-bypass-tag"}})
+dec15 = r15.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-15: commit on origin/main-hotfix only (substring bypass) is denied",
+      dec15 == "deny", str(r15)[:200])
+# TC-16: pre-push hook: same commit in stdin → falls through
+p16 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/hotfix-bypass-tag %s refs/tags/hotfix-bypass-tag 0000000000000000000000000000000000000000\n" % _feat_sha)
+check("DEC-029 TC-16: pre-push: commit on origin/main-hotfix only falls through (non-zero)",
+      p16.returncode != 0, "rc=%d stderr=%s" % (p16.returncode, p16.stderr[:100]))
+sh("git push -q origin --delete main-hotfix 2>/dev/null; true", cwd=REPO)
+sh("git tag -d hotfix-bypass-tag 2>/dev/null; true", cwd=REPO)
+
+# TC-17: combined -fd flag (force+delete) falls through to ship gate (pre-tool hook)
+r17 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push -fd origin test-tag-v1"}})
+dec17 = r17.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-17: combined -fd flag falls through to ship gate",
+      dec17 == "deny", str(r17)[:200])
+
+# TC-18: combined -df flag also falls through (order-independent)
+r18 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push -df origin test-tag-v1"}})
+dec18 = r18.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-18: combined -df flag falls through to ship gate",
+      dec18 == "deny", str(r18)[:200])
+
+# TC-19: --tags flag falls through (pushes every local tag, not just the named one)
+r19 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push origin test-tag-v1 --tags"}})
+dec19 = r19.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 TC-19: --tags flag falls through to ship gate",
+      dec19 == "deny", str(r19)[:200])
+
+sh("git tag -d test-tag-v1", cwd=REPO)
+sh("git tag -d unrev-tag-v1 2>/dev/null; true", cwd=REPO)
+sh("git switch -q feat/test", cwd=REPO)
+
 # ── report ─────────────────────────────────────────────────────────────────
 fails = 0
 for ok, name, detail in RESULTS:
