@@ -2,6 +2,10 @@
 # `governance / gate` is REQUIRED (ruleset software-factory-main, activated DEC-028).
 # governance-gate.yml is currently a STUB (always passes, DEC-030); full implementation
 # is a Phase 4 roadmap item. See DEC-030 for guard conditions on child repos.
+# Bootstrap note (DEC-030): uses relative path so PR #15 can resolve the stub from the
+# branch and satisfy `governance / gate` before governance-gate.yml exists on main.
+# After merge, the relative path continues to resolve correctly (file is on main).
+# Revert to @main ref when Phase 4 replaces the stub.
 name: governance
 on:
   pull_request:
@@ -11,5 +15,5 @@ permissions:
   pull-requests: write
 jobs:
   governance:
-    uses: aliyuumaru-beep/software-factory-governance/.github/workflows/governance-gate.yml@main
+    uses: ./.github/workflows/governance-gate.yml
     secrets: inherit
