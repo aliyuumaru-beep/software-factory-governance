@@ -85,9 +85,10 @@ hardcoding and stale-ref caveat as Location 1.
   default branches never get the bypass — fails closed). The ancestry check uses the local
   remote-tracking ref (stale until `git fetch` — fails closed). The target remote is not
   validated in the pre-tool hook (a tag on a merged commit may be pushed to any remote —
-  acceptable because the commit is already on origin/main). Combined short flags with `f`
-  (e.g. `-fu`) fall through to `ship_problems()` at the tag bypass; the earlier force check
-  at govcore.py:617 catches `-f`, `--force`, and `--force-with-lease` explicitly.
+  acceptable because the commit is already on origin/main). Combined short flags containing `d`
+  or `f` (e.g. `-fu`, `-fd`) are caught by `_destructive` and fall through to `ship_problems()`;
+  the earlier force check at govcore.py:617 also catches `-f`, `--force`, and
+  `--force-with-lease` explicitly.
 - **Follow-up noted:** Restricting the pre-tool hook bypass to `origin` only, and deriving
   the main branch from `repo.protected`, can be addressed in a future DEC when non-`main`
   repos are onboarded.

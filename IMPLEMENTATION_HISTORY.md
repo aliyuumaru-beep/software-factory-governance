@@ -21,8 +21,8 @@ Entries are listed in reverse chronological order (newest first).
 patched in `govcore.py`: the Claude pre-tool hook R7 path and the git pre-push hook. Force-push,
 `--delete`, combined flags like `-fd`/`-df`, deletion/cross-push refspecs, branch→tag pushes,
 tag overwrites, unreviewed commits, and substring-bypass attempts all remain gated. Both hooks
-use an exact line match for `origin/main` ancestry. 18 new regression tests (TC-1–TC-18);
-106/108 total pass (2 pre-existing unrelated failures).
+use an exact line match for `origin/main` ancestry. 19 new regression tests (TC-1–TC-19);
+107/109 total pass (2 pre-existing unrelated failures).
 
 **Deliverables:**
 - `enforcement/govcore.py` v1.1.1 — tag bypass in hook_pre_tool + cmd_githook pre-push
