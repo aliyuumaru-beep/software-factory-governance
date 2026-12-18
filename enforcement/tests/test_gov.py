@@ -434,6 +434,19 @@ check("DEC-029 pre-push hook: mixed tag+branch still runs ship gate (non-zero)",
       p8.returncode != 0, "rc=%d stderr=%s" % (p8.returncode, p8.stderr[:100]))
 sh("git switch -q main", cwd=REPO)
 
+# TC-9: --delete flag falls through to ship gate (pre-tool hook)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push --delete origin test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 --delete flag falls through to ship gate", dec == "deny", str(r)[:200])
+
+# TC-10: pre-push hook deletion line (local sha all zeros) falls through
+p10 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/test-tag-v1 0000000000000000000000000000000000000000 refs/tags/test-tag-v1 abc1234\n")
+check("DEC-029 pre-push hook: deletion line (zero sha) falls through (non-zero exit)",
+      p10.returncode != 0, "rc=%d stderr=%s" % (p10.returncode, p10.stderr[:100]))
+
 sh("git tag -d test-tag-v1", cwd=REPO)
 sh("git switch -q feat/test", cwd=REPO)
 

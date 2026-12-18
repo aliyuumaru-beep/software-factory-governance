@@ -621,25 +621,28 @@ def hook_pre_tool(data):
                 if any(t.replace("refs/heads/", "") in repo.protected for t in targets) or \
                         (not targets and branch in repo.protected):
                     return deny("Direct push to a protected branch is not allowed — open a PR.", data, "R7")
-                # Tag-only pushes bypass the ship gate (DEC-029): a tag points to an already-reviewed
-                # merged commit; ship_problems() is designed for branch pushes.
-                # Conditions for bypass: no deletion refspecs, no src:dst cross-pushes,
-                # all destinations are verified exact local tags with no same-name branch.
-                non_flag = [x for x in rest if not x.startswith("-")][1:]  # skip remote name
-                all_tag_push = bool(non_flag)
-                for _x in non_flag:
-                    if ":" in _x:  # src:dst or :dst deletion — never bypass
-                        all_tag_push = False
-                        break
-                    _is_tag = bool(git(repo.ops_root, "rev-parse", "--verify",
-                                       "refs/tags/" + _x))
-                    _is_branch = bool(git(repo.ops_root, "rev-parse", "--verify",
-                                          "refs/heads/" + _x))
-                    if not _is_tag or _is_branch:
-                        all_tag_push = False
-                        break
-                if all_tag_push:
-                    continue
+                # Tag-only pushes bypass the ship gate (DEC-029).
+                # Bypass is allowed only when: no deletion/mirror flags, no deletion
+                # refspecs (:name), no src:dst cross-pushes, every target is an exact
+                # local tag ref (via rev-parse --verify) with no same-name branch.
+                _destructive = any(x in ("--delete", "-d", "--mirror", "--all") for x in rest)
+                if not _destructive:
+                    _non_flag = [x for x in rest if not x.startswith("-")][1:]
+                    _all_tag = bool(_non_flag)
+                    for _x in _non_flag:
+                        if ":" in _x:  # src:dst or :dst deletion — never bypass
+                            _all_tag = False
+                            break
+                        if not git(repo.ops_root, "rev-parse", "--verify",
+                                   "refs/tags/" + _x):
+                            _all_tag = False
+                            break
+                        if git(repo.ops_root, "rev-parse", "--verify",
+                               "refs/heads/" + _x):
+                            _all_tag = False
+                            break
+                    if _all_tag:
+                        continue
                 problems = repo.ship_problems()
                 if problems:
                     return deny("Push blocked until governance is satisfied:\n- " + "\n- ".join(problems),
@@ -962,6 +965,7 @@ def cmd_githook(args):
     if args.name == "pre-push":
         lines = sys.stdin.read().splitlines()
         push_refs = []
+        local_shas = []
         for line in lines:
             parts = line.split()
             if len(parts) >= 3:
@@ -971,8 +975,11 @@ def cmd_githook(args):
                           file=sys.stderr)
                     return 1
                 push_refs.append(remote_ref)
-        # Tag-only pushes bypass the ship gate (DEC-029): refs/tags/* is unambiguous in pre-push stdin.
-        if push_refs and all(r.startswith("refs/tags/") for r in push_refs):
+                local_shas.append(parts[1] if len(parts) >= 2 else "")
+        # Tag-only pushes bypass the ship gate (DEC-029): refs/tags/* is unambiguous in pre-push
+        # stdin. Deletions (local sha = all zeros) fall through to ship_problems().
+        if push_refs and all(r.startswith("refs/tags/") for r in push_refs) \
+                and not any(s.strip("0") == "" for s in local_shas):
             return 0
         probs = repo.ship_problems()
         if probs:

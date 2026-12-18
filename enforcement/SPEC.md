@@ -97,6 +97,12 @@ and installs the git hooks. `gov protect` applies the GitHub ruleset.
   Specifically, `\binstall\b` in the R9 write-method regex will deny a command such as
   `pip install pkg && cat ~/.claude/governance/file` even though only the `cat` is the concern;
   the fix is to avoid chaining package-manager installs with governance-path operations.
+- **R7 tag-push exception (DEC-029):** `git push origin <tag>` from a governed repo is allowed
+  without a feature branch or current reviews, provided the target is an exact verified local tag
+  with no same-name branch, no deletion/mirror flags, and no `src:dst` cross-push refspec.
+  `git push --delete`, deletion refspecs, force-push of tags, and mixed branch+tag pushes all
+  still run the full ship gate. No CI or deploy automation in this repo triggers on tag pushes;
+  the `gate-v*` ruleset (DEC-028) only makes those tags immutable after creation.
 - R5 treats `psql` as mutating unless it is `-l` or a `-c` command with no write SQL and no input
   redirect, so `psql DB < file`, piped SQL, heredocs and `-f` all need a backup and confirmation
   (fail safe; a read-only `-c` that contains `<` asks unnecessarily).

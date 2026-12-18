@@ -38,8 +38,11 @@ git entirely. That workaround should not be necessary.
 Patch both push-gate locations to skip `ship_problems()` when every push target is a tag:
 
 **Location 1 — `hook_pre_tool` (Claude pre-tool hook):** After the force-push and
-protected-branch checks for `git push`, if all non-flag targets exist as local tags
-(verified with `git tag -l`), allow the push without running `ship_problems()`.
+protected-branch checks for `git push`, if `--delete`/`-d`/`--mirror`/`--all` flags are absent
+and all non-flag targets exist as exact local tag refs (verified with `git rev-parse --verify
+refs/tags/<name>`) with no same-name branch (`refs/heads/<name>` must not exist), allow the
+push without running `ship_problems()`. Deletion refspecs (`:name`) and `src:dst` cross-push
+refspecs also fall through to `ship_problems()`.
 
 **Location 2 — `cmd_githook pre-push` (git pre-push hook):** After reading stdin push-refs,
 if all remote refs start with `refs/tags/`, return 0 immediately (before `ship_problems()`).
@@ -85,8 +88,10 @@ accidentally bypassing the gate for a branch named `gate-v1`.
 | TC-6 | `feat/test:refs/tags/x` cross-push from main → ship gate fires, denied | PASS |
 | TC-7 | bare name that is both branch and tag → ship gate fires, denied | PASS |
 | TC-8 | pre-push stdin with mixed tag+branch refs → ship gate fires (non-zero) | PASS |
+| TC-9 | `git push --delete origin test-tag-v1` → ship gate fires, denied | PASS |
+| TC-10 | pre-push stdin deletion line (local sha = all zeros) → ship gate fires (non-zero) | PASS |
 
-**Test suite total: 96/98 pass.** Two pre-existing failures (unrelated to DEC-029):
+**Test suite total: 98/100 pass.** Two pre-existing failures (unrelated to DEC-029):
 - "R5 psql reading a file via < on live db denied" — R5 hook does not detect shell redirects
 - "R5 SQL piped into psql on live db denied" — R5 hook does not detect pipe-fed SQL
 Both failures pre-date DEC-028. They are accepted limits documented in SPEC.md §4.

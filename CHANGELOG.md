@@ -21,7 +21,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
     skipped for tag-only pushes.
   - `cmd_githook pre-push` (git pre-push hook): remote refs starting with `refs/tags/` bypass
     ship_problems(). Force-push remains denied.
-  - 8 new regression tests (TC-1–TC-8); 96/98 total pass (2 pre-existing unrelated failures).
+  - 10 new regression tests (TC-1–TC-10); 98/100 total pass (2 pre-existing unrelated failures).
 
 ---
 
