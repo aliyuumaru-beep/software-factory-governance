@@ -6,6 +6,314 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-031
+
+**Date:** 2026-12-18
+**Type:** `ARCHITECTURE`
+**Status:** DRAFT — awaiting sponsor approval
+**Made By:** Proposed by Claude Sonnet 4.6; requires Human Sponsor (Aliyu Umaru) approval
+**PR Reference:** feat/DEC-031-oais-coding-brief
+
+### Title
+
+OAIS-Driven Coding Brief System — Pre-Code Architecture Guidance for Work Packages.
+
+### Context
+
+The current governance flow sends a coding agent (human or AI) directly from a spec
+(`gov start <WP-ID>`) into implementation. The agent uses its own judgement about which
+Odoo models to extend, which methods to override, and which patterns to follow.
+
+This is the wrong person doing architecture work. The result is predictable: G1's
+post-code review catches architecture mistakes — wrong override point, bypassed business
+logic, broken upgrade path — and the work is sent back for rework. The spec was right,
+the intent was right, but the implementation approach was wrong. The rework is avoidable
+waste.
+
+The root cause is that architecture guidance arrives **too late** (at review time) rather
+than **before** coding starts. A senior Odoo developer would never hand a junior a WP
+and say "figure out how to build it." They would first brief the junior: which models
+to touch, the correct entry point, what to avoid, what the lab has verified about this
+domain.
+
+OAIS is exactly that senior developer's knowledge, lab-tested and version-pinned. This
+decision wires it into the workflow at the right moment: before the first line of code,
+not after the last one.
+
+### Decision
+
+Add an OAIS-driven **Coding Brief** step to the governance workflow for work packages
+that meet a complexity threshold. The brief is produced by the `gov brief <WP-ID>`
+command before the coding agent begins work. G1's post-code compliance check then
+verifies the code matches the brief.
+
+#### D1 — `gov brief <WP-ID>` command
+
+A new command in `enforcement/govcore.py`. When invoked:
+
+1. Reads the WP spec from `docs/work-packages/<WP-ID>.md` (or the inline entry in
+   DECISION_LOG.md if no separate WP file exists).
+2. Reads `domains:` from the WP's YAML frontmatter (see D5). If `domains:` is absent,
+   `gov brief` exits with an error: *"Add `domains:` frontmatter to <WP-ID>.md before
+   running gov brief."* No inference is attempted.
+3. Reads the OAIS intelligence files for each listed domain from the path configured
+   in `oais_path` (`.governance.json` key, defaults to
+   `../odoo-architecture-intelligence/intelligence/`). Only `intelligence/` and
+   `source-code-refs/` tiers are read; `official-docs/` RST/HTML files are CC BY-NC-SA
+   private-repo only and must not be sent to any external API.
+4. Calls a Claude instance (G1-class: Architecture/Odoo) with WP spec + OAIS context.
+   The prompt instructs it to produce a Coding Brief following the schema in D3.
+5. Writes the output to `docs/work-packages/<WP-ID>-brief.md` and prints the path.
+6. Prints a reminder: *"Remember to add an IMP entry for this brief generation."* (The
+   agent adds the line manually; `gov brief` does not auto-edit governance docs.)
+
+If OAIS intelligence files for a domain are below `SOURCE_VERIFIED` tier, `gov brief`
+marks those brief sections `[UNVERIFIED — no lab data for this domain]`. The coding
+agent may proceed; the warning is visible in the brief and in §7 of D3.
+
+The coding agent should **read the brief and confirm it makes sense** before beginning
+implementation. If the brief appears wrong (wrong model, wrong domain), re-run with
+corrected `domains:` rather than coding against a bad brief.
+
+#### D2 — Complexity threshold (when `gov brief` is required)
+
+A WP is **above threshold** when its `domains:` list contains at least one tag from
+`brief_threshold.require`. A WP with no `domains:` is treated as **below threshold**
+(a brief cannot be generated without domains; see D1). If a WP has both a `require` tag
+and a `skip` tag, the `require` tag wins — any required tag triggers a brief.
+
+`gov start` behaviour:
+- **Above threshold, brief exists:** proceeds normally
+- **Above threshold, no brief:** prints a **warning** (does not hard-block, to avoid
+  holding up urgent hotfixes); enforcement is via G1 REJECT at review
+- **Below threshold or no `domains:`:** no warning, no brief required
+
+G1's post-code review must **REJECT** (not APPROVED_WITH_CONDITIONS) if no brief exists
+for an above-threshold WP — the missing brief is a blocking omission, not a nit.
+
+**Note:** Enforcement is local-only until Phase 4. The CI `governance / gate` check is
+currently a stub (DEC-030) that always passes. Local `gov review` → `gov verify` is
+the primary gate.
+
+Default threshold applied to all Odoo projects unless overridden:
+
+| Tag | Trigger brief? | Rationale |
+|-----|----------------|-----------|
+| `model` | **Yes** | Custom model or new field on existing model |
+| `override` | **Yes** | Method override or Python inheritance (`_inherit`) |
+| `acl` | **Yes** | Access control, record rules, security groups |
+| `workflow` | **Yes** | Status transitions, approval flows, `action_*` |
+| `accounting` | **Yes** | Journal entries, reconciliation, tax computation |
+| `inventory` | **Yes** | Stock moves, valuation, lot/serial numbers |
+| `payroll` | **Yes** | Salary rules, payslip computation |
+| `cross-module` | **Yes** | Integration between two or more Odoo modules |
+| `migration` | **Yes** | Data migration or schema change |
+| `view` | No | View-only change (XML, QWeb, assets) |
+| `translation` | No | Language/translation update only |
+| `report` | No | Report template only (no logic change) |
+| `config` | No | System parameter or configuration only |
+
+Projects configure this in `.governance.json` (defaults apply if key absent):
+```json
+"oais_path": "../odoo-architecture-intelligence/intelligence/",
+"brief_threshold": {
+  "require": ["model","override","acl","workflow","accounting",
+              "inventory","payroll","cross-module","migration"],
+  "skip":    ["view","translation","report","config"]
+}
+```
+
+#### D3 — Coding Brief schema
+
+Every brief produced by `gov brief` follows this fixed structure
+(`docs/templates/CODING_BRIEF_TEMPLATE.md`):
+
+```
+## Coding Brief: <WP-ID> — <Title>
+**OAIS target:** Community v17 | Enterprise v19 (as applicable)
+**Domains:** <comma-separated tags>
+**Brief generated:** <ISO date> by `gov brief <WP-ID>`
+**OAIS tier:** <lowest epistemic tier of referenced intelligence files>
+
+### 1. What to build (business terms)
+One paragraph. Plain English, no Odoo jargon.
+
+### 2. Models and fields
+| Model | Field / Method | Action |
+|-------|---------------|--------|
+| e.g. account.move | action_post() | Override — entry point for posting logic |
+| e.g. account.move | do NOT touch write() | Prohibited — see §5 |
+
+### 3. Correct entry point
+The specific method, decorator or hook to use. Why this one and not alternatives.
+
+### 4. Verified constraints from OAIS
+- LAB-ACC-001: ... (cite finding ID and one-line summary)
+- [UNVERIFIED — no lab data for this domain] if applicable
+
+### 5. What NOT to do
+- Explicit prohibitions for this domain
+- Common wrong approaches and why they fail
+
+### 6. Test cases required
+The coding agent MUST cover all of the following before submitting:
+- [ ] <role> can <action> when <state>
+- [ ] <role> cannot <action> when <state> (negative case — required)
+
+### 7. G1 compliance checklist (post-code review)
+G1 must address each item explicitly:
+- [ ] Entry point matches §3
+- [ ] No prohibited approaches from §5 present in diff
+- [ ] All test cases from §6 present and passing
+- [ ] No unregistered models or fields introduced
+- [ ] MODULE_REGISTRY updated if new component added
+- [ ] Brief was present (REJECT if threshold WP has no brief)
+```
+
+#### D4 — G1 compliance check updated
+
+When `<WP-ID>-brief.md` exists, the `gov review` G1 prompt is augmented with the brief.
+G1 must explicitly tick or fail each §7 checklist item. If code deviates from the brief
+without a documented justification in the PR description, G1 must **REJECT**.
+
+When no brief exists for a threshold WP (D2 tags matched), G1 must also **REJECT** and
+cite the missing brief as the blocking condition. The coding agent must run `gov brief`
+and address its output before resubmitting.
+
+#### D5 — `domains:` frontmatter in WP specs
+
+WP spec files gain a `domains:` YAML frontmatter field. It is **required** for
+`gov brief` to run. No inference is attempted; `gov brief` exits with an error if
+`domains:` is absent, telling the agent to add it.
+
+```yaml
+---
+id: WP-05
+title: Supplier invoice three-way match approval
+domains: [accounting, workflow, acl]
+---
+```
+
+The `domains:` field is optional in the broader governance context (it does not block
+`gov start`), but `gov brief` treats it as required for brief generation.
+
+### Scope
+
+**In scope:**
+- `gov brief <WP-ID>` command in `enforcement/govcore.py`
+- `docs/templates/CODING_BRIEF_TEMPLATE.md`
+- `brief_threshold` and `oais_path` keys added to `.governance.json` schema documentation
+- G1 review prompt in `Autonomous-agent-Team/prompts/` (REG-011) updated: include brief
+  when present; REJECT when brief absent for above-threshold WP
+- `enforcement/SPEC.md` updated for the new command
+- Tests in `enforcement/tests/test_gov.py`
+- MODULE_REGISTRY updated (govcore.py REG-014 version bump; template as new entry)
+
+**Out of scope:**
+- Changes to OAIS intelligence files (covered by OAIS Phase 5c and Enterprise Phase 2+)
+- Automatic domain inference — `gov brief` requires explicit `domains:` tag; inference
+  is not in scope for any phase of this DEC
+- Brief generation for non-Odoo repositories
+- Retroactive briefs for already-merged WPs
+- Hard-blocking `gov start` when brief is missing (warning only; G1 REJECT is the
+  enforcement mechanism in Phase 1)
+
+### Constraints
+
+- `gov brief` must use the same Claude invocation pattern as `gov review` (no new
+  external dependencies)
+- Brief files are committed to the repo and versioned alongside the WP spec
+- If `oais_path` is not configured, `gov brief` warns and continues with `[UNVERIFIED]`
+  sections — it never silently fabricates data
+- The brief schema is fixed (template-driven) so G1 can reliably reference §7 items
+- WP specs sent to `gov brief` must not contain secrets or client data (same constraint
+  as `gov review` prompts)
+- Only `intelligence/` and `source-code-refs/` tiers may be sent to the Claude API;
+  `official-docs/` RST/HTML files (CC BY-NC-SA) must never be included in API payloads
+
+### Alternatives Considered
+
+**Option A — ADD (Architecture Design Document) written by coding agent first:**
+Rejected. This asks the coding agent to do the architecture work, then corrects it.
+One full rework cycle before coding even starts — same problem as today.
+
+**Option B — No change, rely on G1 post-code review:**
+Current state. Works, but architecture mistakes discovered at review time mean the
+coding agent must redo potentially hours of work. The larger the WP, the more expensive.
+
+**Selected — OAIS brief from WP spec, handed to coding agent before coding:**
+Eliminates the wrong-person-doing-architecture problem. OAIS holds the knowledge.
+The coding agent executes a brief, it doesn't design from scratch.
+
+### Acceptance Criteria
+
+- `gov brief <WP-ID>` produces `<WP-ID>-brief.md` for a WP with a threshold domain tag
+- `gov brief <WP-ID>` produces a brief with `[UNVERIFIED]` sections for a domain below
+  SOURCE_VERIFIED tier
+- `gov brief <WP-ID>` exits with an error when `domains:` is absent from the WP spec
+- `gov brief <WP-ID>` exits with an error when WP has only skip-tier tags (below threshold)
+- `gov start <WP-ID>` prints a warning (does not block) when threshold is met and brief absent
+- `gov start <WP-ID>` prints no warning when WP has only skip-tier tags or no `domains:`
+- G1 review for a WP with a brief explicitly addresses each §7 checklist item
+- G1 review REJECTS a threshold WP with no brief
+- `docs/templates/CODING_BRIEF_TEMPLATE.md` exists
+- `enforcement/SPEC.md` documents `gov brief` and `oais_path` / `brief_threshold` config keys
+- Tests cover all of the above cases
+
+### Accepted Risks
+
+**AR-001 — Brief quality depends on OAIS coverage**
+Domains not yet lab-verified in OAIS will produce briefs with `[UNVERIFIED]` sections.
+The brief is still useful (entry point guidance, prohibitions from AI knowledge) but
+carries lower confidence. Quality improves automatically as OAIS coverage grows.
+Mitigation: `[UNVERIFIED]` label is explicit in the output; coding agent and G1 both
+see it.
+
+**AR-002 — Brief may be wrong if `domains:` tags don't match the WP intent**
+If `domains:` frontmatter lists wrong tags, `gov brief` reads the wrong OAIS files and
+produces a misleading brief. Mitigation: `gov brief` prints which OAIS files it
+referenced; the coding agent should read the brief critically before starting. If the
+entry points look wrong, re-run with corrected `domains:` tags.
+
+**AR-003 — WP spec content sent to external Claude call**
+`gov brief` sends WP spec text and OAIS `intelligence/` content to the Claude API (same
+pattern as `gov review`). Mitigation: WP specs must not contain secrets or client data;
+only `intelligence/` and `source-code-refs/` tiers are included — `official-docs/`
+RST/HTML files are excluded from API payloads (CC BY-NC-SA constraint).
+
+**AR-004 — Brief is AI-generated; coding agent or G1 may trust it uncritically**
+The brief is produced by a Claude instance and may contain incorrect guidance, especially
+for domains with low OAIS coverage. Mitigation: the coding agent is expected to read and
+sanity-check the brief before coding; G1 may REJECT code on grounds that deviate from the
+brief AND flag in the review if the brief itself appears incorrect, in which case the
+sponsor decides whether to override the brief or re-run `gov brief` with corrected input.
+
+### Governance Impact Analysis
+
+| Dimension | Assessment |
+|-----------|-----------|
+| Code impact | `enforcement/govcore.py` — new `gov brief` command; G1 prompt update (~50–80 lines) |
+| Documentation impact | DECISION_LOG, CHANGELOG, IMPLEMENTATION_HISTORY, MODULE_REGISTRY, SPEC.md, ROADMAP |
+| Decision log impact | This entry |
+| Roadmap impact | Adds `gov brief` as a planned feature; Phase 2 (hard-block, auto-inference) deferred |
+| Registry impact | govcore.py REG-014 version bump; `docs/templates/CODING_BRIEF_TEMPLATE.md` as new entry; REG-011 (G1 prompt) updated |
+| Onboarding impact | New `brief_threshold` and `oais_path` keys in `.governance.json` schema; onboarding docs to note them |
+| Security impact | WP specs and OAIS `intelligence/` content sent to Claude API; same exposure as `gov review`; `official-docs/` RST/HTML excluded from payloads; constraint in Constraints section |
+| Backup/recovery impact | None — no data store; brief files are plain markdown in the repo |
+| Rollback impact | Remove `gov brief` command from govcore.py; briefs already committed stay inert |
+| Testing evidence | Tests required per Acceptance Criteria before implementation PR merges |
+
+### Consequences
+
+- Coding agents receive architecture guidance before starting, not after failing review
+- G1 post-code review narrows to checklist compliance — faster, more targeted
+- Rework rate on complex (threshold-triggering) WPs expected to drop significantly
+- Brief quality grows as OAIS coverage grows — virtuous cycle between the two systems
+- Phase 2 (hard-block `gov start` on missing brief, automatic domain inference) needs
+  a new DEC before work starts
+
+---
+
 ## DEC-029
 
 **Date:** 2026-12-18
