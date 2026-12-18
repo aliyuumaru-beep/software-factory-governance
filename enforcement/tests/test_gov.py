@@ -447,6 +447,12 @@ p10 = gov("githook pre-push", cwd=REPO,
 check("DEC-029 pre-push hook: deletion line (zero sha) falls through (non-zero exit)",
       p10.returncode != 0, "rc=%d stderr=%s" % (p10.returncode, p10.stderr[:100]))
 
+# TC-11: pre-push hook cross-push (branch local ref → tag remote ref) falls through
+p11 = gov("githook pre-push", cwd=REPO,
+          inp="refs/heads/feat/test abc1234 refs/tags/test-tag-v1 0000000000000000000000000000000000000000\n")
+check("DEC-029 pre-push hook: branch-to-tag cross-push falls through (non-zero)",
+      p11.returncode != 0, "rc=%d stderr=%s" % (p11.returncode, p11.stderr[:100]))
+
 sh("git tag -d test-tag-v1", cwd=REPO)
 sh("git switch -q feat/test", cwd=REPO)
 

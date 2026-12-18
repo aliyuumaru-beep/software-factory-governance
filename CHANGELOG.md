@@ -17,11 +17,11 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 - **Tag-push ship-gate false positive (DEC-029):** `git push origin <tag>` from a governed repo
   was incorrectly blocked by the ship gate ("You are on protected branch 'main'"). Tags point
   to already-merged reviewed commits — ship gate checks are not appropriate.
-  - `hook_pre_tool` (Claude pre-tool hook): tag targets verified via `git tag -l`; ship_problems()
+  - `hook_pre_tool` (Claude pre-tool hook): tag targets verified via `git rev-parse --verify`; ship_problems()
     skipped for tag-only pushes.
   - `cmd_githook pre-push` (git pre-push hook): remote refs starting with `refs/tags/` bypass
     ship_problems(). Force-push remains denied.
-  - 10 new regression tests (TC-1–TC-10); 98/100 total pass (2 pre-existing unrelated failures).
+  - 11 new regression tests (TC-1–TC-11); 99/101 total pass (2 pre-existing unrelated failures).
 
 ---
 

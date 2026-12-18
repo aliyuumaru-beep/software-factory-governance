@@ -965,20 +965,24 @@ def cmd_githook(args):
     if args.name == "pre-push":
         lines = sys.stdin.read().splitlines()
         push_refs = []
+        local_refs = []
         local_shas = []
         for line in lines:
             parts = line.split()
-            if len(parts) >= 3:
+            if len(parts) >= 4:
                 remote_ref = parts[2]
                 if remote_ref.replace("refs/heads/", "") in repo.protected:
                     print("governance: direct push to protected branch is not allowed — open a PR.",
                           file=sys.stderr)
                     return 1
                 push_refs.append(remote_ref)
-                local_shas.append(parts[1] if len(parts) >= 2 else "")
-        # Tag-only pushes bypass the ship gate (DEC-029): refs/tags/* is unambiguous in pre-push
-        # stdin. Deletions (local sha = all zeros) fall through to ship_problems().
-        if push_refs and all(r.startswith("refs/tags/") for r in push_refs) \
+                local_refs.append(parts[0])
+                local_shas.append(parts[1])
+        # Tag-only pushes bypass the ship gate (DEC-029): both local and remote ref must start
+        # with refs/tags/ (blocks branch:refs/tags/x cross-pushes); no deletion (zero sha).
+        if push_refs \
+                and all(r.startswith("refs/tags/") for r in push_refs) \
+                and all(r.startswith("refs/tags/") for r in local_refs) \
                 and not any(s.strip("0") == "" for s in local_shas):
             return 0
         probs = repo.ship_problems()

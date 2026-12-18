@@ -44,12 +44,17 @@ refs/tags/<name>`) with no same-name branch (`refs/heads/<name>` must not exist)
 push without running `ship_problems()`. Deletion refspecs (`:name`) and `src:dst` cross-push
 refspecs also fall through to `ship_problems()`.
 
-**Location 2 — `cmd_githook pre-push` (git pre-push hook):** After reading stdin push-refs,
-if all remote refs start with `refs/tags/`, return 0 immediately (before `ship_problems()`).
+**Location 2 — `cmd_githook pre-push` (git pre-push hook):** After reading stdin, collect the
+local ref (`parts[0]`), local sha (`parts[1]`), and remote ref (`parts[2]`) for each line. If
+all remote refs start with `refs/tags/` AND all local refs also start with `refs/tags/` and no
+local sha is all zeros, return 0 (before `ship_problems()`). Requiring both local and remote ref
+to be under `refs/tags/` closes the `branch:refs/tags/x` bypass that the pre-tool hook also
+blocks (DEC-029 round-3, G3-C1).
 
 A tag ref starting with `refs/tags/` is unambiguous in the git pre-push hook stdin format.
-In the pre-tool hook, bare names (e.g. `gate-v1`) are verified against `git tag -l` to avoid
-accidentally bypassing the gate for a branch named `gate-v1`.
+In the pre-tool hook, bare names (e.g. `gate-v1`) are verified against
+`git rev-parse --verify refs/tags/<name>` and rejected if `refs/heads/<name>` also exists, to
+avoid accidentally bypassing the gate for a branch named `gate-v1`.
 
 ### Alternatives Considered
 - Whitelist specific tag name patterns (e.g. `gate-v*`): too narrow.
@@ -63,17 +68,22 @@ accidentally bypassing the gate for a branch named `gate-v1`.
   — the bypass does not apply to them.
 - Pushing a branch named `refs/tags/something` via pre-push hook stdin is treated as a tag
   push — this cannot happen in practice (git rejects such branch names).
-- **Accepted risk:** `git push origin branch:refs/tags/x` via the pre-push hook (where the
-  pre-push stdin remote ref is `refs/tags/x`) bypasses ship_problems(). This publishes an
-  unreviewed commit as a tag. Mitigation: the CI `governance / gate` check still applies at
-  the PR level; only direct pushes without a PR are affected. This risk is accepted.
+- **Closed risk (DEC-029 round-3):** `git push origin branch:refs/tags/x` previously bypassed
+  ship_problems() in the pre-push hook because only the remote ref was checked. Fixed by also
+  requiring the local ref to start with `refs/tags/` (TC-11 covers this). Both the pre-tool
+  hook and the git pre-push hook now reject cross-ref pushes.
+- **Residual risk:** Tags are not constrained to point at reviewed merged commits. A direct
+  push outside the Claude session of a local tag on an unreviewed commit is allowed by the
+  bypass. Accepted because: (a) only someone with push rights can do it, (b) no CI or deploy
+  triggers on tag pushes, and (c) the `gate-v*` ruleset (DEC-028) makes those tags immutable
+  after creation. Sponsor acceptance: implicit in DEC-029 approval.
 
 ### Governance Impact Analysis
 | Dimension | Assessment |
 |-----------|-----------|
-| Code impact | `enforcement/govcore.py` — 2 locations, ~6 lines total |
+| Code impact | `enforcement/govcore.py` — 2 locations, ~40 lines total |
 | Documentation impact | CHANGELOG, DECISION_LOG, IMPLEMENTATION_HISTORY |
-| Security impact | Safe: tags point to already-reviewed merged commits; force-push still blocked |
+| Security impact | Force-push of tags still blocked; `--delete` and cross-pushes gated; tags may reference unreviewed commits (accepted residual risk — see Consequences) |
 | Testing evidence | Existing R7 tests unchanged; new TC for tag push added |
 | Rollback | Re-run `install.sh` from prior commit |
 
@@ -90,8 +100,9 @@ accidentally bypassing the gate for a branch named `gate-v1`.
 | TC-8 | pre-push stdin with mixed tag+branch refs → ship gate fires (non-zero) | PASS |
 | TC-9 | `git push --delete origin test-tag-v1` → ship gate fires, denied | PASS |
 | TC-10 | pre-push stdin deletion line (local sha = all zeros) → ship gate fires (non-zero) | PASS |
+| TC-11 | pre-push stdin `refs/heads/feat/x … refs/tags/x …` (branch→tag) → ship gate fires | PASS |
 
-**Test suite total: 98/100 pass.** Two pre-existing failures (unrelated to DEC-029):
+**Test suite total: 99/101 pass.** Two pre-existing failures (unrelated to DEC-029):
 - "R5 psql reading a file via < on live db denied" — R5 hook does not detect shell redirects
 - "R5 SQL piped into psql on live db denied" — R5 hook does not detect pipe-fed SQL
 Both failures pre-date DEC-028. They are accepted limits documented in SPEC.md §4.
