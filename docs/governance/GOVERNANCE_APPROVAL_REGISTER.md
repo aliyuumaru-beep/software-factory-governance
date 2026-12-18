@@ -25,8 +25,8 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 28 |
-| Active | 24 |
+| **Total Decisions** | 31 |
+| Active | 27 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
 | Closed | 4 |
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-18
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,12 +49,12 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 11 |
+| ICT | 14 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
 | Other | 0 |
-| **Total** | **28** |
+| **Total** | **31** |
 
 ---
 
@@ -117,6 +117,9 @@
 | ICT | DEC-026 | feat/oais-phase-5 | Architecture Decision | OAIS Phase 5 — lab verification: oais_lab (Odoo 17.0 Community, isolated, port 8073); 5 findings: LAB-ORM-001, LAB-SEC-001, LAB-ACT-001, LAB-HTTP-001, LAB-MOD-001; SRC-001/002 LAB_VERIFIED; grandfathered — no ECP | Establish lab evidence tier in OAIS epistemic architecture | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-13 | DECISION_LOG.md#DEC-026 |
 | ICT | DEC-027 | feat/oais-phase-5b | Architecture Decision | OAIS Phase 5b — functional domain lab verification with full Evidence Capture Protocol (tee-log, SHA-256, SETUP.md commit); 7 findings: LAB-ACC-002, LAB-INV-002, LAB-SAL-002, LAB-PRC-002, LAB-HR-002, LAB-PRJ-002, LAB-HTTP-002; SRC-004/008/010/011/019/020 LAB_VERIFIED | Verify functional domain claims in oais_lab; establish machine-verifiable provenance for all Phase 5b+ findings | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Closed | 2026-12-14 | DECISION_LOG.md#DEC-027 |
 | ICT | DEC-028 | feat/DEC-028-worktree-support | Architecture Decision | Governance enforcement engine v1.1.0: git worktree support (D1 repo_for detection, D2 ops_root split, D3 gov worktree add, D4 session-start context, D5 backward compat, D6 ensure_dirs fix); four G3-required security controls restored (D7); register() worktree resolution noted (D8) | Enable parallel multi-session development using git worktrees without governance bypass; fix hook_errors.log FileNotFoundError | Human Sponsor (Aliyu Umaru) | Pre-AOP-013 | Active | 2026-12-15 | DECISION_LOG.md#DEC-028 |
+| ICT | DEC-029 | feat/DEC-029-tag-push-fix (PR #14) | Architecture Decision | govcore v1.1.1 — tag-push ship-gate fix: `--follow-tags` no longer blocked; combined short-flag bypass fix (-rf and similar) | Allow `git push --follow-tags` without governance block; close combined short-flag bypass | Human Sponsor (Aliyu Umaru) | AOP-013 | Active | 2026-12-18 | DECISION_LOG.md#DEC-029 |
+| ICT | DEC-030 | feat/DEC-030-ci-gate-stub (PR #15) | Architecture Decision | governance-gate.yml CI stub: GitHub Actions workflow that always passes, reserving the `governance / gate` check name without running G1/G2/G3; real gate deferred to Phase 4 | Unblock PR merges requiring the `governance / gate` status check while full CI gate is under design | Human Sponsor (Aliyu Umaru) | AOP-013 | Active | 2026-12-18 | DECISION_LOG.md#DEC-030 |
+| ICT | DEC-031 | feat/DEC-031-oais-coding-brief (PR #16) | Architecture Decision | OAIS-driven Coding Brief System: `gov brief <WP-ID>` command reads WP spec + OAIS intelligence → produces pre-code architecture brief; G1 REJECTs above-threshold WPs with no brief; BRIEF_STATUS injected into G1 prompt; CC BY-NC-SA path guard | Eliminate architecture mistakes caught too late at review by briefing the coding agent before the first line of code; virtuous cycle between OAIS coverage and brief quality | Human Sponsor (Aliyu Umaru) | AOP-013 | Active | 2026-12-18 | DECISION_LOG.md#DEC-031 |
 
 ---
 
@@ -224,6 +227,9 @@
 | DEC-026 | `DECISION_LOG.md` | feat/oais-phase-5 | OAIS Phase 5 — lab verification (oais_lab, 5 findings, grandfathered ECP) |
 | DEC-027 | `DECISION_LOG.md` | feat/oais-phase-5b | OAIS Phase 5b — functional domain lab verification (7 findings, full ECP) |
 | DEC-028 | `DECISION_LOG.md` | feat/DEC-028-worktree-support | Governance engine v1.1.0 — git worktree support (D1–D8); four G3 security controls restored |
+| DEC-029 | `DECISION_LOG.md` | feat/DEC-029-tag-push-fix (PR #14) | govcore v1.1.1 — tag-push ship-gate fix; combined short-flag bypass fix |
+| DEC-030 | `DECISION_LOG.md` | feat/DEC-030-ci-gate-stub (PR #15) | governance-gate.yml CI stub — unblocks PR merges; Phase 4 real gate deferred |
+| DEC-031 | `DECISION_LOG.md` | feat/DEC-031-oais-coding-brief (PR #16) | OAIS-driven Coding Brief — `gov brief <WP-ID>` command; G1 REJECTs threshold WPs with no brief; approved 2026-12-18 |
 
 ---
 
@@ -240,6 +246,7 @@
 | 2026-12-13 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.4 | Backfill DEC-026 (OAIS Phase 5) ICT row — entry was not created at feat/oais-phase-5 merge; ICT count 8→9; Total 25→26 | feat/oais-phase-5b WP exit gate (DEC-026 backfill) |
 | 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-027 (OAIS Phase 5b) ICT row; ICT count 9→10; Total 26→27 | feat/oais-phase-5b WP exit gate |
 | 2026-12-16 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.6 | Add DEC-028 (enforcement engine v1.1.0 — worktree support + security restoration); ICT count 10→11; Total 27→28 | feat/DEC-028-worktree-support WP exit gate (G2 F-03) |
+| 2026-12-18 | Human Sponsor (Aliyu Umaru) / Claude Sonnet 4.6 | 1.7 | Add DEC-029 (govcore v1.1.1 tag-push fix, PR #14), DEC-030 (CI stub, PR #15), DEC-031 (OAIS Coding Brief, PR #16 — sponsor approved); ICT count 11→14; Total 28→31 | DEC-031 sponsor approval; DEC-029/030 backfill |
 
 ---
 

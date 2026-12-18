@@ -8,6 +8,44 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-022
+
+**Date:** 2026-12-18
+**Type:** `GOVERNANCE_UPDATE`
+**Status:** COMPLETE — DEC-031 ACTIVE; approved by Aliyu Umaru 2026-12-18; implementation PR pending
+
+### Summary
+
+DEC-031 OAIS-Driven Coding Brief System proposed, reviewed (10 rounds), and approved by
+sponsor. Branch: `feat/DEC-031-oais-coding-brief`. No code changes; governance docs only.
+
+Review round verdicts:
+- Round 1: `dc5cdb7` (`chore/post-merge-status-updates`) — G1 AWC, G2 AWC, G3 **ESCALATE** (E1 scope; wrong branch)
+- Round 2: `dc5cdb7` branch corrected to `feat/DEC-031-oais-coding-brief` — G1/G2/G3 AWC
+- Round 3: `ed887aa` (v3) — G1/G2/G3 AWC
+- Round 4: `01f69ac` (v4) — G1/G2/G3 AWC
+- Round 5: `48e48a4` (v5) — G1/G2/G3 AWC
+- Round 6: `dfbfac4` (v6) — G1/G2/G3 AWC
+- Round 7: `722411e` (v7) — G1/G2/G3 AWC
+- Round 8: `f3349f9` (v8) — G1/G2/G3 AWC; gov verify READY; pushed; PR #16 opened
+- Sponsor approval: 2026-12-18 — status changed DRAFT → ACTIVE
+- Rounds 9–10: `046136e`, `f1998bd`, `2fa4b82` — post-approval cosmetic fixes (GAR total row, ICT detail rows, IMP-022 type, D1 step 1 WP path, REG-014 note); all AWC; gov verify READY
+
+### Deliverables
+
+| Deliverable | Status |
+|-------------|--------|
+| DEC-031 ACTIVE in DECISION_LOG.md (approved 2026-12-18) | COMPLETE |
+| ROADMAP.md entry | COMPLETE |
+| CHANGELOG.md `[Unreleased]` entry | COMPLETE |
+| MODULE_REGISTRY.md REG-014 — DEC-031 ref + gov brief planned note | COMPLETE |
+| GOVERNANCE_APPROVAL_REGISTER.md v1.7 — DEC-029/030/031 ICT rows + backfill | COMPLETE |
+| IMP-022 this entry | COMPLETE |
+
+**Next step:** Implementation PR — govcore.py `gov brief` command + `templates/CODING_BRIEF_TEMPLATE.md` + `enforcement/reviewers/G1.md` update + tests + MODULE_REGISTRY (REG-014 bump, template entry, G1.md registration).
+
+---
+
 ## IMP-021
 
 **Date:** 2026-12-18
