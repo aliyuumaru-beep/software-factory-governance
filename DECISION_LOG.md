@@ -6,6 +6,64 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-030
+
+**Date:** 2026-12-18
+**Type:** `BUGFIX`
+**Status:** DRAFT — awaiting gov start
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
+
+### Title
+Implement governance-gate.yml CI stub to unblock PR merges (bootstrap fix).
+
+### Context
+DEC-028 activated the `governance / gate` required status check in the branch ruleset
+(`software-factory-main`, created 2026-12-17T20:03:07). The calling workflow
+`.github/workflows/governance.yml` references `governance-gate.yml@main` as a reusable
+workflow, but that file was never created. The governance.yml comment said "Do not
+activate required_status_checks until governance-gate.yml is implemented." The required
+check was activated prematurely, blocking all PR merges via a CI deadlock.
+
+### Decision
+Create `.github/workflows/governance-gate.yml` as a reusable workflow stub that always
+succeeds. The stub passes the required check while the full implementation is deferred to
+a future DEC (Phase 4 roadmap). The stub must NOT be tagged as a `gate-vN` distribution
+tag or made a required check in onboarded repos until the full implementation exists;
+`enforcement/templates/caller-workflow.yml` and onboarding docs will be updated to note
+this guard.
+
+Governance.yml retains `@main` reference — the stub is on main after this PR merges, so
+PRs calling it at `@main` will resolve to the passing stub correctly.
+
+### Rationale
+The governance gate is enforced locally via `gov review` (G1/G2/G3) and `gov verify`.
+The CI check is belt-and-suspenders. A stub is preferable to a deadlock. Full CI-gate
+implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
+
+### Consequences
+- Local governance enforcement (`gov review` → `gov verify`) is unchanged.
+- Risk: CI `governance / gate` will pass for any PR; local hooks remain the primary guard.
+- Guard: the stub must not be tagged `gate-vN` or used as a required check in child repos
+  until replaced by a real implementation.
+- Full CI-gate implementation closes this gap (future DEC, Phase 4).
+
+### Governance Impact Analysis
+
+| Dimension | Assessment |
+|-----------|-----------|
+| Code impact | `.github/workflows/governance-gate.yml` (new stub) |
+| Documentation impact | DECISION_LOG, CHANGELOG, IMPLEMENTATION_HISTORY, ROADMAP, SPEC.md, `enforcement/templates/caller-workflow.yml` guard note |
+| Decision log impact | This entry |
+| Roadmap impact | Adds "implement full CI governance gate" follow-up |
+| Registry impact | Add REG-015 for governance-gate.yml |
+| Onboarding impact | Stub must not be tagged/distributed until real implementation; note added to caller-workflow.yml |
+| Security impact | CI gate reduced to stub; local enforcement unchanged; guard prevents propagation to child repos |
+| Backup/recovery impact | None |
+| Rollback impact | Delete governance-gate.yml and revert governance.yml |
+| Testing evidence | PR CI satisfies `governance / gate` after this fix |
+
+---
+
 ## DEC-028
 
 **Date:** 2026-12-15
