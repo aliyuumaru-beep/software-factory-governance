@@ -16,7 +16,7 @@ Entries are listed in reverse chronological order (newest first).
 
 ### Summary
 
-DEC-031 OAIS-Driven Coding Brief System proposed, reviewed (8 rounds), and approved by
+DEC-031 OAIS-Driven Coding Brief System proposed, reviewed (10 rounds), and approved by
 sponsor. Branch: `feat/DEC-031-oais-coding-brief`. No code changes; governance docs only.
 
 Review round verdicts:
@@ -29,6 +29,7 @@ Review round verdicts:
 - Round 7: `722411e` (v7) — G1/G2/G3 AWC
 - Round 8: `f3349f9` (v8) — G1/G2/G3 AWC; gov verify READY; pushed; PR #16 opened
 - Sponsor approval: 2026-12-18 — status changed DRAFT → ACTIVE
+- Rounds 9–10: `046136e`, `f1998bd`, `2fa4b82` — post-approval cosmetic fixes (GAR total row, ICT detail rows, IMP-022 type, D1 step 1 WP path, REG-014 note); all AWC; gov verify READY
 
 ### Deliverables
 
@@ -37,6 +38,8 @@ Review round verdicts:
 | DEC-031 ACTIVE in DECISION_LOG.md (approved 2026-12-18) | COMPLETE |
 | ROADMAP.md entry | COMPLETE |
 | CHANGELOG.md `[Unreleased]` entry | COMPLETE |
+| MODULE_REGISTRY.md REG-014 — DEC-031 ref + gov brief planned note | COMPLETE |
+| GOVERNANCE_APPROVAL_REGISTER.md v1.7 — DEC-029/030/031 ICT rows + backfill | COMPLETE |
 | IMP-022 this entry | COMPLETE |
 
 **Next step:** Implementation PR — govcore.py `gov brief` command + `templates/CODING_BRIEF_TEMPLATE.md` + `enforcement/reviewers/G1.md` update + tests + MODULE_REGISTRY (REG-014 bump, template entry, G1.md registration).

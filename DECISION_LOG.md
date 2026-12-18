@@ -12,7 +12,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 **Type:** `ARCHITECTURE`
 **Status:** ACTIVE — approved by Human Sponsor (Aliyu Umaru) 2026-12-18; implementation pending
 **Made By:** Proposed by Claude (AI agent); approved by Human Sponsor Aliyu Umaru on 2026-12-18
-**PR Reference:** feat/DEC-031-oais-coding-brief
+**PR Reference:** PR #16 (feat/DEC-031-oais-coding-brief)
 **Related Entries:** DEC-029 (govcore v1.1.1), DEC-030 (CI stub), DEC-023/DEC-027 (OAIS phases); REG-001 (OAIS), REG-011 (G1 prompt), REG-014 (govcore)
 
 ### Title
