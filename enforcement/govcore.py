@@ -623,9 +623,22 @@ def hook_pre_tool(data):
                     return deny("Direct push to a protected branch is not allowed — open a PR.", data, "R7")
                 # Tag-only pushes bypass the ship gate (DEC-029): a tag points to an already-reviewed
                 # merged commit; ship_problems() is designed for branch pushes.
-                if targets and all(
-                        t.startswith("refs/tags/") or bool(git(repo.ops_root, "tag", "-l", t))
-                        for t in targets):
+                # Conditions for bypass: no deletion refspecs, no src:dst cross-pushes,
+                # all destinations are verified exact local tags with no same-name branch.
+                non_flag = [x for x in rest if not x.startswith("-")][1:]  # skip remote name
+                all_tag_push = bool(non_flag)
+                for _x in non_flag:
+                    if ":" in _x:  # src:dst or :dst deletion — never bypass
+                        all_tag_push = False
+                        break
+                    _is_tag = bool(git(repo.ops_root, "rev-parse", "--verify",
+                                       "refs/tags/" + _x))
+                    _is_branch = bool(git(repo.ops_root, "rev-parse", "--verify",
+                                          "refs/heads/" + _x))
+                    if not _is_tag or _is_branch:
+                        all_tag_push = False
+                        break
+                if all_tag_push:
                     continue
                 problems = repo.ship_problems()
                 if problems:

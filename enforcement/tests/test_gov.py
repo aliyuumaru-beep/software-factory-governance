@@ -399,6 +399,41 @@ p4 = gov("githook pre-push", cwd=REPO,
 check("DEC-029 pre-push hook: tag ref bypasses ship gate (exit 0)",
       p4.returncode == 0, "rc=%d stderr=%s" % (p4.returncode, p4.stderr[:100]))
 
+# TC-5: deletion refspec :tag falls through to ship gate (still denied from main)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin :test-tag-v1"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 deletion refspec :tag falls through to ship gate", dec == "deny", str(r)[:200])
+
+# TC-6: src:dst cross-push falls through to ship gate
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin feat/test:refs/tags/x"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 src:dst cross-push falls through to ship gate", dec == "deny", str(r)[:200])
+
+# TC-7: same-name branch and tag — falls through to ship gate
+sh("git switch -q feat/test", cwd=REPO)
+sh("git switch -c samename 2>/dev/null || git switch samename", cwd=REPO)
+sh("git tag samename HEAD 2>/dev/null; true", cwd=REPO)
+sh("git switch -q main", cwd=REPO)
+r = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                       "tool_name": "Bash",
+                       "tool_input": {"command": "git push origin samename"}})
+dec = r.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 same-name branch+tag falls through to ship gate", dec == "deny", str(r)[:200])
+sh("git tag -d samename 2>/dev/null; true", cwd=REPO)
+sh("git branch -d samename 2>/dev/null; true", cwd=REPO)
+
+# TC-8: pre-push hook with mixed tag + branch refs — falls through (not all tags)
+sh("git switch -q feat/test", cwd=REPO)
+p8 = gov("githook pre-push", cwd=REPO,
+         inp="refs/tags/test-tag-v1 abc refs/tags/test-tag-v1 0000\nrefs/heads/feat/test abc refs/heads/feat/test 0000\n")
+check("DEC-029 pre-push hook: mixed tag+branch still runs ship gate (non-zero)",
+      p8.returncode != 0, "rc=%d stderr=%s" % (p8.returncode, p8.stderr[:100]))
+sh("git switch -q main", cwd=REPO)
+
 sh("git tag -d test-tag-v1", cwd=REPO)
 sh("git switch -q feat/test", cwd=REPO)
 

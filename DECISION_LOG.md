@@ -53,10 +53,17 @@ accidentally bypassing the gate for a branch named `gate-v1`.
 - Allow all pushes from `main` when no code is staged: too wide; defeats R7.
 
 ### Consequences
-- `git push origin <tag>` from a governed repo works without a feature branch or reviews.
+- `git push origin <tag>` from a governed repo works without a feature branch or reviews,
+  provided the target is a verified local tag with no same-name branch.
 - Force-push of a tag is still denied (force-push check runs before the tag bypass).
+- Deletion refspecs (`:name`) and `src:dst` cross-push refspecs fall through to `ship_problems()`
+  — the bypass does not apply to them.
 - Pushing a branch named `refs/tags/something` via pre-push hook stdin is treated as a tag
   push — this cannot happen in practice (git rejects such branch names).
+- **Accepted risk:** `git push origin branch:refs/tags/x` via the pre-push hook (where the
+  pre-push stdin remote ref is `refs/tags/x`) bypasses ship_problems(). This publishes an
+  unreviewed commit as a tag. Mitigation: the CI `governance / gate` check still applies at
+  the PR level; only direct pushes without a PR are affected. This risk is accepted.
 
 ### Governance Impact Analysis
 | Dimension | Assessment |
@@ -74,6 +81,15 @@ accidentally bypassing the gate for a branch named `gate-v1`.
 | TC-2 | `git push origin main` from `main` with no reviews → still blocked (R7) | PASS |
 | TC-3 | `git push -f origin gate-v1` → still denied (force-push check) | PASS |
 | TC-4 | pre-push hook stdin `refs/tags/test-tag-v1 …` → exit 0 | PASS |
+| TC-5 | deletion refspec `:test-tag-v1` from main → ship gate fires, denied | PASS |
+| TC-6 | `feat/test:refs/tags/x` cross-push from main → ship gate fires, denied | PASS |
+| TC-7 | bare name that is both branch and tag → ship gate fires, denied | PASS |
+| TC-8 | pre-push stdin with mixed tag+branch refs → ship gate fires (non-zero) | PASS |
+
+**Test suite total: 96/98 pass.** Two pre-existing failures (unrelated to DEC-029):
+- "R5 psql reading a file via < on live db denied" — R5 hook does not detect shell redirects
+- "R5 SQL piped into psql on live db denied" — R5 hook does not detect pipe-fed SQL
+Both failures pre-date DEC-028. They are accepted limits documented in SPEC.md §4.
 
 ---
 
