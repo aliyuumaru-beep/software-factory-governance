@@ -20,5 +20,6 @@ jobs:
     steps:
       - name: Governance gate stub — PASS (DEC-030)
         run: |
+          echo "::warning::governance / gate STUB (DEC-030) — local gov review + gov verify are the primary gate; full CI gate deferred to ROADMAP Phase 4"
           echo "governance / gate: STUB — local gov review + gov verify are the primary gate"
           echo "Full CI gate deferred to ROADMAP Phase 4 (2026-Q4). See DEC-030."

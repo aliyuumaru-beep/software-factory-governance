@@ -69,7 +69,7 @@
 | AOP-013 | Execution Authority Framework (Agent OS v2.0) | **Phase C ACTIVE** — NADF advisory pilot; WP-03 advisory decisions issued 2026-06-25 | 2026-Q3 |
 | AOP-014 | Development Environment Trust Profile | **DEPLOYED — NADF ONLY** (DEC-019, 2026-06-26) | 2026-Q3 |
 | Phase 4 — Hook Security Hardening | Tighten `gov_bootstrap.sh` infix pattern allowlist to strict-anchor matching; disallow command chaining bypass (write-via-chaining); close accepted risks C-004/C-005 from DEC-022 | **DEFERRED** — scheduled for Phase 4 (DEC-022) | 2026-Q4 |
-| Follow-up: DEC-030 full CI governance gate | Replace `governance-gate.yml` stub with real gate: run `gov verify` (or equivalent) in CI so GitHub enforces the same review checks as local hooks. Prerequisite: must be done before tagging `gate-vN` or activating as required check in child repos. | **PENDING** — DEC-030 stub; needs new DEC for Phase 4 | 2026-Q4 |
+| Follow-up: DEC-030 full CI governance gate | Replace `governance-gate.yml` stub with real gate: run `gov verify` (or equivalent) in CI so GitHub enforces the same review checks as local hooks. Phase 4 DEC must include: (a) code-level guard in `gov protect` and `gov onboard` that refuses to activate/copy the check while the stub is live; (b) removal of stub before creating/moving any `gate-vN` tag. Prerequisite: must be done before tagging `gate-vN` or activating as required check in child repos. | **PENDING** — DEC-030 stub; needs new DEC for Phase 4 | 2026-Q4 |
 
 ---
 
