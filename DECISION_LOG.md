@@ -6,6 +6,63 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 ---
 
+## DEC-030
+
+**Date:** 2026-12-18
+**Type:** `BUGFIX`
+**Status:** ACTIVE — approved by sponsor; implementation complete; merged in feat/DEC-029-tag-push-fix branch
+**Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6
+
+### Title
+Implement governance-gate.yml CI stub to unblock PR merges (bootstrap fix).
+
+### Context
+DEC-028 activated the `governance / gate` required status check in the branch ruleset
+(`software-factory-main`, created 2026-12-17T20:03:07). The calling workflow
+`.github/workflows/governance.yml` references `governance-gate.yml@main` as a reusable
+workflow, but that file was never created. The governance.yml comment explicitly said
+"Do not activate required_status_checks until governance-gate.yml is implemented." The
+required check was activated prematurely, creating a deadlock: PRs cannot merge because
+`governance / gate` always fails (the reusable workflow file is missing).
+
+This surfaces on PR #14 (DEC-029): all 4 CI checks pass, `gov verify` is READY, but
+`mergeStateStatus: BLOCKED` because the required `governance / gate` check fails.
+
+### Decision
+1. Create `.github/workflows/governance-gate.yml` as a reusable workflow stub that always
+   succeeds. The stub passes the required check while the full implementation is deferred
+   to a future DEC (see ROADMAP).
+2. Update `.github/workflows/governance.yml` to call the reusable workflow with a relative
+   path (`./.github/workflows/governance-gate.yml` without `@main`) so that the stub is
+   resolved at the PR branch's SHA.
+
+### Rationale
+The governance gate is enforced locally via `gov review` (G1/G2/G3) and `gov verify`.
+The CI check is a belt-and-suspenders gate for GitHub. A stub that passes is preferable
+to a deadlock. Full CI-gate implementation is tracked in ROADMAP.
+
+### Consequences
+- Local governance enforcement (`gov review` → `gov verify`) is unchanged.
+- Risk: CI `governance / gate` will pass for any PR; local hooks remain the primary guard.
+- Full CI-gate implementation closes this gap (future DEC).
+
+### Governance Impact Analysis
+
+| Dimension | Assessment |
+|-----------|-----------|
+| Code impact | `.github/workflows/governance-gate.yml` (new stub); `governance.yml` (1-line ref fix) |
+| Documentation impact | DECISION_LOG, CHANGELOG, IMPLEMENTATION_HISTORY, ROADMAP |
+| Decision log impact | This entry |
+| Roadmap impact | Adds "implement full CI governance gate" follow-up |
+| Registry impact | None |
+| Onboarding impact | None |
+| Security impact | Local enforcement unchanged |
+| Backup/recovery impact | None |
+| Rollback impact | Revert the two workflow files |
+| Testing evidence | PR #14 CI satisfies `governance / gate` after this fix |
+
+---
+
 ## DEC-029
 
 **Date:** 2026-12-18

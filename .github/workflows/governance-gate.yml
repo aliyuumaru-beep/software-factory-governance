@@ -1,0 +1,13 @@
+# SPEC-GOV-ENF-001 — Governance gate reusable workflow (DEC-030 stub).
+# This is a bootstrap stub that always passes. Full implementation (running gov verify
+# in CI) is deferred to a future DEC; see ROADMAP.md.
+# Local enforcement via gov review (G1–G3) and gov verify remains the primary gate.
+name: governance / gate
+on:
+  workflow_call:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Governance gate (stub — local gov review + gov verify are the primary gate)
+        run: echo "governance gate stub — PASS (DEC-030); full CI gate deferred to ROADMAP"

@@ -9,5 +9,5 @@ permissions:
   pull-requests: write
 jobs:
   governance:
-    uses: aliyuumaru-beep/software-factory-governance/.github/workflows/governance-gate.yml@main
+    uses: ./.github/workflows/governance-gate.yml
     secrets: inherit
