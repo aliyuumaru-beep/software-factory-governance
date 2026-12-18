@@ -11,7 +11,7 @@ Entries are listed in reverse chronological order (newest first).
 ## IMP-022
 
 **Date:** 2026-12-18
-**Type:** `DRAFT_PROPOSAL`
+**Type:** `GOVERNANCE_UPDATE`
 **Status:** COMPLETE — DEC-031 ACTIVE; approved by Aliyu Umaru 2026-12-18; implementation PR pending
 
 ### Summary

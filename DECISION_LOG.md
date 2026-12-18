@@ -52,10 +52,14 @@ verifies the code matches the brief.
 
 A new command in `enforcement/govcore.py`. When invoked:
 
-1. Reads the WP spec from `docs/work-packages/<WP-ID>.md` in the governed child repo
-   (the same path `gov start` creates). WP specs must have YAML frontmatter; inline
-   DECISION_LOG entries have no frontmatter and cannot be used as WP specs for
-   `gov brief`. If the file is absent, `gov brief` exits with an error.
+1. Reads the WP spec from `docs/work-packages/<WP-ID>.md` in the governed child repo.
+   This path is a convention introduced by this decision: the coding agent creates
+   `docs/work-packages/<WP-ID>.md` before running `gov brief` (it is not created by
+   `gov start`). WP specs must have YAML frontmatter; inline DECISION_LOG entries have
+   no frontmatter and cannot be used as WP specs for `gov brief`. If the file is absent,
+   `gov brief` exits with an error: *"Create `docs/work-packages/<WP-ID>.md` with YAML
+   frontmatter before running gov brief."* The `PEF_WORK_PACKAGE_TEMPLATE.md` in
+   `templates/` is the starting template for new WP specs.
 2. Reads `domains:` from the WP's YAML frontmatter (see D5). If `domains:` is absent,
    `gov brief` exits with an error: *"Add `domains:` frontmatter to <WP-ID>.md before
    running gov brief."* No inference is attempted.
