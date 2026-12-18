@@ -11,6 +11,8 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+<!-- [2.7.1] will appear here when feat/DEC-029-tag-push-fix merges (govcore.py v1.1.1) -->
+
 ## [2.7.2] — 2026-12-18
 
 ### Fixed

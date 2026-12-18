@@ -49,6 +49,14 @@ implementation is tracked in ROADMAP for Phase 4 (2026-Q4).
   `governance / gate` required check by default. A child repo onboarded before the Phase 4
   implementation gets a misleading CI-green. Mitigation: guard note in `caller-workflow.yml`
   (done); Phase 4 DEC will add a code-level guard in `gov protect`.
+- `gate-v1` tag status: points to commit `99c7ac9f` (DEC-028 merge, 2026-12-17) where
+  `governance-gate.yml` does not exist. Child repos pinned to `@gate-v1` therefore get a CI
+  failure (workflow file not found), not a false green. The stub is on `@main` only. No child
+  repo currently has the required check active (`gov protect` has not been run on any child).
+  Risk is contained to this repo's PRs until gate-v1 is moved or a gate-vN tag is created.
+- Numbering note: DEC-029, IMP-020, and CHANGELOG [2.7.1] are on branch `feat/DEC-029-tag-push-fix`
+  (govcore.py v1.1.1 tag-push fix) which will merge after this PR. The apparent gaps in numbering
+  are intentional; they fill in when DEC-029 merges.
 - Full CI-gate implementation closes this gap (future DEC, Phase 4).
 
 ### Governance Impact Analysis
