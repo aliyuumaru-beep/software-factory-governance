@@ -10,7 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `BUGFIX`
-**Status:** ACTIVE — approved by sponsor; implementation complete; G1/G2/G3 rounds 1–7 APPROVED_WITH_CONDITIONS; closing final round-7 conditions
+**Status:** ACTIVE — approved by sponsor; implementation complete; G1/G2/G3 rounds 1–8 APPROVED_WITH_CONDITIONS; closing final round-8 conditions
 **Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6 (govcore.py v1.1.1)
 **PR Reference:** feat/DEC-029-tag-push-fix
 
@@ -78,13 +78,19 @@ hardcoding and stale-ref caveat as Location 1.
 - **Combined-flag gap CLOSED (DEC-029 round-6):** Combined short flags like `-fd` and `-df`
   bypassed both the force check and the `--delete` check. Fixed by treating any combined short
   flag containing `d` or `f` as destructive. TC-17/TC-18 cover this.
-- **`--tags`/`--follow-tags` gap CLOSED (DEC-029 round-7):** `git push origin <tag> --tags`
+- **`--tags`/`--follow-tags` gap CLOSED (DEC-029 round-8):** `git push origin <tag> --tags`
   pushed every local tag including unreviewed ones. Fixed by treating `--tags` and
   `--follow-tags` as non-bypass flags. TC-19 covers this.
 - **Remaining accepted limits:** `origin/main` is hardcoded (non-`origin` remotes or non-`main`
   default branches never get the bypass — fails closed). The ancestry check uses the local
   remote-tracking ref (stale until `git fetch` — fails closed). The target remote is not
-  validated in the pre-tool hook (a tag on a merged commit may be pushed to any remote).
+  validated in the pre-tool hook (a tag on a merged commit may be pushed to any remote —
+  acceptable because the commit is already on origin/main). Combined short flags with `f`
+  (e.g. `-fu`) fall through to `ship_problems()` at the tag bypass; the earlier force check
+  at govcore.py:617 catches `-f`, `--force`, and `--force-with-lease` explicitly.
+- **Follow-up noted:** Restricting the pre-tool hook bypass to `origin` only, and deriving
+  the main branch from `repo.protected`, can be addressed in a future DEC when non-`main`
+  repos are onboarded.
 
 ### Governance Impact Analysis
 | Dimension | Assessment |
