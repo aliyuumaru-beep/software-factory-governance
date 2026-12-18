@@ -102,10 +102,17 @@ and installs the git hooks. `gov protect` applies the GitHub ruleset.
   (1) the target is an exact verified local tag (`git rev-parse --verify refs/tags/<name>`) with
   no same-name branch; (2) no deletion/mirror flags (`--delete`, `-d`, `--mirror`, `--all`);
   (3) no deletion or `src:dst` cross-push refspec; (4) the tagged commit is reachable from
-  `origin/main` (`git branch --remote --contains <commit>` includes `origin/main`); and in the
-  git pre-push hook also (5) both local and remote ref start with `refs/tags/` (closing
-  `branch:refs/tags/x`), (6) the local sha is non-zero (not a deletion), and (7) the remote sha
-  is all-zeros (new tag, not an overwrite). TC-1 to TC-14 cover all bypass and fall-through paths.
+  `origin/main` — checked with an exact line match (`"origin/main" in
+  {l.strip() for l in git branch --remote --contains <commit>}`) so that branches like
+  `origin/main-hotfix` do not satisfy the condition; and in the git pre-push hook also (5) both
+  local and remote ref start with `refs/tags/` (closing `branch:refs/tags/x`), (6) the local
+  sha is non-zero (not a deletion), and (7) the remote sha is all-zeros (new tag, not an
+  overwrite). **Assumptions:** `origin/main` is hardcoded; repos where the main branch or
+  remote has a different name never trigger the bypass (fail-closed). The ancestry check uses
+  the local remote-tracking ref; a stale ref means a merged commit may not be found until
+  `git fetch` runs — this fails closed. The overwrite guard (7) exists only in the git pre-push
+  hook; the pre-tool hook relies on git rejecting non-forced tag updates and the force-push
+  check that runs before the bypass. TC-1 to TC-16 cover all bypass and fall-through paths.
 - R5 treats `psql` as mutating unless it is `-l` or a `-c` command with no write SQL and no input
   redirect, so `psql DB < file`, piped SQL, heredocs and `-f` all need a backup and confirmation
   (fail safe; a read-only `-c` that contains `<` asks unnecessarily).

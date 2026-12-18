@@ -476,6 +476,25 @@ p14 = gov("githook pre-push", cwd=REPO,
 check("DEC-029 pre-push hook: unreviewed commit not on origin/main falls through (non-zero)",
       p14.returncode != 0, "rc=%d stderr=%s" % (p14.returncode, p14.stderr[:100]))
 
+# TC-15: branch named "main-hotfix" → origin/main-hotfix: must not satisfy exact "origin/main"
+sh("git push -q origin feat/test:refs/heads/main-hotfix", cwd=REPO)
+sh("git fetch -q origin main-hotfix", cwd=REPO)
+sh("git tag hotfix-bypass-tag %s" % _feat_sha, cwd=REPO)
+# pre-tool hook: commit only on origin/main-hotfix (not on origin/main) → denied
+r15 = hook("pre-tool", {"session_id": "tag-sess", "cwd": REPO,
+                         "tool_name": "Bash",
+                         "tool_input": {"command": "git push origin hotfix-bypass-tag"}})
+dec15 = r15.get("hookSpecificOutput", {}).get("permissionDecision", "allow")
+check("DEC-029 commit on origin/main-hotfix only (substring bypass) is denied",
+      dec15 == "deny", str(r15)[:200])
+# pre-push hook: same commit in stdin → falls through
+p15 = gov("githook pre-push", cwd=REPO,
+          inp="refs/tags/hotfix-bypass-tag %s refs/tags/hotfix-bypass-tag 0000000000000000000000000000000000000000\n" % _feat_sha)
+check("DEC-029 pre-push: commit on origin/main-hotfix only falls through (non-zero)",
+      p15.returncode != 0, "rc=%d stderr=%s" % (p15.returncode, p15.stderr[:100]))
+sh("git push -q origin --delete main-hotfix 2>/dev/null; true", cwd=REPO)
+sh("git tag -d hotfix-bypass-tag 2>/dev/null; true", cwd=REPO)
+
 sh("git tag -d test-tag-v1", cwd=REPO)
 sh("git tag -d unrev-tag-v1 2>/dev/null; true", cwd=REPO)
 sh("git switch -q feat/test", cwd=REPO)

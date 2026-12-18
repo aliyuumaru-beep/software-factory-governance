@@ -19,13 +19,14 @@ Entries are listed in reverse chronological order (newest first).
 
 **Summary:** Fixed false-positive ship-gate block on `git push origin <tag>`. Two locations
 patched in `govcore.py`: the Claude pre-tool hook R7 path and the git pre-push hook. Force-push,
-`--delete` flag, deletion refspecs, `src:dst`/branch→tag cross-pushes, tag overwrites (non-zero
-remote sha), and tags on unreviewed commits (not on origin/main) all remain gated. 14 new
-regression tests (TC-1–TC-14); 102/104 total pass (2 pre-existing unrelated failures).
+`--delete` flag, deletion/cross-push refspecs, branch→tag pushes, tag overwrites, unreviewed
+commits, and substring-bypass attempts (e.g. origin/main-hotfix) all remain gated. Both hooks
+use an exact line match for the `origin/main` ancestry check. 16 new regression tests
+(TC-1–TC-16); 104/106 total pass (2 pre-existing unrelated failures).
 
 **Deliverables:**
 - `enforcement/govcore.py` v1.1.1 — tag bypass in hook_pre_tool + cmd_githook pre-push
-- `enforcement/tests/test_gov.py` — TC-1–TC-14 (102/104 pass; 2 pre-existing unrelated failures)
+- `enforcement/tests/test_gov.py` — TC-1–TC-16 (104/106 pass; 2 pre-existing unrelated failures)
 - CHANGELOG v2.7.1, DECISION_LOG DEC-029
 
 ---

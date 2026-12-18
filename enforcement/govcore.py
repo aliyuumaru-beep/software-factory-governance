@@ -647,8 +647,10 @@ def hook_pre_tool(data):
                         if not _tc:
                             _all_tag = False
                             break
-                        if "origin/main" not in git(repo.ops_root, "branch",
-                                                    "--remote", "--contains", _tc):
+                        _rbranches = {l.strip() for l in git(
+                            repo.ops_root, "branch", "--remote",
+                            "--contains", _tc).splitlines()}
+                        if "origin/main" not in _rbranches:
                             _all_tag = False
                             break
                     if _all_tag:
@@ -1001,8 +1003,10 @@ def cmd_githook(args):
             _all_on_main = True
             for _lsha in local_shas:
                 _commit = git(repo.ops_root, "rev-parse", _lsha + "^{commit}")
-                if not _commit or "origin/main" not in git(
-                        repo.ops_root, "branch", "--remote", "--contains", _commit):
+                _rb = {l.strip() for l in git(
+                    repo.ops_root, "branch", "--remote",
+                    "--contains", _commit).splitlines()} if _commit else set()
+                if not _commit or "origin/main" not in _rb:
                     _all_on_main = False
                     break
             if _all_on_main:
