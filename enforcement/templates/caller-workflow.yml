@@ -5,6 +5,11 @@
 # blocks moving or deleting gate-v* tags, with no bypass actors). Upgrading the gate is a
 # deliberate PR here that changes the tag. Only the two reviewer secrets are passed: never
 # `secrets: inherit`.
+#
+# DEC-030 GUARD: governance-gate.yml is currently a stub (always passes). Do NOT use this
+# template (or pin gate-v1) in a child/onboarded repo until governance-gate.yml is replaced
+# by a real implementation (Phase 4, 2026-Q4). Activate `required_status_checks` only after
+# the full gate exists. Using the stub as a required check gives a false CI green.
 name: governance
 on:
   pull_request:

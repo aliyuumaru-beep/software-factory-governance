@@ -1,0 +1,25 @@
+# SPEC-GOV-ENF-001 — Governance gate reusable workflow (DEC-030 stub).
+# This is a bootstrap stub: it always passes so that PRs can merge while local
+# gov review (G1–G3) + gov verify remain the primary enforcement gate.
+#
+# SECURITY GUARD (DEC-030 §Consequences):
+#   This stub must NOT be tagged as a gate-vN distribution tag, and must NOT be
+#   activated as a required_status_checks check in child/onboarded repos, until it
+#   is replaced by the full implementation (tracked in ROADMAP — Phase 4, 2026-Q4).
+#   See enforcement/templates/caller-workflow.yml for the guard note.
+#
+# Full implementation will run gov verify (or equivalent) in CI. See ROADMAP.
+name: governance / gate
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Governance gate stub — PASS (DEC-030)
+        run: |
+          echo "::warning::governance / gate STUB (DEC-030) — local gov review + gov verify are the primary gate; full CI gate deferred to ROADMAP Phase 4"
+          echo "governance / gate: STUB — local gov review + gov verify are the primary gate"
+          echo "Full CI gate deferred to ROADMAP Phase 4 (2026-Q4). See DEC-030."

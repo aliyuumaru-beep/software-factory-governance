@@ -11,6 +11,21 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [2.7.2] — 2026-12-18
+
+### Fixed
+- **CI deadlock: governance-gate.yml missing (DEC-030):** `governance / gate` required status
+  check was activated in the branch ruleset (DEC-028) before `governance-gate.yml` existed,
+  blocking all PR merges. Added a stub reusable workflow (REG-015) that always passes; local
+  enforcement (`gov review` → `gov verify`) unchanged and remains the primary gate.
+  Guard: stub must not be tagged `gate-vN` or made a required check in child repos until
+  replaced by full implementation (Phase 4, 2026-Q4). Guard note added to
+  `enforcement/templates/caller-workflow.yml` and `enforcement/SPEC.md` §L4.
+  Bootstrap: `governance.yml` `uses:` changed to relative path so PR #15 can self-pass;
+  Phase 4 must revert to `@main` when the full gate replaces the stub.
+
+---
+
 ## [2.7.1] — 2026-12-18
 
 ### Fixed
@@ -25,7 +40,7 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
   - Both hooks require tagged commit reachable from `origin/main` (exact line match, closes substring bypass).
   - Pre-push hook also requires remote sha all-zeros (new tag only, not overwrite); pre-tool hook relies on git rejecting non-forced tag updates and the force-push check.
   - Combined short flags like `-fd`/`-df` now detected as destructive in pre-tool hook (TC-17/TC-18).
-  - `--tags`/`--follow-tags` treated as non-bypass (pushes every local tag, TC-19). 107/109 pass.
+  - `--tags`/`--follow-tags` treated as non-bypass (pushes every local tag, TC-19).
 
 ---
 
