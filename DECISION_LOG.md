@@ -10,7 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `BUGFIX`
-**Status:** ACTIVE — approved by sponsor; implementation complete; G3 round-9 APPROVED; G1/G2 round-9 APPROVED_WITH_CONDITIONS on doc-only nits; PR pending merge
+**Status:** ACTIVE — approved by sponsor; implementation complete; gov verify READY 2026-12-18; PR pending merge
 **Made By:** Human Sponsor (Aliyu Umaru) approved; implemented by Claude Sonnet 4.6 (govcore.py v1.1.1)
 **PR Reference:** feat/DEC-029-tag-push-fix
 
