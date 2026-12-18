@@ -8,6 +8,32 @@ Entries are listed in reverse chronological order (newest first).
 
 ---
 
+## IMP-022
+
+**Date:** 2026-12-18
+**Type:** `DRAFT_PROPOSAL`
+**Status:** DRAFT — DEC-031 awaiting sponsor approval; no code delivered
+
+### Summary
+
+DEC-031 OAIS-Driven Coding Brief System proposed and reviewed through gov review (3 rounds,
+G1/G2/G3 all APPROVED_WITH_CONDITIONS). Decision written, all reviewer conditions closed.
+Branch: `feat/DEC-031-oais-coding-brief`. No code changes; governance docs only.
+
+### Deliverables
+
+| Deliverable | Status |
+|-------------|--------|
+| DEC-031 DRAFT in DECISION_LOG.md | COMPLETE |
+| ROADMAP.md entry | COMPLETE |
+| CHANGELOG.md `[Unreleased]` entry | COMPLETE |
+| IMP-022 this entry | COMPLETE |
+
+**Next step:** Sponsor approves → status → `ACTIVE` → implementation PR (govcore.py +
+brief template + G1 prompt + tests + MODULE_REGISTRY update).
+
+---
+
 ## IMP-021
 
 **Date:** 2026-12-18

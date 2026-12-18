@@ -10,9 +10,10 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `ARCHITECTURE`
-**Status:** DRAFT — awaiting sponsor approval
-**Made By:** Proposed by Claude Sonnet 4.6; requires Human Sponsor (Aliyu Umaru) approval
+**Status:** DRAFT — awaiting sponsor approval (must be changed to `ACTIVE` on approval)
+**Made By:** Proposed by Claude (AI agent); requires Human Sponsor (Aliyu Umaru) approval
 **PR Reference:** feat/DEC-031-oais-coding-brief
+**Related Entries:** DEC-029 (govcore v1.1.1), DEC-030 (CI stub), DEC-023/DEC-027 (OAIS phases); REG-001 (OAIS), REG-011 (G1 prompt), REG-014 (govcore)
 
 ### Title
 
@@ -58,18 +59,24 @@ A new command in `enforcement/govcore.py`. When invoked:
    running gov brief."* No inference is attempted.
 3. Reads the OAIS intelligence files for each listed domain from the path configured
    in `oais_path` (`.governance.json` key, defaults to
-   `../odoo-architecture-intelligence/intelligence/`). Only `intelligence/` and
-   `source-code-refs/` tiers are read; `official-docs/` RST/HTML files are CC BY-NC-SA
-   private-repo only and must not be sent to any external API.
+   `../odoo-architecture-intelligence/intelligence/`). `source-code-refs/` files are
+   resolved from the sibling directory at `<oais_path>/../source-code-refs/`. Before
+   reading, `gov brief` resolves every candidate path to its real path (following
+   symlinks) and refuses any file whose real path is not under `intelligence/` or
+   `source-code-refs/` — this prevents misconfigured `oais_path` or symlinks from
+   reaching `official-docs/` RST/HTML files, which are CC BY-NC-SA private-repo only
+   and must never be sent to any external API.
 4. Calls a Claude instance (G1-class: Architecture/Odoo) with WP spec + OAIS context.
    The prompt instructs it to produce a Coding Brief following the schema in D3.
 5. Writes the output to `docs/work-packages/<WP-ID>-brief.md` and prints the path.
 6. Prints a reminder: *"Remember to add an IMP entry for this brief generation."* (The
    agent adds the line manually; `gov brief` does not auto-edit governance docs.)
 
-If OAIS intelligence files for a domain are below `SOURCE_VERIFIED` tier, `gov brief`
-marks those brief sections `[UNVERIFIED — no lab data for this domain]`. The coding
-agent may proceed; the warning is visible in the brief and in §7 of D3.
+The epistemic tier for each domain is read from the `SOURCE_REGISTER.md` entry for the
+relevant `SRC-` record. If a domain's source record has `status: REGISTERED` or
+`status: RETRIEVED` (i.e., below `SOURCE_VERIFIED`), `gov brief` marks those brief
+sections `[UNVERIFIED — below SOURCE_VERIFIED for this domain]`. The coding agent may
+proceed; the warning is visible in the brief and in §7 of D3.
 
 The coding agent should **read the brief and confirm it makes sense** before beginning
 implementation. If the brief appears wrong (wrong model, wrong domain), re-run with
@@ -86,7 +93,13 @@ and a `skip` tag, the `require` tag wins — any required tag triggers a brief.
 - **Above threshold, brief exists:** proceeds normally
 - **Above threshold, no brief:** prints a **warning** (does not hard-block, to avoid
   holding up urgent hotfixes); enforcement is via G1 REJECT at review
-- **Below threshold or no `domains:`:** no warning, no brief required
+- **Below threshold (only skip-tier tags) or no `domains:`:** no warning, no brief required
+
+`gov brief` behaviour when invoked directly:
+- **Above threshold:** generates brief
+- **Below threshold (only skip-tier tags):** exits with an error: *"All domains in
+  <WP-ID> are skip-tier — no brief required."*
+- **No `domains:`:** exits with an error (see D1 step 2)
 
 G1's post-code review must **REJECT** (not APPROVED_WITH_CONDITIONS) if no brief exists
 for an above-threshold WP — the missing brief is a blocking omission, not a nit.
@@ -172,13 +185,23 @@ G1 must address each item explicitly:
 
 #### D4 — G1 compliance check updated
 
-When `<WP-ID>-brief.md` exists, the `gov review` G1 prompt is augmented with the brief.
-G1 must explicitly tick or fail each §7 checklist item. If code deviates from the brief
-without a documented justification in the PR description, G1 must **REJECT**.
+Before calling G1, `govcore` computes the threshold result for the WP (by reading
+`domains:` from the WP spec and comparing against `brief_threshold.require`). It injects
+one of three lines into the G1 system prompt:
 
-When no brief exists for a threshold WP (D2 tags matched), G1 must also **REJECT** and
-cite the missing brief as the blocking condition. The coding agent must run `gov brief`
-and address its output before resubmitting.
+- `BRIEF_STATUS: PRESENT — brief attached below` — brief file exists; G1 must check §7
+- `BRIEF_STATUS: MISSING — WP is above threshold` — no brief file; G1 must REJECT
+- `BRIEF_STATUS: NOT_REQUIRED — WP is below threshold or has no domains:` — G1 skips §7
+
+This means G1 never has to infer threshold status from the diff; govcore tells it.
+
+When `BRIEF_STATUS: PRESENT`, the brief content is appended to the G1 prompt. G1 must
+explicitly tick or fail each §7 checklist item. If code deviates from the brief without
+a documented justification in the PR description, G1 must **REJECT**.
+
+When `BRIEF_STATUS: MISSING`, G1 must **REJECT** (not APPROVED_WITH_CONDITIONS) and cite
+the missing brief as the blocking condition. The coding agent must run `gov brief` and
+address its output before resubmitting.
 
 #### D5 — `domains:` frontmatter in WP specs
 
@@ -229,7 +252,12 @@ The `domains:` field is optional in the broader governance context (it does not 
 - WP specs sent to `gov brief` must not contain secrets or client data (same constraint
   as `gov review` prompts)
 - Only `intelligence/` and `source-code-refs/` tiers may be sent to the Claude API;
-  `official-docs/` RST/HTML files (CC BY-NC-SA) must never be included in API payloads
+  `official-docs/` RST/HTML files (CC BY-NC-SA) must never be included in API payloads.
+  `gov brief` enforces this with a real-path check at runtime (see D1 step 3); a
+  misconfigured `oais_path` or symlink pointing into `official-docs/` triggers a hard
+  error, not a silent inclusion
+- `source-code-refs/` files are located at `<oais_path>/../source-code-refs/` relative
+  to the configured `oais_path`; this is derived automatically and not a separate config key
 
 ### Alternatives Considered
 
@@ -248,16 +276,21 @@ The coding agent executes a brief, it doesn't design from scratch.
 ### Acceptance Criteria
 
 - `gov brief <WP-ID>` produces `<WP-ID>-brief.md` for a WP with a threshold domain tag
-- `gov brief <WP-ID>` produces a brief with `[UNVERIFIED]` sections for a domain below
-  SOURCE_VERIFIED tier
+- `gov brief <WP-ID>` produces a brief with `[UNVERIFIED — below SOURCE_VERIFIED]`
+  sections for a domain whose SOURCE_REGISTER entry is below SOURCE_VERIFIED tier
 - `gov brief <WP-ID>` exits with an error when `domains:` is absent from the WP spec
-- `gov brief <WP-ID>` exits with an error when WP has only skip-tier tags (below threshold)
+- `gov brief <WP-ID>` exits with an error when all WP domains are skip-tier (no require
+  tag present — "All domains in <WP-ID> are skip-tier")
+- `gov brief <WP-ID>` refuses to read any file whose real path is outside `intelligence/`
+  or `source-code-refs/`, including through symlinks and a misconfigured `oais_path`
 - `gov start <WP-ID>` prints a warning (does not block) when threshold is met and brief absent
 - `gov start <WP-ID>` prints no warning when WP has only skip-tier tags or no `domains:`
+- `gov review` injects `BRIEF_STATUS: PRESENT / MISSING / NOT_REQUIRED` into the G1 prompt
 - G1 review for a WP with a brief explicitly addresses each §7 checklist item
-- G1 review REJECTS a threshold WP with no brief
+- G1 review REJECTs a threshold WP with no brief (BRIEF_STATUS: MISSING)
 - `docs/templates/CODING_BRIEF_TEMPLATE.md` exists
-- `enforcement/SPEC.md` documents `gov brief` and `oais_path` / `brief_threshold` config keys
+- `enforcement/SPEC.md` documents `gov brief`, `oais_path`, `brief_threshold`, and
+  `source-code-refs/` path resolution
 - Tests cover all of the above cases
 
 ### Accepted Risks

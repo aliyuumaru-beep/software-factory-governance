@@ -11,6 +11,16 @@ Governance versions follow semantic versioning: MAJOR.MINOR.PATCH.
 
 ---
 
+## [Unreleased] — DEC-031 DRAFT proposed 2026-12-18
+
+### Proposed
+- **OAIS-driven Coding Brief (DEC-031 DRAFT):** `gov brief <WP-ID>` command proposed.
+  Reads WP spec + OAIS `intelligence/` + `source-code-refs/` files and produces a
+  pre-code architecture brief; G1 post-code review checks compliance and REJECTs
+  threshold WPs with no brief. Awaiting sponsor approval; no code changed.
+
+---
+
 ## [2.7.2] — 2026-12-18
 
 ### Fixed
