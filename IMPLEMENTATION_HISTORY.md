@@ -12,7 +12,7 @@ Entries are listed in reverse chronological order (newest first).
 
 **Date:** 2026-12-18
 **Type:** `DRAFT_PROPOSAL`
-**Status:** DRAFT — DEC-031 awaiting sponsor approval; no code delivered
+**Status:** COMPLETE (DRAFT phase) — DEC-031 ACTIVE; sponsor approved 2026-12-18; implementation PR pending
 
 ### Summary
 
@@ -27,7 +27,9 @@ Review round verdicts:
 - Round 4: `01f69ac` (v4) — G1/G2/G3 AWC
 - Round 5: `48e48a4` (v5) — G1/G2/G3 AWC
 - Round 6: `dfbfac4` (v6) — G1/G2/G3 AWC
-- Round 7: `722411e` (v7) — G1/G2/G3 AWC (this IMP entry updated at v8 commit)
+- Round 7: `722411e` (v7) — G1/G2/G3 AWC
+- Round 8: `f3349f9` (v8) — G1/G2/G3 AWC; gov verify READY; pushed; PR #16 opened
+- Sponsor approval: 2026-12-18 — status changed DRAFT → ACTIVE
 
 ### Deliverables
 

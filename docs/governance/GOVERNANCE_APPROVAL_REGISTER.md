@@ -25,8 +25,8 @@
 
 | Metric | Count |
 |--------|-------|
-| **Total Decisions** | 28 |
-| Active | 24 |
+| **Total Decisions** | 31 |
+| Active | 27 |
 | Deferred | 0 |
 | Open (Escalation) | 0 |
 | Closed | 4 |
@@ -34,7 +34,7 @@
 | Superseded | 0 |
 
 **Register period:** 2026-05-29 — Present
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-18
 **Updated by:** A1 Master Orchestrator / Claude Sonnet 4.6
 
 ---
@@ -49,7 +49,7 @@
 | HR | 0 |
 | Administration | 0 |
 | Project Coordination | 0 |
-| ICT | 11 |
+| ICT | 14 |
 | Communications | 0 |
 | Legal | 0 |
 | Operations | 1 |
@@ -224,6 +224,9 @@
 | DEC-026 | `DECISION_LOG.md` | feat/oais-phase-5 | OAIS Phase 5 — lab verification (oais_lab, 5 findings, grandfathered ECP) |
 | DEC-027 | `DECISION_LOG.md` | feat/oais-phase-5b | OAIS Phase 5b — functional domain lab verification (7 findings, full ECP) |
 | DEC-028 | `DECISION_LOG.md` | feat/DEC-028-worktree-support | Governance engine v1.1.0 — git worktree support (D1–D8); four G3 security controls restored |
+| DEC-029 | `DECISION_LOG.md` | feat/DEC-029-tag-push-fix (PR #14) | govcore v1.1.1 — tag-push ship-gate fix; combined short-flag bypass fix |
+| DEC-030 | `DECISION_LOG.md` | feat/DEC-030-ci-gate-stub (PR #15) | governance-gate.yml CI stub — unblocks PR merges; Phase 4 real gate deferred |
+| DEC-031 | `DECISION_LOG.md` | feat/DEC-031-oais-coding-brief (PR #16) | OAIS-driven Coding Brief — `gov brief <WP-ID>` command; G1 REJECTs threshold WPs with no brief; approved 2026-12-18 |
 
 ---
 
@@ -240,6 +243,7 @@
 | 2026-12-13 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.4 | Backfill DEC-026 (OAIS Phase 5) ICT row — entry was not created at feat/oais-phase-5 merge; ICT count 8→9; Total 25→26 | feat/oais-phase-5b WP exit gate (DEC-026 backfill) |
 | 2026-12-14 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.5 | Add DEC-027 (OAIS Phase 5b) ICT row; ICT count 9→10; Total 26→27 | feat/oais-phase-5b WP exit gate |
 | 2026-12-16 | A1 Master Orchestrator / Claude Sonnet 4.6 | 1.6 | Add DEC-028 (enforcement engine v1.1.0 — worktree support + security restoration); ICT count 10→11; Total 27→28 | feat/DEC-028-worktree-support WP exit gate (G2 F-03) |
+| 2026-12-18 | Human Sponsor (Aliyu Umaru) / Claude Sonnet 4.6 | 1.7 | Add DEC-029 (govcore v1.1.1 tag-push fix, PR #14), DEC-030 (CI stub, PR #15), DEC-031 (OAIS Coding Brief, PR #16 — sponsor approved); ICT count 11→14; Total 28→31 | DEC-031 sponsor approval; DEC-029/030 backfill |
 
 ---
 

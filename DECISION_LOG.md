@@ -10,10 +10,7 @@ recorded here following the standard defined in `governance/DECISION_LOG_STANDAR
 
 **Date:** 2026-12-18
 **Type:** `ARCHITECTURE`
-**Status:** DRAFT — awaiting sponsor approval (must be changed to `ACTIVE` on approval;
-`DRAFT` is not a value defined in `DECISION_LOG_STANDARD.md` §4 — this is a known
-deviation for pre-approval proposals; the standard will be updated or a note added
-in a future housekeeping DEC)
+**Status:** ACTIVE — approved by Human Sponsor (Aliyu Umaru) 2026-12-18; implementation pending
 **Made By:** Proposed by Claude (AI agent); requires Human Sponsor (Aliyu Umaru) approval
 **PR Reference:** feat/DEC-031-oais-coding-brief
 **Related Entries:** DEC-029 (govcore v1.1.1), DEC-030 (CI stub), DEC-023/DEC-027 (OAIS phases); REG-001 (OAIS), REG-011 (G1 prompt), REG-014 (govcore)
