@@ -73,10 +73,13 @@ A new command in `enforcement/govcore.py`. When invoked:
    agent adds the line manually; `gov brief` does not auto-edit governance docs.)
 
 The epistemic tier for each domain is read from the `SOURCE_REGISTER.md` entry for the
-relevant `SRC-` record. If a domain's source record has `status: REGISTERED` or
-`status: RETRIEVED` (i.e., below `SOURCE_VERIFIED`), `gov brief` marks those brief
-sections `[UNVERIFIED — below SOURCE_VERIFIED for this domain]`. The coding agent may
-proceed; the warning is visible in the brief and in §7 of D3.
+relevant `SRC-` record. The tiers in ascending order are: `REGISTERED` → `RETRIEVED` →
+`SOURCE_VERIFIED` → `LAB_VERIFIED` → `INDEPENDENTLY_REVIEWED`. If a domain's source
+record is at `REGISTERED` or `RETRIEVED` (below `SOURCE_VERIFIED`), `gov brief` marks
+those brief sections `[UNVERIFIED — below SOURCE_VERIFIED for this domain]`. Domains at
+`SOURCE_VERIFIED`, `LAB_VERIFIED`, or `INDEPENDENTLY_REVIEWED` are treated as verified
+and produce no `[UNVERIFIED]` marker. The coding agent may proceed with an `[UNVERIFIED]`
+brief; the warning is visible in the brief and in §7 of D3.
 
 The coding agent should **read the brief and confirm it makes sense** before beginning
 implementation. If the brief appears wrong (wrong model, wrong domain), re-run with
@@ -187,13 +190,16 @@ G1 must address each item explicitly:
 
 Before calling G1, `govcore` computes the threshold result for the WP (by reading
 `domains:` from the WP spec and comparing against `brief_threshold.require`). It injects
-one of three lines into the G1 system prompt:
+one of three lines into the **G1 reviewer prompt inside `enforcement/reviewers/`**
+(the prompt govcore assembles at review time, not the static template in REG-011):
 
 - `BRIEF_STATUS: PRESENT — brief attached below` — brief file exists; G1 must check §7
 - `BRIEF_STATUS: MISSING — WP is above threshold` — no brief file; G1 must REJECT
 - `BRIEF_STATUS: NOT_REQUIRED — WP is below threshold or has no domains:` — G1 skips §7
 
 This means G1 never has to infer threshold status from the diff; govcore tells it.
+REG-011 (the static G1 prompt template) receives a documentation-only update describing
+the `BRIEF_STATUS` protocol; the runtime injection is govcore's responsibility.
 
 When `BRIEF_STATUS: PRESENT`, the brief content is appended to the G1 prompt. G1 must
 explicitly tick or fail each §7 checklist item. If code deviates from the brief without
@@ -285,9 +291,15 @@ The coding agent executes a brief, it doesn't design from scratch.
   or `source-code-refs/`, including through symlinks and a misconfigured `oais_path`
 - `gov start <WP-ID>` prints a warning (does not block) when threshold is met and brief absent
 - `gov start <WP-ID>` prints no warning when WP has only skip-tier tags or no `domains:`
+- `gov brief <WP-ID>` generates a brief when WP has both a require-tier and a skip-tier
+  tag (require wins)
+- `gov brief <WP-ID>` warns and continues with `[UNVERIFIED]` sections when `oais_path`
+  is not configured in `.governance.json`
 - `gov review` injects `BRIEF_STATUS: PRESENT / MISSING / NOT_REQUIRED` into the G1 prompt
 - G1 review for a WP with a brief explicitly addresses each §7 checklist item
 - G1 review REJECTs a threshold WP with no brief (BRIEF_STATUS: MISSING)
+- G1 review flags a diff touching `models/` or `_inherit` when BRIEF_STATUS is NOT_REQUIRED
+- REG-011 static G1 prompt template updated to document the `BRIEF_STATUS` protocol
 - `docs/templates/CODING_BRIEF_TEMPLATE.md` exists
 - `enforcement/SPEC.md` documents `gov brief`, `oais_path`, `brief_threshold`, and
   `source-code-refs/` path resolution
@@ -313,6 +325,14 @@ entry points look wrong, re-run with corrected `domains:` tags.
 pattern as `gov review`). Mitigation: WP specs must not contain secrets or client data;
 only `intelligence/` and `source-code-refs/` tiers are included — `official-docs/`
 RST/HTML files are excluded from API payloads (CC BY-NC-SA constraint).
+
+**AR-005 — WP may be under-tagged, evading the threshold**
+A WP that modifies a model but carries only `view` or `config` in `domains:` will be
+treated as below threshold: no brief is generated and G1 will not REJECT. Under-tagging
+can be accidental (agent forgets) or deliberate (avoid the brief step). Mitigation: G1
+has a standing duty to flag any diff that touches `models/`, `security/ir.model.access`,
+or `_inherit` while the WP's `BRIEF_STATUS` is `NOT_REQUIRED`. G1 must note the mismatch
+in its review; the sponsor decides whether to require a brief retroactively.
 
 **AR-004 — Brief is AI-generated; coding agent or G1 may trust it uncritically**
 The brief is produced by a Claude instance and may contain incorrect guidance, especially

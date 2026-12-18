@@ -16,9 +16,11 @@ Entries are listed in reverse chronological order (newest first).
 
 ### Summary
 
-DEC-031 OAIS-Driven Coding Brief System proposed and reviewed through gov review (3 rounds,
-G1/G2/G3 all APPROVED_WITH_CONDITIONS). Decision written, all reviewer conditions closed.
-Branch: `feat/DEC-031-oais-coding-brief`. No code changes; governance docs only.
+DEC-031 OAIS-Driven Coding Brief System proposed and reviewed through `gov review`
+(4 rounds, all G1/G2/G3 APPROVED_WITH_CONDITIONS each round). Decision written,
+all reviewer conditions closed. Branch: `feat/DEC-031-oais-coding-brief`. No code
+changes; governance docs only. Review artefacts stored in
+`.git/governance/reviews/<commit-sha>/G1.md|G2.md|G3.md` for each review commit.
 
 ### Deliverables
 
