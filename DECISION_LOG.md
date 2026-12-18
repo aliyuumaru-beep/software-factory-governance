@@ -52,24 +52,30 @@ verifies the code matches the brief.
 
 A new command in `enforcement/govcore.py`. When invoked:
 
-1. Reads the WP spec from `docs/work-packages/<WP-ID>.md` (or the inline entry in
-   DECISION_LOG.md if no separate WP file exists).
+1. Reads the WP spec from `docs/work-packages/<WP-ID>.md` in the governed child repo
+   (the same path `gov start` creates). WP specs must have YAML frontmatter; inline
+   DECISION_LOG entries have no frontmatter and cannot be used as WP specs for
+   `gov brief`. If the file is absent, `gov brief` exits with an error.
 2. Reads `domains:` from the WP's YAML frontmatter (see D5). If `domains:` is absent,
    `gov brief` exits with an error: *"Add `domains:` frontmatter to <WP-ID>.md before
    running gov brief."* No inference is attempted.
-3. Reads the OAIS intelligence files for each listed domain from the path configured
-   in `oais_path` (`.governance.json` key, defaults to
-   `../odoo-architecture-intelligence/intelligence/`). `source-code-refs/` files are
-   resolved from the sibling directory at `<oais_path>/../source-code-refs/`. Before
-   reading, `gov brief` resolves every candidate path to its real path (following
-   symlinks) and refuses any file whose real path is not under `intelligence/` or
-   `source-code-refs/` — this prevents misconfigured `oais_path` or symlinks from
-   reaching `official-docs/` RST/HTML files, which are CC BY-NC-SA private-repo only
-   and must never be sent to any external API.
-4. Calls a Claude instance (G1-class: Architecture/Odoo) with WP spec + OAIS context.
+3. Validates inputs: `<WP-ID>` must match `^[A-Za-z0-9._-]+$`; each `domains:` tag
+   must be in the closed allowlist from `brief_threshold.require` + `brief_threshold.skip`.
+   Anything else is rejected before reaching a file path.
+4. Reads the OAIS intelligence files for each listed domain. The domain-to-file mapping
+   is `<oais_path>/<version>/<domain>.md` where `<version>` is the Odoo version declared
+   in the child repo's `.governance.json` (e.g. `v17` for Community, `v19` for
+   Enterprise). `source-code-refs/` files are resolved from the sibling directory at
+   `<oais_path>/../source-code-refs/<version>/`. Before reading, `gov brief` resolves
+   every candidate path to its real path (following symlinks) and refuses any file
+   whose real path is not under the resolved `oais_path` or its sibling
+   `source-code-refs/` directory — this prevents misconfigured `oais_path` or symlinks
+   from reaching `official-docs/` RST/HTML files (CC BY-NC-SA private-repo only;
+   must never be sent to any external API).
+5. Calls a Claude instance (G1-class: Architecture/Odoo) with WP spec + OAIS context.
    The prompt instructs it to produce a Coding Brief following the schema in D3.
-5. Writes the output to `docs/work-packages/<WP-ID>-brief.md` and prints the path.
-6. Prints a reminder: *"Remember to add an IMP entry for this brief generation."* (The
+6. Writes the output to `docs/work-packages/<WP-ID>-brief.md` and prints the path.
+7. Prints a reminder: *"Remember to add an IMP entry for this brief generation."* (The
    agent adds the line manually; `gov brief` does not auto-edit governance docs.)
 
 The epistemic tier for each domain is read from the `SOURCE_REGISTER.md` entry for the
@@ -198,8 +204,10 @@ one of three lines into the **G1 reviewer prompt inside `enforcement/reviewers/`
 - `BRIEF_STATUS: NOT_REQUIRED — WP is below threshold or has no domains:` — G1 skips §7
 
 This means G1 never has to infer threshold status from the diff; govcore tells it.
-REG-011 (the static G1 prompt template) receives a documentation-only update describing
-the `BRIEF_STATUS` protocol; the runtime injection is govcore's responsibility.
+REG-011 (the static G1 prompt template in `Autonomous-agent-Team/prompts/`) receives a
+documentation-only update describing the `BRIEF_STATUS` protocol. The runtime injection
+target is `enforcement/reviewers/G1.md` — currently unregistered; the implementation PR
+registers it under REG-014 alongside govcore.
 
 When `BRIEF_STATUS: PRESENT`, the brief content is appended to the G1 prompt. G1 must
 explicitly tick or fail each §7 checklist item. If code deviates from the brief without
@@ -232,8 +240,11 @@ The `domains:` field is optional in the broader governance context (it does not 
 - `gov brief <WP-ID>` command in `enforcement/govcore.py`
 - `docs/templates/CODING_BRIEF_TEMPLATE.md`
 - `brief_threshold` and `oais_path` keys added to `.governance.json` schema documentation
-- G1 review prompt in `Autonomous-agent-Team/prompts/` (REG-011) updated: include brief
-  when present; REJECT when brief absent for above-threshold WP
+- `enforcement/reviewers/G1.md` updated: add `BRIEF_STATUS` protocol documentation and
+  the §7 checklist items (this is the runtime prompt govcore assembles at review time;
+  it is currently unregistered — the implementation PR registers it under REG-014)
+- REG-011 static template in `Autonomous-agent-Team/prompts/` updated with documentation
+  only: describes the `BRIEF_STATUS` protocol so agents reading the template understand it
 - `enforcement/SPEC.md` updated for the new command
 - Tests in `enforcement/tests/test_gov.py`
 - MODULE_REGISTRY updated (govcore.py REG-014 version bump; template as new entry)
@@ -287,8 +298,13 @@ The coding agent executes a brief, it doesn't design from scratch.
 - `gov brief <WP-ID>` exits with an error when `domains:` is absent from the WP spec
 - `gov brief <WP-ID>` exits with an error when all WP domains are skip-tier (no require
   tag present — "All domains in <WP-ID> are skip-tier")
-- `gov brief <WP-ID>` refuses to read any file whose real path is outside `intelligence/`
-  or `source-code-refs/`, including through symlinks and a misconfigured `oais_path`
+- `gov brief <WP-ID>` refuses to read any file whose real path is not under the resolved
+  `oais_path` or its sibling `source-code-refs/` directory (not just any directory with
+  those names), including through symlinks and a misconfigured `oais_path`; negative
+  tests cover symlink-escape and misconfigured-path cases
+- `gov brief <WP-ID>` rejects a `<WP-ID>` that does not match `^[A-Za-z0-9._-]+$`
+- `gov brief <WP-ID>` rejects a `domains:` tag that is not in the `brief_threshold`
+  allowlist
 - `gov start <WP-ID>` prints a warning (does not block) when threshold is met and brief absent
 - `gov start <WP-ID>` prints no warning when WP has only skip-tier tags or no `domains:`
 - `gov brief <WP-ID>` generates a brief when WP has both a require-tier and a skip-tier
@@ -326,20 +342,21 @@ pattern as `gov review`). Mitigation: WP specs must not contain secrets or clien
 only `intelligence/` and `source-code-refs/` tiers are included — `official-docs/`
 RST/HTML files are excluded from API payloads (CC BY-NC-SA constraint).
 
-**AR-005 — WP may be under-tagged, evading the threshold**
-A WP that modifies a model but carries only `view` or `config` in `domains:` will be
-treated as below threshold: no brief is generated and G1 will not REJECT. Under-tagging
-can be accidental (agent forgets) or deliberate (avoid the brief step). Mitigation: G1
-has a standing duty to flag any diff that touches `models/`, `security/ir.model.access`,
-or `_inherit` while the WP's `BRIEF_STATUS` is `NOT_REQUIRED`. G1 must note the mismatch
-in its review; the sponsor decides whether to require a brief retroactively.
-
 **AR-004 — Brief is AI-generated; coding agent or G1 may trust it uncritically**
 The brief is produced by a Claude instance and may contain incorrect guidance, especially
 for domains with low OAIS coverage. Mitigation: the coding agent is expected to read and
 sanity-check the brief before coding; G1 may REJECT code on grounds that deviate from the
 brief AND flag in the review if the brief itself appears incorrect, in which case the
 sponsor decides whether to override the brief or re-run `gov brief` with corrected input.
+
+**AR-005 — WP may be under-tagged, evading the threshold**
+A WP that modifies a model but carries only `view` or `config` in `domains:` will be
+treated as below threshold: no brief is generated and G1 will not REJECT. Under-tagging
+can be accidental (agent forgets) or deliberate (avoid the brief step). A WP with no
+`domains:` at all is also silently below threshold (see D2 and D5). Mitigation: G1 has
+a standing duty to flag any diff that touches `models/`, `security/ir.model.access`, or
+`_inherit` while the WP's `BRIEF_STATUS` is `NOT_REQUIRED` or absent. G1 must note the
+mismatch in its review; the sponsor decides whether to require a brief retroactively.
 
 ### Governance Impact Analysis
 
